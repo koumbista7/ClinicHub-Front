@@ -1,0 +1,99 @@
+<div class="auth-card">
+  <h2>Inscription</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submitRegister()">
+
+    <label>
+      Nom
+      <input formControlName="nom" placeholder="Votre nom">
+    </label>
+
+    <label>
+      Prénom
+      <input formControlName="prenom" placeholder="Votre prénom">
+    </label>
+
+    <label>
+      Email
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Votre email">
+
+      <div
+        *ngIf="form.get('email')?.touched && form.get('email')?.invalid"
+        class="field-error">
+
+        <span *ngIf="form.get('email')?.errors?.['required']">
+          Email requis.
+        </span>
+
+        <span *ngIf="form.get('email')?.errors?.['email']">
+          Email invalide.
+        </span>
+
+      </div>
+
+    </label>
+
+    <label>
+  Rôle
+
+  <select formControlName="role">
+
+    <option value="">
+      Choisir un rôle
+    </option>
+
+    <option value="RESPONSABLE_CABINET">
+      Responsable Cabinet
+    </option>
+
+    <option value="SECRETAIRE">
+      Secrétaire
+    </option>
+
+    <option value="MEDECIN">
+      Médecin
+    </option>
+
+    <option value="PATIENT">
+      Patient
+    </option>
+
+  </select>
+
+</label>
+
+    <button
+      type="submit"
+      [disabled]="form.invalid">
+
+      S'inscrire
+
+    </button>
+
+  </form>
+
+  <p class="small">
+    Déjà un compte ?
+    <a routerLink="/login">Se connecter</a>
+  </p>
+
+  <div
+    *ngIf="success"
+    class="success">
+
+    {{ success }}
+
+  </div>
+
+  <div
+    *ngIf="error"
+    class="error">
+
+    {{ error }}
+
+  </div>
+
+</div>

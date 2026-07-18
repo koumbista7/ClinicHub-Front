@@ -1,0 +1,515 @@
+
+<div class="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.closed]="!sidebarVisible">
+
+    <div class="brand">
+      <div class="brand-logo">
+        ❤️
+      </div>
+
+      <div>
+        <h1>ClinicHub</h1>
+        <p>Gestion médicale</p>
+      </div>
+    </div>
+
+
+    <button class="sidebar-toggle"
+            type="button"
+            (click)="toggleSidebar()">
+      ☰
+    </button>
+
+
+
+    <!-- ESPACE DOCTEUR -->
+    <nav class="menu-section">
+
+      <div class="section-title">
+        ESPACE DOCTEUR
+      </div>
+
+
+      <ul>
+
+        <li *ngFor="let item of menuDoctor"
+            [class.active]="item.label === activeMenu"
+            (click)="selectMenu(item.label)">
+
+          <span class="icon">
+            {{ item.icon }}
+          </span>
+
+          <span>
+            {{ item.label }}
+          </span>
+
+
+          <span *ngIf="item.badge"
+                class="badge">
+            {{ item.badge }}
+          </span>
+
+        </li>
+
+      </ul>
+
+    </nav>
+
+
+
+
+
+    <!-- AUTRES -->
+    <nav class="menu-section">
+
+
+      <div class="section-title">
+        AUTRES
+      </div>
+
+
+      <ul>
+
+
+        <li *ngFor="let item of menuOther"
+            [class.active]="item.label === activeMenu"
+            (click)="selectMenu(item.label)">
+
+
+          <span class="icon">
+            {{ item.icon }}
+          </span>
+
+
+          <span>
+            {{ item.label }}
+          </span>
+
+
+        </li>
+
+
+      </ul>
+
+
+    </nav>
+
+
+
+
+    <button class="logout-button"
+            type="button"
+            (click)="logout()">
+
+      🚪 Déconnexion
+
+    </button>
+
+
+  </aside>
+
+
+
+
+
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main-panel">
+
+
+    <!-- BARRE SUPERIEURE -->
+    <header class="topbar">
+
+
+      <div class="topbar-left">
+
+
+        <button class="toggle-sidebar topbar-icon"
+                type="button"
+                (click)="toggleSidebar()">
+
+          ☰
+
+        </button>
+
+
+
+        <div class="search-box">
+
+          <span>
+            🔍
+          </span>
+
+
+          <input
+            type="search"
+            placeholder="Rechercher..."
+          />
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="topbar-right">
+
+
+        <button class="notify-btn"
+                type="button">
+
+          🔔
+
+          <span *ngIf="notificationCount">
+            {{ notificationCount }}
+          </span>
+
+        </button>
+
+
+
+
+        <div class="profile-card">
+
+
+          <div class="avatar">
+            {{ userInitials }}
+          </div>
+
+
+          <div>
+
+            <strong>
+              {{ userName }}
+            </strong>
+
+
+            <small>
+              {{ userRole }}
+            </small>
+
+
+          </div>
+
+
+        </div>
+
+
+      </div>
+
+      
+    </header>
+
+<router-outlet></router-outlet>
+
+
+
+
+
+    <!-- PRESENTATION -->
+    <section class="hero-card">
+
+
+      <div>
+
+        <p>
+          Bonjour {{ userName }}
+        </p>
+
+
+        <h2>
+          Aperçu de votre activité médicale
+        </h2>
+
+
+      </div>
+
+
+
+      <div class="hero-date">
+
+
+        <span>
+          {{ currentDate }}
+        </span>
+
+
+        <small>
+          Planning
+        </small>
+
+
+      </div>
+
+
+    </section>
+
+
+
+
+
+
+
+
+    <!-- INDICATEURS -->
+    <section class="overview-grid">
+
+
+      <article class="stat-card"
+               *ngFor="let card of overviewCards">
+
+
+        <div class="card-icon">
+
+          {{ card.icon }}
+
+        </div>
+
+
+
+        <div>
+
+          <p>
+            {{ card.label }}
+          </p>
+
+
+          <h3>
+            {{ card.value }}
+          </h3>
+
+
+          <small>
+            {{ card.sub }}
+          </small>
+
+
+        </div>
+
+
+      </article>
+
+
+    </section>
+
+
+
+
+
+
+
+
+    <!-- BLOCS PRINCIPAUX -->
+    <section class="content-grid">
+
+
+
+      <!-- RENDEZ-VOUS -->
+      <article class="panel appointments-panel">
+
+
+        <div class="panel-header">
+
+
+          <h3>
+            📅 Prochains rendez-vous
+          </h3>
+
+
+          <a>
+            Voir agenda
+          </a>
+
+
+        </div>
+
+
+
+        <ul>
+
+
+          <li *ngFor="let appointment of appointments">
+
+
+            <div>
+
+
+              <strong>
+                {{ appointment.time }}
+              </strong>
+
+
+              <span>
+                {{ appointment.patient }}
+              </span>
+
+
+              <small>
+                {{ appointment.reason }}
+              </small>
+
+
+            </div>
+
+
+
+            <span class="status"
+                  [class]="appointment.state">
+
+              {{ appointment.status }}
+
+            </span>
+
+
+
+          </li>
+
+
+
+        </ul>
+
+
+
+      </article>
+
+
+
+
+
+
+
+
+      <!-- STATISTIQUES -->
+      <article class="panel stats-panel">
+
+
+        <div class="panel-header">
+
+
+          <h3>
+            📊 Statistiques
+          </h3>
+
+
+        </div>
+
+
+
+
+        <div class="stats-chart">
+
+
+          <div class="chart-ring"></div>
+
+
+          <div class="chart-total">
+
+            {{ totalActivity }}
+
+          </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="stats-list">
+
+
+          <div *ngFor="let stat of stats"
+               class="stat-row">
+
+
+            <span>
+              {{ stat.label }}
+            </span>
+
+
+            <strong>
+
+              {{ stat.value }}
+
+
+              <small>
+                {{ stat.percent }}
+              </small>
+
+
+            </strong>
+
+
+          </div>
+
+
+        </div>
+
+
+      </article>
+
+
+
+
+
+
+
+
+      <!-- RAPPELS -->
+      <article class="panel reminders-panel">
+
+
+        <div class="panel-header">
+
+          <h3>
+            🔔 Rappels importants
+          </h3>
+
+
+        </div>
+
+
+
+
+        <ul>
+
+
+          <li *ngFor="let reminder of reminders">
+
+
+            <strong>
+              {{ reminder.title }}
+            </strong>
+
+
+            <small>
+              {{ reminder.subtitle }}
+            </small>
+
+
+          </li>
+
+
+        </ul>
+
+
+
+      </article>
+
+
+
+    </section>
+
+
+
+  </main>
+
+
+
+</div>

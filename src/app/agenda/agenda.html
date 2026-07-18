@@ -1,0 +1,174 @@
+
+<div class="agenda-page">
+
+
+
+  <header class="page-header">
+
+    <span class="tag">
+      Agenda médical
+    </span>
+
+
+    <h1>
+      📅 Agenda
+    </h1>
+
+
+    <p>
+      Gestion des rendez-vous et disponibilités du médecin.
+    </p>
+
+
+  </header>
+
+
+
+
+
+  <div class="agenda-toolbar">
+
+
+    <button (click)="changeView('jour')">
+      Jour
+    </button>
+
+
+
+    <button (click)="changeView('semaine')">
+      Semaine
+    </button>
+
+
+
+    <button (click)="changeView('mois')">
+      Mois
+    </button>
+
+
+
+
+    <button
+      class="new-btn"
+      (click)="createAppointment()">
+
+      + Nouveau rendez-vous
+
+    </button>
+
+
+
+  </div>
+
+
+
+
+
+
+
+  <section class="calendar">
+
+
+    <h2>
+      Vue {{ viewMode }}
+    </h2>
+
+
+
+
+
+    <!-- DRAG AND DROP CDK -->
+
+    <div
+      class="agenda-list"
+      cdkDropList
+      (cdkDropListDropped)="drop($event)">
+
+
+
+
+
+      <div
+        class="appointment-card"
+        *ngFor="let appointment of appointments"
+        cdkDrag>
+
+
+
+        <div>
+
+
+          <strong>
+            {{ appointment.time }}
+          </strong>
+
+
+          <p>
+            {{ appointment.patient }}
+          </p>
+
+
+
+          <small>
+            {{ appointment.reason }}
+          </small>
+
+
+        </div>
+
+
+
+
+
+        <span class="status">
+
+          {{ appointment.status }}
+
+        </span>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+  </section>
+
+
+
+
+
+
+
+
+  <section class="blocked">
+
+
+    <h3>
+      🔒 Créneaux bloqués
+    </h3>
+
+
+
+    <button
+      *ngFor="let slot of blockedSlots">
+
+
+      {{ slot }}
+
+
+    </button>
+
+
+  </section>
+
+
+
+
+
+</div>

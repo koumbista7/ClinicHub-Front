@@ -1,0 +1,26 @@
+<div class="auth-card">
+  <h2>Connexion</h2>
+  <form [formGroup]="form" (ngSubmit)="submitLogin()">
+    <label>
+      Email
+      <input formControlName="email" type="email" placeholder="Votre email" />
+      <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="field-error">
+        <span *ngIf="form.get('email')?.errors?.['required']">Email requis.</span>
+        <span *ngIf="form.get('email')?.errors?.['email']">Email invalide.</span>
+      </div>
+    </label>
+    <label>
+      Mot de passe
+      <input formControlName="motdepasse" type="password" placeholder="Votre mot de passe" />
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">Se connecter</button>
+  </form>
+
+  <p class="small">
+    Pas encore inscrit ? <a routerLink="/register">Créer un compte</a>
+  </p>
+
+  <div *ngIf="success" class="success">{{ success }}</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+</div>

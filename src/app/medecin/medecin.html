@@ -1,0 +1,548 @@
+<!-- src/app/medecin/medecin.html -->
+
+<div class="medecin-page">
+
+  <!-- ========================================================= -->
+  <!-- HEADER                                                    -->
+  <!-- ========================================================= -->
+
+  <header class="medecin-page-header">
+
+    <h1 class="medecin-page-title">
+      Médecins
+    </h1>
+
+    <button
+      type="button"
+      class="btn-ajouter-medecin"
+      (click)="openAddForm()"
+    >
+      <span class="btn-icon">➕</span>
+      Ajouter un médecin
+    </button>
+
+  </header>
+
+
+  <!-- ========================================================= -->
+  <!-- TABLEAU DES MÉDECINS                                      -->
+  <!-- ========================================================= -->
+
+  <div class="medecin-table-card">
+
+    <div class="medecin-table-header">
+      <span class="col-medecin">MÉDECIN</span>
+      <span class="col-specialite">SPÉCIALITÉ</span>
+      <span class="col-disponibilites">JOURS DISPONIBLES</span>
+      <span class="col-statut">STATUT</span>
+      <span class="col-actions"></span>
+    </div>
+
+
+    <div
+      class="medecin-row"
+      *ngFor="let medecin of medecins"
+      [class.selected]="medecinSelectionne?._id === medecin._id"
+      (click)="selectionnerMedecin(medecin)"
+    >
+
+      <div class="col-medecin">
+        <div
+          class="medecin-avatar"
+          [class.avatar-vert]="getStatutLabel(medecin) === 'Actif'"
+        >
+          {{ getInitiales(medecin) }}
+        </div>
+        <strong class="medecin-nom">
+          Dr {{ medecin.nom }}
+        </strong>
+      </div>
+
+      <span class="col-specialite">
+        {{ medecin.specialite || '—' }}
+      </span>
+
+      <span
+        class="col-disponibilites"
+        [class.aucune-dispo]="!medecin.horairesRecurrants"
+      >
+        {{ getDisponibilitesTexte(medecin) }}
+      </span>
+
+      <div class="col-statut">
+        <span
+          class="medecin-statut"
+          [ngClass]="getStatutClass(medecin)"
+        >
+          {{ getStatutLabel(medecin) }}
+        </span>
+      </div>
+
+      <div class="col-actions">
+        <button
+          type="button"
+          class="btn-edit-row"
+          (click)="$event.stopPropagation(); openEditForm(medecin)"
+          title="Modifier"
+        >
+          ✏️
+        </button>
+
+        <button
+          type="button"
+          class="btn-delete-row"
+          (click)="$event.stopPropagation(); deleteMedecin(medecin._id)"
+          title="Supprimer"
+        >
+          🗑
+        </button>
+      </div>
+
+    </div>
+
+
+    <div
+      class="medecin-empty"
+      *ngIf="medecins.length === 0"
+    >
+      <p>Aucun médecin enregistré.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- FICHE DÉTAILLÉE                                           -->
+  <!-- ========================================================= -->
+
+  <section
+    class="medecin-fiche"
+    *ngIf="afficherFiche && medecinSelectionne"
+  >
+
+    <div class="fiche-header">
+      <h2 class="fiche-titre">
+        Fiche — Dr {{ medecinSelectionne.nom }}
+      </h2>
+      <button
+        type="button"
+        class="btn-fermer-fiche"
+        (click)="fermerFiche()"
+      >
+        ×
+      </button>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION IDENTITÉ                               -->
+    <!-- ============================================== -->
+
+    <h3 class="fiche-section-titre">
+      IDENTITÉ
+    </h3>
+
+
+    <div class="fiche-form-2">
+
+      <div class="fiche-field">
+        <label>Nom</label>
+        <input
+          type="text"
+          [(ngModel)]="ficheNom"
+          name="ficheNom"
+          placeholder="Ex : Samb"
+        >
+      </div>
+
+      <div class="fiche-field">
+        <label>Prénom</label>
+        <input
+          type="text"
+          [(ngModel)]="fichePrenom"
+          name="fichePrenom"
+          placeholder="Ex : Ibrahim"
+        >
+      </div>
+
+    </div>
+
+
+    <div class="fiche-form-1">
+      <div class="fiche-field">
+        <label>Email professionnel</label>
+        <input
+          type="email"
+          [(ngModel)]="ficheEmail"
+          name="ficheEmail"
+          placeholder="dr.samb@clinichub.sn"
+        >
+      </div>
+    </div>
+
+
+    <div class="fiche-form-2">
+
+      <div class="fiche-field">
+        <label>Téléphone</label>
+        <input
+          type="text"
+          [(ngModel)]="ficheTelephone"
+          name="ficheTelephone"
+          placeholder="77 123 45 67"
+        >
+      </div>
+
+      <div class="fiche-field">
+        <label>N° d'ordre des médecins</label>
+        <input
+          type="text"
+          [(ngModel)]="ficheNumeroOrdre"
+          name="ficheNumeroOrdre"
+          readonly
+          class="input-readonly"
+        >
+      </div>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION EXERCICE                               -->
+    <!-- ============================================== -->
+
+    <h3 class="fiche-section-titre">
+      EXERCICE
+    </h3>
+
+
+    <div class="fiche-form-2">
+
+      <div class="fiche-field">
+        <label>Spécialité</label>
+        <select
+          [(ngModel)]="ficheSpecialite"
+          name="ficheSpecialite"
+        >
+          <option value="">Sélectionner une spécialité</option>
+          <option
+            *ngFor="let s of specialites"
+            [value]="s"
+          >
+            {{ s }}
+          </option>
+        </select>
+      </div>
+
+      <div class="fiche-field">
+        <label>Adresse</label>
+        <input
+          type="text"
+          [(ngModel)]="ficheAdresse"
+          name="ficheAdresse"
+          placeholder="Adresse du cabinet"
+        >
+      </div>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- DISPONIBILITÉS DU MÉDECIN                     -->
+    <!-- ============================================== -->
+
+    <div class="fiche-horaires">
+
+      <h3 class="horaires-titre">
+        Disponibilités hebdomadaires du médecin
+      </h3>
+
+      <div class="horaires-grid">
+
+        <div class="horaire-col" *ngFor="let jour of joursSemaine">
+          <span class="horaire-jour">{{ jour.label }}</span>
+          <div
+            class="horaire-pill"
+            [class.inactif]="!medecinEstDisponible(medecinSelectionne, jour.key)"
+          >
+            {{ getDisponibiliteJour(medecinSelectionne, jour.key) }}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="fiche-actions">
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="sauvegarderFiche()"
+      >
+        💾 Enregistrer les modifications
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE AJOUTER / MODIFIER UN MÉDECIN                      -->
+  <!-- ========================================================= -->
+
+  <div
+    class="medecin-modal-overlay"
+    *ngIf="showForm"
+    (click)="closeForm()"
+  >
+
+    <div
+      class="medecin-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- HEADER MODALE -->
+
+      <div class="medecin-modal-header">
+
+        <h2 class="medecin-modal-title">
+          {{ isEditMode ? 'Modifier un médecin' : 'Ajouter un médecin' }}
+        </h2>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="closeForm()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- CONTENU SCROLLABLE -->
+
+      <div class="medecin-modal-body">
+
+        <!-- ============================================== -->
+        <!-- SECTION IDENTITÉ                               -->
+        <!-- ============================================== -->
+
+        <h3 class="section-titre">
+          IDENTITÉ
+        </h3>
+
+
+        <div class="form-grid-2">
+
+          <div class="form-group">
+            <label>Nom</label>
+            <input
+              type="text"
+              [(ngModel)]="formNom"
+              name="nom"
+              placeholder="Ex : Samb"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Prénom</label>
+            <input
+              type="text"
+              [(ngModel)]="formPrenom"
+              name="prenom"
+              placeholder="Ex : Ibrahim"
+            >
+          </div>
+
+        </div>
+
+
+        <div class="form-group">
+          <label>Email professionnel</label>
+          <input
+            type="email"
+            [(ngModel)]="formEmail"
+            name="email"
+            placeholder="dr.samb@clinichub.sn"
+          >
+        </div>
+
+
+        <div class="form-grid-2">
+
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input
+              type="text"
+              [(ngModel)]="formTelephone"
+              name="telephone"
+              placeholder="77 123 45 67"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>N° d'ordre des médecins</label>
+            <input
+              type="text"
+              [(ngModel)]="formNumeroOrdre"
+              name="numeroOrdre"
+              placeholder="SN-2014-0587"
+            >
+          </div>
+
+        </div>
+
+
+        <div class="form-group">
+          <label>Adresse</label>
+          <input
+            type="text"
+            [(ngModel)]="formAdresse"
+            name="adresse"
+            placeholder="Adresse du cabinet"
+          >
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SECTION EXERCICE                               -->
+        <!-- ============================================== -->
+
+        <h3 class="section-titre">
+          EXERCICE
+        </h3>
+
+
+        <div class="form-group">
+          <label>Spécialité</label>
+          <select
+            [(ngModel)]="formSpecialite"
+            name="specialite"
+          >
+            <option value="">Sélectionner une spécialité</option>
+            <option
+              *ngFor="let s of specialites"
+              [value]="s"
+            >
+              {{ s }}
+            </option>
+          </select>
+        </div>
+
+
+        <h3 class="section-titre">
+          DISPONIBILITÉS DU MÉDECIN
+        </h3>
+
+        <div class="cabinet-info" *ngIf="horairesCabinet">
+          Sélectionnez les journées ou demi-journées de consultation. Les plages
+          proposées correspondent aux horaires configurés pour le cabinet.
+        </div>
+
+        <div class="cabinet-info" *ngIf="!horairesCabinet">
+          Les horaires du cabinet ne sont pas chargés ; les disponibilités ne
+          peuvent pas être configurées.
+        </div>
+
+        <div class="horaires-form" *ngIf="horairesCabinet">
+          <div
+            class="horaire-ligne"
+            *ngFor="let jour of joursSemaine"
+            [class.actif]="horairesMedecin[jour.key].actif"
+            [class.ferme-cabinet]="!cabinetOuvert(jour.key)"
+          >
+            <div class="horaire-header">
+              <span class="horaire-jour-label">{{ jour.label }}</span>
+              <span class="cabinet-plage" *ngIf="cabinetOuvert(jour.key)">
+                Cabinet : {{ getCabinetPlage(jour.key) }}
+              </span>
+              <span class="cabinet-ferme" *ngIf="!cabinetOuvert(jour.key)">
+                Cabinet fermé
+              </span>
+            </div>
+
+            <div class="horaire-choix" *ngIf="cabinetOuvert(jour.key)">
+              <ng-container *ngIf="cabinetAvecPause(jour.key); else journeeComplete">
+                <label class="horaire-checkbox">
+                  <input
+                    type="checkbox"
+                    [ngModel]="plageDisponible(jour.key, 'matin')"
+                    (ngModelChange)="changerPlageDisponibilite(jour.key, 'matin', $event)"
+                    [name]="'disponibilite-matin-' + jour.key"
+                  >
+                  <span class="checkbox-custom"></span>
+                  <span class="horaire-option-label">
+                    Matin · {{ getCabinetPlageSegment(jour.key, 'matin') }}
+                  </span>
+                </label>
+
+                <label class="horaire-checkbox">
+                  <input
+                    type="checkbox"
+                    [ngModel]="plageDisponible(jour.key, 'apresMidi')"
+                    (ngModelChange)="changerPlageDisponibilite(jour.key, 'apresMidi', $event)"
+                    [name]="'disponibilite-apres-midi-' + jour.key"
+                  >
+                  <span class="checkbox-custom"></span>
+                  <span class="horaire-option-label">
+                    Après-midi · {{ getCabinetPlageSegment(jour.key, 'apresMidi') }}
+                  </span>
+                </label>
+              </ng-container>
+
+              <ng-template #journeeComplete>
+                <label class="horaire-checkbox">
+                  <input
+                    type="checkbox"
+                    [ngModel]="horairesMedecin[jour.key].actif"
+                    (ngModelChange)="changerDisponibilite(jour.key, $event)"
+                    [name]="'disponibilite-' + jour.key"
+                  >
+                  <span class="checkbox-custom"></span>
+                  <span class="horaire-option-label">Journée entière</span>
+                </label>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER MODALE -->
+
+      <div class="medecin-modal-footer">
+
+        <button
+          type="button"
+          class="btn-annuler"
+          (click)="closeForm()"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="button"
+          class="btn-ajouter"
+          [disabled]="isSaving || !horairesCabinet"
+          (click)="saveMedecin()"
+        >
+          {{
+            isSaving
+              ? 'Enregistrement...'
+              : (isEditMode
+                  ? 'Enregistrer les modifications'
+                  : 'Ajouter le médecin'
+                )
+          }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

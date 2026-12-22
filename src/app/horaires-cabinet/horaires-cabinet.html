@@ -1,0 +1,634 @@
+<!-- src/app/horaires-cabinet/horaires-cabinet.html -->
+
+<div class="horaires-page">
+
+  <!-- ========================================================= -->
+  <!-- HEADER                                                    -->
+  <!-- ========================================================= -->
+
+  <header class="horaires-header">
+
+    <h1 class="horaires-titre">
+      Horaires du cabinet
+    </h1>
+
+    <button
+      type="button"
+      class="btn-enregistrer"
+      [disabled]="isSaving"
+      (click)="enregistrer()"
+    >
+      {{ isSaving ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+
+  </header>
+
+
+  <!-- ========================================================= -->
+  <!-- CONTENU : 2 COLONNES                                      -->
+  <!-- ========================================================= -->
+
+  <div class="horaires-contenu">
+
+
+    <!-- ===================================================== -->
+    <!-- COLONNE GAUCHE : HORAIRES HEBDOMADAIRES               -->
+    <!-- ===================================================== -->
+
+    <section class="horaires-colonne-gauche">
+
+      <h2 class="section-titre">
+        Horaires d'ouverture hebdomadaires
+      </h2>
+
+
+      <div class="horaires-list">
+
+
+        <!-- ============================================== -->
+        <!-- LUNDI                                          -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!lundi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="lundi.actif"
+              name="lundiActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Lundi</span>
+          </label>
+
+          <ng-container *ngIf="lundi.actif; else lundiFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="lundi.ouverture"
+              name="lundiOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="lundi.fermeture"
+              name="lundiFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="lundi.sansPause"
+                  name="lundiSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!lundi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="lundi.pauseDebut"
+                  name="lundiPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="lundi.pauseFin"
+                  name="lundiPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #lundiFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- MARDI                                          -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!mardi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="mardi.actif"
+              name="mardiActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Mardi</span>
+          </label>
+
+          <ng-container *ngIf="mardi.actif; else mardiFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="mardi.ouverture"
+              name="mardiOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="mardi.fermeture"
+              name="mardiFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="mardi.sansPause"
+                  name="mardiSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!mardi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="mardi.pauseDebut"
+                  name="mardiPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="mardi.pauseFin"
+                  name="mardiPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #mardiFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- MERCREDI                                       -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!mercredi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="mercredi.actif"
+              name="mercrediActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Mercredi</span>
+          </label>
+
+          <ng-container *ngIf="mercredi.actif; else mercrediFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="mercredi.ouverture"
+              name="mercrediOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="mercredi.fermeture"
+              name="mercrediFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="mercredi.sansPause"
+                  name="mercrediSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!mercredi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="mercredi.pauseDebut"
+                  name="mercrediPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="mercredi.pauseFin"
+                  name="mercrediPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #mercrediFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- JEUDI                                          -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!jeudi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="jeudi.actif"
+              name="jeudiActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Jeudi</span>
+          </label>
+
+          <ng-container *ngIf="jeudi.actif; else jeudiFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="jeudi.ouverture"
+              name="jeudiOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="jeudi.fermeture"
+              name="jeudiFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="jeudi.sansPause"
+                  name="jeudiSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!jeudi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="jeudi.pauseDebut"
+                  name="jeudiPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="jeudi.pauseFin"
+                  name="jeudiPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #jeudiFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- VENDREDI                                       -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!vendredi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="vendredi.actif"
+              name="vendrediActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Vendredi</span>
+          </label>
+
+          <ng-container *ngIf="vendredi.actif; else vendrediFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="vendredi.ouverture"
+              name="vendrediOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="vendredi.fermeture"
+              name="vendrediFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="vendredi.sansPause"
+                  name="vendrediSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!vendredi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="vendredi.pauseDebut"
+                  name="vendrediPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="vendredi.pauseFin"
+                  name="vendrediPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #vendrediFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SAMEDI                                         -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!samedi.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="samedi.actif"
+              name="samediActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Samedi</span>
+          </label>
+
+          <ng-container *ngIf="samedi.actif; else samediFerme">
+
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="samedi.ouverture"
+              name="samediOuverture"
+            >
+            <input
+              type="time"
+              class="time-input"
+              [(ngModel)]="samedi.fermeture"
+              name="samediFermeture"
+            >
+
+            <div class="pause-group">
+
+              <label class="pause-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="samedi.sansPause"
+                  name="samediSansPause"
+                >
+                <span class="pause-check-box"></span>
+                <span class="pause-label">Sans pause</span>
+              </label>
+
+              <ng-container *ngIf="!samedi.sansPause">
+                <span class="pause-separator">Pause</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="samedi.pauseDebut"
+                  name="samediPauseDebut"
+                >
+                <span class="horaire-separator">–</span>
+                <input
+                  type="time"
+                  class="time-input pause-input"
+                  [(ngModel)]="samedi.pauseFin"
+                  name="samediPauseFin"
+                >
+              </ng-container>
+
+            </div>
+
+          </ng-container>
+
+          <ng-template #samediFerme>
+            <span class="jour-ferme">Fermé</span>
+          </ng-template>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- DIMANCHE                                       -->
+        <!-- ============================================== -->
+
+        <div
+          class="horaire-ligne"
+          [class.inactif]="!dimanche.actif"
+        >
+          <label class="jour-check">
+            <input
+              type="checkbox"
+              [(ngModel)]="dimanche.actif"
+              name="dimancheActif"
+            >
+            <span class="check-box"></span>
+            <span class="jour-label">Dimanche</span>
+          </label>
+
+          <span class="jour-ferme">Fermé</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- COLONNE DROITE : FERMETURES + INFO                    -->
+    <!-- ===================================================== -->
+
+    <section class="horaires-colonne-droite">
+
+      <h2 class="section-titre">
+        Jours de fermeture exceptionnelle
+      </h2>
+
+
+      <div class="fermetures-card">
+
+        <!-- ============================ -->
+        <!-- JOURS FÉRIÉS (automatiques)  -->
+        <!-- ============================ -->
+
+        <div class="feries-group">
+
+          <div class="feries-group-label">
+            Jours fériés
+          </div>
+
+          <div
+            class="ferie-item"
+            *ngFor="let jf of joursFeries; let i = index"
+          >
+            <label class="ferie-check">
+              <input
+                type="checkbox"
+                [checked]="jf.actif"
+                (change)="toggleJourFerie(i)"
+              >
+              <span class="check-box"></span>
+              <span class="ferie-label">
+                {{ formatJourFerie(jf) }}
+              </span>
+            </label>
+          </div>
+
+        </div>
+
+
+        <!-- ============================ -->
+        <!-- FERMETURES MANUELLES          -->
+        <!-- ============================ -->
+
+        <div
+          class="feries-group"
+          *ngIf="fermeturesExceptionnelles.length > 0"
+        >
+
+          <div class="feries-group-label">
+            Autres fermetures
+          </div>
+
+          <div
+            class="fermeture-item"
+            *ngFor="let f of fermeturesExceptionnelles; let i = index"
+          >
+
+            <div class="fermeture-info">
+
+              <input
+                type="date"
+                class="fermeture-date-input"
+                [(ngModel)]="f.date"
+                [name]="'date' + i"
+              >
+
+              <input
+                type="text"
+                class="fermeture-motif"
+                [(ngModel)]="f.motif"
+                [name]="'motif' + i"
+                placeholder="Motif (ex : Formation)"
+              >
+
+            </div>
+
+            <button
+              type="button"
+              class="btn-supprimer-fermeture"
+              (click)="supprimerFermeture(i)"
+              title="Supprimer"
+            >
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ============================ -->
+        <!-- AJOUTER UNE DATE              -->
+        <!-- ============================ -->
+
+        <button
+          type="button"
+          class="btn-ajouter-fermeture"
+          (click)="ajouterFermeture()"
+        >
+          <span class="plus-icon">+</span>
+          Ajouter une date
+        </button>
+
+      </div>
+
+
+      <!-- Encadré information -->
+
+      <div class="info-card">
+
+        <span class="info-icon">ℹ️</span>
+
+        <p>
+          Ces horaires définissent les plages d'ouverture du cabinet.
+          Les jours de consultation de chaque médecin doivent être sélectionnés
+          dans sa fiche et restent limités à ces plages.
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

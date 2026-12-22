@@ -1,0 +1,66 @@
+<div class="medical-record-page" *ngIf="!isLoading; else loading">
+  <header class="medical-record-header">
+    <h1>Mon dossier médical</h1>
+    <p>Informations déclarées par vous et informations cliniques de votre médecin</p>
+  </header>
+
+  <div class="medical-record-grid">
+    <section class="record-column">
+      <div class="column-heading">
+        <h2>Mes informations déclarées</h2>
+        <span class="badge readonly">Lecture seule</span>
+      </div>
+
+      <article class="record-card">
+        <div class="card-title"><span>Allergies déclarées</span></div>
+        <div class="allergy-row" *ngIf="allergies !== 'Aucune allergie déclarée'">
+          <strong>{{ allergies }}</strong>
+          <span class="badge pending">Non vérifiée</span>
+        </div>
+        <p class="empty-value" *ngIf="allergies === 'Aucune allergie déclarée'">{{ allergies }}</p>
+      </article>
+
+      <article class="record-card">
+        <div class="card-title"><span>Antécédents familiaux</span></div>
+        <p>{{ antecedents }}</p>
+      </article>
+
+      <article class="record-card">
+        <div class="card-title"><span>Traitements en cours (hors cabinet)</span></div>
+        <p>{{ traitements }}</p>
+      </article>
+
+      <article class="record-card">
+        <div class="card-title"><span>Contact d'urgence</span></div>
+        <p>{{ patient?.contactUrgence || patient?.telephoneUrgence || 'Non renseigné' }}</p>
+      </article>
+    </section>
+
+    <section class="record-column">
+      <div class="column-heading">
+        <h2>Informations cliniques</h2>
+        <span class="badge readonly">Lecture seule · saisi par le médecin</span>
+      </div>
+
+      <article class="record-card clinical-card">
+        <div><span>Groupe sanguin</span><strong>{{ groupeSanguin }}</strong></div>
+        <div><span>Taille / Poids</span><strong>{{ taillePoids }}</strong></div>
+        <div><span>Médecin traitant</span><strong>{{ medecinTraitant }}</strong></div>
+      </article>
+
+      <h2 class="history-title">Historique des consultations</h2>
+      <div class="consultation-history">
+        <article class="history-card" *ngFor="let consultation of consultations">
+          <span class="history-date">{{ formatDate(consultation.date) }}</span>
+          <strong>{{ getNomMedecin(consultation) }} — {{ getMotif(consultation) }}</strong>
+          <span>Diagnostic : {{ getDiagnostic(consultation) }}</span>
+        </article>
+        <p class="empty-value" *ngIf="consultations.length === 0">Aucune consultation enregistrée.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="medical-record-loading">Chargement de votre dossier médical...</div>
+</ng-template>

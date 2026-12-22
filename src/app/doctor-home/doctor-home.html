@@ -1,0 +1,125 @@
+<main class="doctor-dashboard">
+  <header class="doctor-welcome">
+    <div>
+      <h1>Bonjour, Dr {{ nomMedecin }}</h1>
+      <p>{{ dateAujourdhui }} · {{ totalRendezVousJour }} rendez-vous aujourd'hui</p>
+    </div>
+  </header>
+
+  <p class="dashboard-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <section class="next-patient" *ngIf="prochainRendezVous as prochain">
+    <div class="next-avatar">{{ getInitialesPatient(prochain) }}</div>
+    <div class="next-patient-info">
+      <span class="next-eyebrow">PROCHAIN PATIENT · {{ prochain.heure || '--:--' }}</span>
+      <h2>{{ getNomPatient(prochain) }}</h2>
+      <p>{{ getMotif(prochain) }}</p>
+    </div>
+    <div class="next-actions">
+      <button type="button" class="view-record" (click)="ouvrirDossier(prochain)">Voir le dossier</button>
+      <button type="button" class="start-consultation" (click)="demarrerConsultation(prochain)">
+        <i class="fas fa-play" aria-hidden="true"></i>
+        Démarrer
+      </button>
+    </div>
+  </section>
+
+  <p class="dashboard-error" *ngIf="sectionErrors.rendezVous" role="alert">
+    {{ sectionErrors.rendezVous }}
+  </p>
+
+  <section class="dashboard-stats" aria-label="Activité du jour">
+    <article class="stat-card">
+      <span>Consultations terminées</span>
+      <strong>{{ consultationsTerminees }} <small>/ {{ totalRendezVousJour }}</small></strong>
+    </article>
+    <article class="stat-card">
+      <span>Brouillons à clôturer</span>
+      <strong class="stat-warning">{{ brouillonsACloturer.length }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Résultats à examiner</span>
+      <strong class="stat-danger">{{ examensAExaminerCount }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Ordonnances du jour</span>
+      <strong>{{ sectionErrors.ordonnances ? '—' : ordonnancesDuJour }}</strong>
+    </article>
+  </section>
+
+  <div class="dashboard-columns">
+    <section class="dashboard-section agenda-section">
+      <div class="section-heading">
+        <h2>Agenda du jour</h2>
+        <a routerLink="/dashboard/planning">Voir l'agenda complet</a>
+      </div>
+
+      <div class="agenda-card">
+        <a
+          class="agenda-row"
+          *ngFor="let rdv of rendezVousDuJour"
+          [routerLink]="['/dashboard/patient']"
+          [queryParams]="{ patientId: rdv.patient?._id || rdv.patient?.id || rdv.patientId }"
+        >
+          <time>{{ rdv.heure || '--:--' }}</time>
+          <span class="agenda-patient">{{ getNomPatient(rdv) }}</span>
+          <span class="agenda-status" [ngClass]="getClasseStatutRendezVous(rdv)">
+            {{ getStatutRendezVous(rdv) }}
+          </span>
+        </a>
+        <p class="empty-state" *ngIf="!isLoading && !sectionErrors.rendezVous && rendezVousDuJour.length === 0">
+          Aucun rendez-vous prévu aujourd'hui.
+        </p>
+        <p class="empty-state" *ngIf="isLoading">Chargement de l'agenda...</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section todo-section">
+      <div class="section-heading">
+        <h2>À traiter</h2>
+      </div>
+
+      <div class="todo-list">
+        <button
+          class="todo-card draft"
+          type="button"
+          *ngFor="let consultation of brouillonsACloturer | slice:0:3"
+          (click)="ouvrirConsultation(consultation)"
+        >
+          <i class="fas fa-file-medical" aria-hidden="true"></i>
+          <span>
+            <strong>Clôturer la consultation</strong>
+            <small>{{ getNomPatient(consultation) }} · brouillon</small>
+          </span>
+          <i class="fas fa-chevron-right todo-arrow" aria-hidden="true"></i>
+        </button>
+
+        <button
+          class="todo-card result"
+          type="button"
+          *ngFor="let examen of resultatsAExaminer"
+          (click)="ouvrirExamen(examen)"
+        >
+          <i class="fas fa-vial" aria-hidden="true"></i>
+          <span>
+            <strong>Résultat reçu</strong>
+            <small>{{ getNomPatient(examen) }} · {{ getLibelleExamen(examen) }}</small>
+          </span>
+          <i class="fas fa-chevron-right todo-arrow" aria-hidden="true"></i>
+        </button>
+
+        <p class="empty-state" *ngIf="!consultationsLoading && !examensLoading
+          && !sectionErrors.consultations && !sectionErrors.examens
+          && brouillonsACloturer.length === 0 && resultatsAExaminer.length === 0">
+          Rien à traiter pour le moment.
+        </p>
+        <p class="empty-state" *ngIf="consultationsLoading || examensLoading">
+          Chargement des éléments à traiter...
+        </p>
+        <p class="section-error" *ngIf="sectionErrors.consultations || sectionErrors.examens">
+          {{ sectionErrors.consultations || sectionErrors.examens }}
+        </p>
+      </div>
+    </section>
+  </div>
+</main>

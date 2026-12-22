@@ -1,0 +1,105 @@
+<section class="preferences-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Mon compte</p>
+      <h1>Notifications</h1>
+      <p>Choisissez les alertes et les canaux que vous souhaitez utiliser.</p>
+    </div>
+  </header>
+
+  <p *ngIf="loading" class="notice">Chargement de vos préférences…</p>
+  <p *ngIf="errorMessage" class="notice notice-error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="successMessage" class="notice notice-success" role="status">{{ successMessage }}</p>
+
+  <ng-container *ngIf="preferences as settings">
+    <section class="settings-card">
+      <h2>Canaux</h2>
+      <label class="setting-row">
+        <span>
+          <strong>Dans l’application</strong>
+          <small>Afficher les alertes dans la cloche ClinicHub.</small>
+        </span>
+        <input type="checkbox" [(ngModel)]="settings.inAppEnabled" />
+      </label>
+      <label class="setting-row">
+        <span>
+          <strong>Email</strong>
+          <small>Recevoir les notifications autorisées par email.</small>
+        </span>
+        <input type="checkbox" [(ngModel)]="settings.emailEnabled" />
+      </label>
+      <p class="section-description">
+        Les emails liés à la création du compte et à la réinitialisation du mot de passe restent envoyés.
+      </p>
+      <div class="setting-row setting-disabled">
+        <span>
+          <strong>SMS</strong>
+          <small>Indisponible pour le moment : aucun fournisseur SMS n’est configuré.</small>
+        </span>
+        <input type="checkbox" disabled aria-label="SMS indisponible" />
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>Événements</h2>
+      <label class="setting-row" *ngFor="let event of settings.availableEvents">
+        <span>
+          <strong>{{ labelFor(event) }}</strong>
+          <small *ngIf="!canToggleEvent(event)">Notification de sécurité obligatoire.</small>
+        </span>
+        <input
+          type="checkbox"
+          [disabled]="!canToggleEvent(event)"
+          [checked]="isEventEnabled(event)"
+          (change)="toggleEvent(event, $event)"
+        />
+      </label>
+    </section>
+
+    <section
+      class="settings-card"
+      *ngIf="settings.availableEvents.includes('APPOINTMENT_REMINDER')"
+    >
+      <h2>Rappels de rendez-vous</h2>
+      <p class="section-description">Ils sont envoyés uniquement pour les rendez-vous confirmés.</p>
+      <label class="setting-row">
+        <span><strong>La veille (24 h avant)</strong></span>
+        <input
+          type="checkbox"
+          [checked]="isReminderEnabled(24)"
+          (change)="toggleReminder(24, $event)"
+        />
+      </label>
+      <label class="setting-row">
+        <span><strong>2 heures avant</strong></span>
+        <input
+          type="checkbox"
+          [checked]="isReminderEnabled(2)"
+          (change)="toggleReminder(2, $event)"
+        />
+      </label>
+    </section>
+
+    <button class="save-button" type="button" [disabled]="saving" (click)="save()">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer mes préférences' }}
+    </button>
+  </ng-container>
+
+  <section class="settings-card history-card">
+    <h2>Journal des envois</h2>
+    <p *ngIf="!deliveryHistory.length" class="section-description">Aucun envoi enregistré.</p>
+    <article class="history-row" *ngFor="let delivery of deliveryHistory">
+      <div>
+        <strong>{{ delivery.notificationId?.title || 'Notification' }}</strong>
+        <small>{{ delivery.channel === 'IN_APP' ? 'Dans l’application' : 'Email' }} ·
+          {{ delivery.createdAt | date:'short' }}</small>
+      </div>
+      <span class="delivery-status" [attr.data-status]="delivery.status">
+        {{ delivery.status === 'SENT' ? 'Envoyé' :
+           delivery.status === 'FAILED' ? 'Échec' :
+           delivery.status === 'RETRY' ? 'Nouvel essai prévu' :
+           delivery.status === 'CANCELLED' ? 'Annulé' : 'En attente' }}
+      </span>
+    </article>
+  </section>
+</section>

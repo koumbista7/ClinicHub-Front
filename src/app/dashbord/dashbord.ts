@@ -1,319 +1,358 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterOutlet } from '@angular/router';
+import {
+  ChangeDetectorRef,
+  Component,
+  OnDestroy,
+  OnInit,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
+
+import {
+  CommonModule,
+  isPlatformBrowser
+} from '@angular/common';
+
+import {
+  Router,
+  RouterOutlet,
+  RouterLink,
+  RouterLinkActive
+} from '@angular/router';
+
+import { AuthService } from '../services/auth.service';
+import { NotificationService } from '../services/notification.service';
+import { Subscription, interval } from 'rxjs';
+
+
+interface UtilisateurConnecte {
+  prenom?: string;
+  nom?: string;
+  role?: string;
+}
 
 
 @Component({
   selector: 'app-dashbord',
   standalone: true,
+
   imports: [
     CommonModule,
-    RouterOutlet
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive
   ],
+
   templateUrl: './dashbord.html',
   styleUrls: ['./dashbord.css']
 })
 
 
-export class Dashbord {
+export class Dashbord implements OnInit, OnDestroy {
 
-
-  constructor(
-    private router: Router
-  ){}
-
-
-
-  // =========================
-  // UTILISATEUR
-  // =========================
-
-  userName = '';
-
-  userInitials = 'DK';
-
-  userRole = 'Médecin généraliste';
-
-  notificationCount = 0;
-
-  currentDate = new Date().toLocaleDateString('fr-FR');
-
-
-
-
-
-  // =========================
-  // SIDEBAR
-  // =========================
+  initiales: string = '';
 
   sidebarVisible = true;
 
+  notificationsOpen = false;
 
-  activeMenu = 'Tableau de bord';
+  utilisateur: UtilisateurConnecte | null = null;
+  notificationError = '';
+
+  private isBrowser: boolean;
+  private notificationRefresh?: Subscription;
 
 
+  constructor(
+    private authService: AuthService,
+    private notificationService: NotificationService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
 
-  toggleSidebar(){
+    @Inject(PLATFORM_ID)
+    private platformId: Object
+  ) {
 
-    this.sidebarVisible = !this.sidebarVisible;
+    this.isBrowser = isPlatformBrowser(this.platformId);
+
+  }
+
+  get notifications$() {
+    return this.notificationService.notifications$;
+  }
+
+  get unreadCount$() {
+    return this.notificationService.unreadCount$;
+  }
+
+  ngOnInit(): void {
+
+    /*
+     * IMPORTANT :
+     * localStorage et les tokens existent uniquement
+     * dans le navigateur.
+     *
+     * Pendant le SSR, on ne fait rien.
+     */
+
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.chargerUtilisateurConnecte();
+    this.calculerInitiales();
+    this.refreshNotifications();
+    this.notificationRefresh = interval(30_000).subscribe(() => {
+      this.refreshNotifications();
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.notificationRefresh?.unsubscribe();
+  }
+
+
+  // ==========================================
+  // CALCULER LES INITIALES
+  // ==========================================
+
+  calculerInitiales(): void {
+
+    if (!this.isBrowser) {
+      return;
+    }
+
+    const nom =
+      localStorage.getItem('user_nom') || '';
+
+    const prenom =
+      localStorage.getItem('user_prenom') || '';
+
+    this.initiales = (
+      (prenom.charAt(0) || '') +
+      (nom.charAt(0) || '')
+    ).toUpperCase();
+
+    this.cdr.detectChanges();
 
   }
 
 
+  // ==========================================
+  // APRÈS AFFICHAGE
+  // ==========================================
 
+  ngAfterViewInit(): void {
 
-  selectMenu(menu:string){
-
-
-    this.activeMenu = menu;
-
-
-
-    switch(menu){
-
-
-      case 'Agenda':
-
-        this.router.navigate([
-          '/dashboard/agenda'
-        ]);
-
-      break;
-
-
-
-      case 'Tableau de bord':
-
-        this.router.navigate([
-          '/dashboard'
-        ]);
-
-      break;
-
-
-
-      default:
-
-        console.log(menu);
-
+    if (!this.isBrowser) {
+      return;
     }
 
-
+    this.cdr.detectChanges();
 
   }
 
 
+  // ==========================================
+  // SIDEBAR
+  // ==========================================
+
+  toggleSidebar(): void {
+
+    this.sidebarVisible =
+      !this.sidebarVisible;
+
+  }
+
+  toggleNotifications(): void {
+    this.notificationsOpen = !this.notificationsOpen;
+    if (this.notificationsOpen) this.refreshNotifications();
+  }
+
+  dismissNotification(id: string): void {
+    this.notificationService.markRead(id).subscribe({
+      error: (error) => {
+        console.error('Erreur lors du marquage de la notification comme lue :', error);
+        this.notificationError = 'Impossible de mettre à jour cette notification.';
+      },
+    });
+  }
+
+  clearNotifications(): void {
+    this.notificationService.markAllRead().subscribe({
+      error: (error) => {
+        console.error('Erreur lors du marquage des notifications comme lues :', error);
+        this.notificationError = 'Impossible de mettre à jour les notifications.';
+      },
+    });
+  }
+
+  private refreshNotifications(): void {
+    this.notificationService.loadNotifications().subscribe({
+      next: () => this.notificationError = '',
+      error: (error) => {
+        console.error('Erreur lors du chargement des notifications :', error);
+        this.notificationError = 'Les notifications sont momentanément indisponibles.';
+      },
+    });
+  }
 
 
+  // ==========================================
+  // CHARGER UTILISATEUR CONNECTÉ
+  // ==========================================
 
-  logout(){
+  chargerUtilisateurConnecte(): void {
 
-    this.router.navigate(['/login']);
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.authService.getProfile().subscribe({
+
+      next: (user: UtilisateurConnecte) => {
+
+        console.log(
+          'UTILISATEUR CONNECTÉ :',
+          user
+        );
+
+        this.utilisateur = user;
+
+        /*
+         * Mettre également à jour les initiales
+         * à partir de l'utilisateur récupéré.
+         */
+
+        const prenom =
+          user?.prenom || '';
+
+        const nom =
+          user?.nom || '';
+
+        this.initiales = (
+          (prenom.charAt(0) || '') +
+          (nom.charAt(0) || '')
+        ).toUpperCase();
+
+        this.cdr.detectChanges();
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          'Erreur récupération utilisateur connecté :',
+          error
+        );
+
+      }
+
+    });
 
   }
 
 
+  // ==========================================
+  // NOM UTILISATEUR
+  // ==========================================
 
+  get userName(): string {
 
-
-
-
-  // =========================
-  // MENU DOCTEUR
-  // =========================
-
-
-  menuDoctor = [
-
-    {
-      icon:'🏠',
-      label:'Tableau de bord'
-    },
-
-
-    {
-      icon:'📅',
-      label:'Agenda'
-    },
-
-
-    {
-      icon:'👥',
-      label:'Patients'
-    },
-
-
-    {
-      icon:'🩺',
-      label:'Consultations'
-    },
-
-
-    {
-      icon:'💊',
-      label:'Prescriptions'
-    },
-
-
-    {
-      icon:'🧪',
-      label:'Examens'
-    },
-
-
-    {
-      icon:'📂',
-      label:'Documents'
-    },
-
-
-    {
-      icon:'🔔',
-      label:'Notifications',
-      badge:0
+    if (!this.utilisateur) {
+      return '';
     }
 
-  ];
+    return `
+      ${this.utilisateur.prenom || ''}
+      ${this.utilisateur.nom || ''}
+    `.trim();
+
+  }
 
 
+  // ==========================================
+  // ROLE UTILISATEUR
+  // ==========================================
+
+  get userRole(): string {
+
+    const role = Array.isArray(this.utilisateur?.role)
+      ? this.utilisateur?.role[0]
+      : this.utilisateur?.role;
+
+    return String(role || '')
+      .toUpperCase()
+      .replace(/^ROLE_/, '')
+      .replace(/[\s-]+/g, '_');
+
+  }
+
+  get userRoleLabel(): string {
+    return this.userRole.replace(/_/g, ' ');
+  }
 
 
+  // ==========================================
+  // INITIALES UTILISATEUR
+  // ==========================================
 
+  get userInitials(): string {
 
+    if (this.utilisateur) {
 
-  // =========================
-  // AUTRES
-  // =========================
+      const prenom =
+        this.utilisateur.prenom?.charAt(0) || '';
 
+      const nom =
+        this.utilisateur.nom?.charAt(0) || '';
 
-  menuOther = [
+      return (
+        `${prenom}${nom}`
+      ).toUpperCase();
 
-
-    {
-      icon:'👤',
-      label:'Mon profil'
-    },
-
-
-    {
-      icon:'⚙️',
-      label:'Paramètres'
-    },
-
-
-    {
-      icon:'❓',
-      label:'Aide & Support'
     }
 
+    return this.initiales;
 
-  ];
-
-
-
+  }
 
 
+  // ==========================================
+  // LOGOUT
+  // ==========================================
 
+  logout(): void {
 
-
-  // =========================
-  // DASHBOARD
-  // =========================
-
-
-  overviewCards=[
-
-
-    {
-      icon:'📅',
-      label:'Rendez-vous du jour',
-      value:0,
-      sub:''
-    },
-
-
-    {
-      icon:'👥',
-      label:'Patients suivis',
-      value:0,
-      sub:''
-    },
-
-
-    {
-      icon:'🩺',
-      label:'Consultations',
-      value:0,
-      sub:''
-    },
-
-
-    {
-      icon:'🧪',
-      label:'Examens en attente',
-      value:0,
-      sub:''
+    if (!this.isBrowser) {
+      return;
     }
 
+    /*
+     * On utilise AuthService pour nettoyer
+     * le token + utilisateur.
+     */
 
-  ];
+    this.authService.logout().subscribe({
 
+      next: () => {
 
+        this.router.navigate(['/login']);
 
+      },
 
+      error: () => {
 
-  appointments:any[]=[];
+        /*
+         * Même si le serveur refuse le logout,
+         * AuthService nettoie normalement la session.
+         */
 
+        this.router.navigate(['/login']);
 
+      }
 
+    });
 
-
-  stats=[
-
-
-    {
-      label:'Consultations',
-      value:0,
-      percent:''
-    },
-
-
-    {
-      label:'Patients',
-      value:0,
-      percent:''
-    },
-
-
-    {
-      label:'Prescriptions',
-      value:0,
-      percent:''
-    }
-
-
-  ];
-
-
-
-
-
-  totalActivity=0;
-
-
-
-
-
-
-  reminders=[
-
-    {
-      title:'',
-      subtitle:''
-    }
-
-  ];
-
-
+  }
 
 }

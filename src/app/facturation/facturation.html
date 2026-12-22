@@ -1,0 +1,292 @@
+<section class="facturation-page">
+
+  <!-- ============================================================
+       VUE RESPONSABLE CABINET
+       ============================================================ -->
+  <ng-container *ngIf="isResponsableCabinet; else nonResponsableFacturation">
+    <div class="facturation-layout manager-layout">
+      <div class="facturation-header-row manager-heading">
+        <h1>Facturation</h1>
+        <div class="manager-actions">
+          <label class="month-selector">
+            <span class="sr-only">Mois de facturation</span>
+            <input type="month" [(ngModel)]="moisSelectionne" (change)="setMoisSelectionne()" />
+          </label>
+          <button class="export-btn" type="button" (click)="exporterFactures()">
+            <span aria-hidden="true">↓</span> Exporter
+          </button>
+        </div>
+      </div>
+
+      <div class="manager-stats">
+        <article class="manager-stat"><span>Facturé ce mois</span><strong>{{ getMontantFormate(totalFactureMois) }}</strong></article>
+        <article class="manager-stat"><span>Encaissé</span><strong class="stat-success">{{ getMontantFormate(totalEncaisseMois) }}</strong></article>
+        <article class="manager-stat"><span>Impayés</span><strong class="stat-danger">{{ getMontantFormate(totalImpayesMois) }}</strong></article>
+        <article class="manager-stat"><span>Taux de recouvrement</span><strong>{{ tauxRecouvrement }}%</strong></article>
+      </div>
+
+      <div class="manager-content-grid">
+        <section class="revenue-panel" aria-labelledby="revenue-title">
+          <div class="panel-heading"><h2 id="revenue-title">Revenus par médecin</h2></div>
+          <div class="doctor-revenue-list" *ngIf="revenusParMedecin.length; else noDoctorRevenue">
+            <div class="doctor-revenue" *ngFor="let revenu of revenusParMedecin">
+              <div class="doctor-revenue-label"><span>{{ revenu.nom }}</span><span>{{ getMontantFormate(revenu.montant) }}</span></div>
+              <div class="revenue-track"><span [style.width.%]="revenu.pourcentage"></span></div>
+            </div>
+          </div>
+          <ng-template #noDoctorRevenue><p class="panel-empty">Aucun revenu médecin disponible.</p></ng-template>
+        </section>
+
+        <section class="recent-invoices" aria-labelledby="recent-invoices-title">
+          <div class="panel-heading"><h2 id="recent-invoices-title">Dernières factures</h2><button class="link-btn" type="button" (click)="setFiltre('toutes')">Voir tout</button></div>
+          <div class="manager-table-wrap">
+            <table class="manager-table">
+              <thead><tr><th>N°</th><th>Patient</th><th>Par</th><th>Montant</th><th>Statut</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let facture of facturesRecentes; trackBy: trackByFactureId">
+                  <td>{{ facture.reference || facture.code }}</td><td>{{ facture.patientNom || 'Patient inconnu' }}</td><td>{{ facture.encaissePar || 'Non renseigné' }}</td><td>{{ getMontantFormate(facture.montant) }}</td>
+                  <td><span [class]="'manager-status ' + (facture.statut === 'Payée' ? 'paid' : 'pending')">{{ facture.statut }}</span></td>
+                </tr>
+                <tr *ngIf="!facturesRecentes.length"><td colspan="5" class="panel-empty">Aucune facture disponible.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #nonResponsableFacturation>
+
+  <!-- ============================================================
+       VUE SECRÉTAIRE
+       ============================================================ -->
+  <ng-container *ngIf="isSecretaire; else patientFacturation">
+
+
+
+    <div class="facturation-layout secretary-layout">
+
+      <div class="facturation-header-row secretary-heading">
+        <h1>Paiements</h1>
+        <button class="primary-btn" type="button" (click)="ouvrirEncaissementGlobal()">
+          <span aria-hidden="true">＋</span> Encaisser un paiement
+        </button>
+      </div>
+
+      <!-- Statistiques -->
+      <div class="payment-stats">
+        <article class="stat-item">
+          <span>Encaissé aujourd'hui</span>
+          <strong>{{ isLoading ? '...' : getMontantFormate(encaisseAujourdhui) }}</strong>
+        </article>
+        <article class="stat-item">
+          <span>En attente</span>
+          <strong class="pending-total">{{ isLoading ? '...' : getMontantFormate(soldeRestant) }}</strong>
+        </article>
+        <article class="stat-item">
+          <span>Total ce mois</span>
+          <strong>{{ isLoading ? '...' : getMontantFormate(totalMois) }}</strong>
+        </article>
+      </div>
+
+      <!-- Onglets de filtre -->
+      <nav class="tabs" aria-label="Filtrer les paiements">
+        <button type="button" [class.active]="filtreActif === 'toutes'" (click)="setFiltre('toutes')">Toutes</button>
+        <button type="button" [class.active]="filtreActif === 'en-attente'" (click)="setFiltre('en-attente')">En attente</button>
+        <button type="button" [class.active]="filtreActif === 'payees'" (click)="setFiltre('payees')">Payées</button>
+      </nav>
+
+      <!-- Tableau des paiements -->
+      <div class="payment-table-wrap">
+        <table class="payment-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Prestation</th>
+              <th>Date</th>
+              <th>Montant</th>
+              <th>Statut</th>
+              <th aria-label="Action"></th>
+            </tr>
+          </thead>
+
+          <tbody *ngIf="!isLoading">
+            <tr *ngFor="let facture of facturesFiltrees; trackBy: trackByFactureId">
+              <td class="patient-cell">
+                <span class="patient-avatar">{{ getInitiales(facture.patientNom) }}</span>
+                {{ facture.patientNom || 'Patient inconnu' }}
+              </td>
+              <td>{{ facture.libelle }}</td>
+              <td>{{ libelleDate(facture) }}</td>
+              <td class="table-amount">{{ getMontantFormate(facture.montant) }}</td>
+              <td>
+                <span [class]="'payment-status ' + (facture.statut === 'Payée' ? 'paid' : 'pending')">
+                  {{ facture.statut }}
+                </span>
+              </td>
+              <td>
+                <button
+  *ngIf="facture.statut !== 'Payée'"
+  class="collect-btn"
+  type="button"
+  [disabled]="factureEnCours === getId(facture)"
+  (click)="encaisser(facture)"
+>
+  {{ factureEnCours === getId(facture) ? 'Encaissement...' : 'Encaisser' }}
+</button>
+
+                <button
+                  *ngIf="facture.statut === 'Payée'"
+                  class="pdf-btn"
+                  type="button"
+                  (click)="telechargerPdf(facture)"
+                  aria-label="Télécharger la facture PDF"
+                  title="Télécharger le PDF"
+                >
+                  ↓
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="facturesFiltrees.length === 0">
+              <td colspan="6" class="table-empty">
+                {{ erreurChargement || 'Aucun paiement trouvé.' }}
+              </td>
+            </tr>
+          </tbody>
+
+          <tbody *ngIf="isLoading">
+            <tr><td colspan="6" class="table-empty">Chargement des paiements...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="action-message" *ngIf="messageAction" role="status">{{ messageAction }}</p>
+    </div>
+
+    <app-modale-nouvelle-facture
+      *ngIf="afficherModaleFacture"
+      [patientPreSelectionne]="patientPreSelectionne"
+      (fermer)="fermerModaleFacture()"
+      (factureCreee)="onFactureCreee()"
+    ></app-modale-nouvelle-facture>
+  </ng-container>
+
+  <!-- ============================================================
+       VUE PATIENT
+       ============================================================ -->
+  <ng-template #patientFacturation>
+
+
+    <div class="facturation-layout">
+
+      <div class="facturation-header-row">
+        <div>
+          <h1>Facturation</h1>
+          <p>Historique de vos factures et paiements</p>
+        </div>
+      </div>
+
+      <div class="solde-card">
+        <div class="solde-label">Solde restant à payer</div>
+        <div class="solde-amount">
+          {{ isLoading ? 'Chargement...' : getMontantFormate(soldeRestant) }}
+        </div>
+        <button class="primary-btn" type="button" (click)="payerMaintenant()">
+          Payer maintenant
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" [class.active]="filtreActif === 'toutes'" (click)="setFiltre('toutes')">Toutes</button>
+        <button type="button" [class.active]="filtreActif === 'en-attente'" (click)="setFiltre('en-attente')">En attente</button>
+        <button type="button" [class.active]="filtreActif === 'payees'" (click)="setFiltre('payees')">Payées</button>
+      </div>
+
+      <div class="facture-list" *ngIf="!isLoading; else loadingFactures">
+        <article
+          class="facture-item"
+          *ngFor="let facture of facturesFiltrees; trackBy: trackByFactureId"
+          [class.paid]="facture.statut === 'Payée'"
+          [class.unpaid]="facture.statut === 'En attente'"
+        >
+          <div class="facture-bar"
+               [class.paid]="facture.statut === 'Payée'"
+               [class.unpaid]="facture.statut === 'En attente'"></div>
+
+          <div class="facture-meta">
+            <div class="facture-code">{{ facture.code }}</div>
+            <div class="facture-date">{{ formatDate(facture.date) }}</div>
+            <div class="facture-libelle">{{ facture.libelle }}</div>
+          </div>
+
+          <div class="facture-montant">{{ getMontantFormate(facture.montant) }}</div>
+
+          <div class="facture-actions">
+            <span [class]="getBadgeClass(facture.statut)">{{ facture.statut }}</span>
+            <button
+              type="button"
+              class="pdf-btn preview-btn"
+              (click)="previsualiserPdf(facture)"
+              aria-label="Voir la facture sans la télécharger"
+              title="Voir la facture"
+            >
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="pdf-btn"
+              (click)="telechargerPdf(facture)"
+              aria-label="Télécharger le PDF"
+              title="Télécharger le PDF"
+            >
+              <i class="fas fa-file-pdf" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>
+
+        <div class="empty-state" *ngIf="facturesFiltrees.length === 0">
+          {{ erreurChargement || 'Aucune facture trouvée pour ce patient.' }}
+        </div>
+      </div>
+
+      <ng-template #loadingFactures>
+        <div class="empty-state">Chargement des factures...</div>
+      </ng-template>
+    </div>
+  </ng-template>
+  </ng-template>
+</section>
+
+<div
+  class="facture-preview-overlay"
+  *ngIf="factureApercuUrl"
+  (click)="fermerApercuFacture()"
+  (keydown.escape)="fermerApercuFacture()"
+>
+  <section
+    class="facture-preview-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="factureApercuTitre"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="facture-preview-header">
+      <h2>{{ factureApercuTitre }}</h2>
+      <button
+        type="button"
+        class="facture-preview-close"
+        aria-label="Fermer l’aperçu"
+        (click)="fermerApercuFacture()"
+      >
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </header>
+    <iframe
+      class="facture-preview-frame"
+      [src]="factureApercuUrl"
+      [title]="factureApercuTitre"
+    ></iframe>
+  </section>
+</div>

@@ -8,23 +8,32 @@ import { User } from '../models/user.model';
 })
 export class UserService {
 
-  private api = 'http://localhost:3000/user';
+  private apiUrl = 'http://localhost:3000/api/user';
 
   constructor(private http: HttpClient) {}
 
   getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(this.api);
+    return this.http.get<User[]>(this.apiUrl);
   }
 
   getUser(id: string): Observable<User> {
-    return this.http.get<User>(`${this.api}/${id}`);
+    return this.http.get<User>(`${this.apiUrl}/${id}`);
   }
 
+  createUser(data: User): Observable<User> {
+    return this.http.post<User>(this.apiUrl, data);
+  }
+updateStatus(id: string, status: string): Observable<User> {
+  return this.http.patch<User>(
+    `${this.apiUrl}/status/${id}`,
+    { status }
+  );
+}
   updateUser(id: string, data: Partial<User>): Observable<User> {
-    return this.http.patch<User>(`${this.api}/${id}`, data);
+    return this.http.patch<User>(`${this.apiUrl}/${id}`, data);
   }
 
-  deleteUser(id: string) {
-    return this.http.delete(`${this.api}/${id}`);
+  deleteUser(id: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
   }
 }

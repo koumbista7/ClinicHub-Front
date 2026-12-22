@@ -6,4 +6,5 @@ export interface User {
   email: string;
   role: string;
   authId?: string;
+  status:string;
 }

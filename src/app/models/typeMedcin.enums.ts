@@ -1,9 +1,4 @@
 
-
-
-
-
-
 export enum TypeMedecin {
 
   GENERALISTE = 'Médecin Généraliste',

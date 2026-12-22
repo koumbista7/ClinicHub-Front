@@ -1,0 +1,314 @@
+<!-- src/app/examen/examen.html -->
+
+<div class="examen-page">
+
+  <!-- ========================================================= -->
+  <!-- HEADER                                                    -->
+  <!-- ========================================================= -->
+
+  <header class="examen-page-header">
+
+    <h1 class="examen-page-title">
+      Examens
+    </h1>
+
+    <button
+      type="button"
+      class="btn-prescrire-header"
+      (click)="ouvrirFormulaire()"
+    >
+      <span class="btn-icon">📋</span>
+      Prescrire un examen
+    </button>
+
+  </header>
+
+
+  <!-- ========================================================= -->
+  <!-- ONGLETS FILTRES                                           -->
+  <!-- ========================================================= -->
+
+  <div class="examen-filtres">
+
+    <button
+      type="button"
+      class="filtre-btn"
+      [class.actif]="filtreActif === 'TOUS'"
+      (click)="changerFiltre('TOUS')"
+    >
+      Toutes ({{ nbToutes }})
+    </button>
+
+    <button
+      type="button"
+      class="filtre-btn"
+      [class.actif]="filtreActif === 'EN_ATTENTE'"
+      (click)="changerFiltre('EN_ATTENTE')"
+    >
+      En attente ({{ nbEnAttente }})
+    </button>
+
+    <button
+      type="button"
+      class="filtre-btn"
+      [class.actif]="filtreActif === 'RESULTAT_RECU'"
+      (click)="changerFiltre('RESULTAT_RECU')"
+    >
+      Résultats reçus ({{ nbResultatRecu }})
+    </button>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- LISTE DES EXAMENS                                         -->
+  <!-- ========================================================= -->
+
+  <div class="examen-liste">
+
+    <p class="message-error" *ngIf="messageErreur" role="alert">
+      {{ messageErreur }}
+    </p>
+
+    <div class="examen-empty" *ngIf="chargement">
+      <p>Chargement des demandes d’examen...</p>
+    </div>
+
+    <article
+      class="examen-card"
+      *ngFor="let demande of demandesFiltrees"
+      [class.examen-attente]="demande.statut === 'EN_ATTENTE'"
+      [class.examen-recue]="demande.statut === 'RESULTAT_RECU'"
+      [class.examen-annule]="demande.statut === 'ANNULE'"
+    >
+
+      <!-- Avatar -->
+
+      <div class="examen-avatar">
+        {{ getInitialesPatient(demande) }}
+      </div>
+
+
+      <!-- Contenu -->
+
+      <div class="examen-contenu">
+
+        <strong class="examen-titre">
+          {{ getNomPatientExamen(demande) }} — {{ demande.examen }}
+        </strong>
+
+        <span class="examen-date">
+          {{ getDateInfoExamen(demande) }}
+        </span>
+
+      </div>
+
+
+      <!-- Badge statut -->
+
+      <span
+        class="examen-badge"
+        [ngClass]="getBadgeClassExamen(demande.statut)"
+      >
+        {{ getBadgeLabelExamen(demande.statut) }}
+      </span>
+
+    </article>
+
+
+    <!-- État vide -->
+
+    <div
+      class="examen-empty"
+      *ngIf="!chargement && !messageErreur && demandesFiltrees.length === 0"
+    >
+      <p>Aucune demande d'examen.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- NOTE D'INFORMATION                                        -->
+  <!-- ========================================================= -->
+
+  <div class="examen-note">
+
+    <span class="note-icon">ℹ️</span>
+
+    <span>
+      Une fois le résultat téléchargé ici, il devient automatiquement
+      visible pour le patient dans « Mes documents ».
+    </span>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE — PRESCRIRE UN EXAMEN                              -->
+  <!-- ========================================================= -->
+
+  <div
+    class="examen-modal-overlay"
+    *ngIf="showFormModal"
+    (click)="fermerFormulaire()"
+  >
+
+    <div
+      class="examen-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- HEADER -->
+
+      <div class="examen-modal-header">
+
+        <div>
+
+          <span class="modal-kicker">
+            Nouvelle demande
+          </span>
+
+          <h2>
+            🧪 Prescrire un examen
+          </h2>
+
+          <p>
+            Créer une demande d'examen pour le patient.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="fermerFormulaire()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- Message succès -->
+
+      <div
+        *ngIf="messageSucces"
+        class="message-success"
+      >
+        {{ messageSucces }}
+      </div>
+
+
+      <!-- Message erreur -->
+
+      <div
+        *ngIf="messageErreur"
+        class="message-error"
+      >
+        {{ messageErreur }}
+      </div>
+
+
+      <!-- Formulaire -->
+
+      <div class="form-grid">
+
+        <!-- Type -->
+
+        <div class="form-group">
+          <label>Type d'examen</label>
+          <select
+            [(ngModel)]="formulaireExamen.type"
+            name="type"
+          >
+            <option value="LABORATOIRE">Laboratoire</option>
+            <option value="IMAGERIE">Imagerie</option>
+          </select>
+        </div>
+
+
+        <!-- Examen -->
+
+        <div class="form-group">
+          <label>Examen demandé</label>
+          <input
+            type="text"
+            [(ngModel)]="formulaireExamen.examen"
+            name="examen"
+            placeholder="Ex : Radiographie thoracique"
+          />
+        </div>
+
+
+        <!-- Priorité -->
+
+        <div class="form-group">
+          <label>Priorité</label>
+          <select
+            [(ngModel)]="formulaireExamen.priorite"
+            name="priorite"
+          >
+            <option value="NORMALE">Normale</option>
+            <option value="URGENTE">Urgente</option>
+          </select>
+        </div>
+
+
+        <!-- Laboratoire -->
+
+        <div class="form-group">
+          <label>Laboratoire / Centre</label>
+          <input
+            type="text"
+            [(ngModel)]="formulaireExamen.laboratoire"
+            name="laboratoire"
+            placeholder="Ex : Laboratoire Thiès Nones"
+          />
+        </div>
+
+
+        <!-- Contexte -->
+
+        <div class="form-group full-width">
+          <label>Contexte clinique</label>
+          <textarea
+            [(ngModel)]="formulaireExamen.contexteClinique"
+            name="contexteClinique"
+            rows="5"
+            placeholder="Précisions utiles pour le laboratoire ou le centre..."
+          ></textarea>
+        </div>
+
+      </div>
+
+
+      <!-- Actions -->
+
+      <div class="examen-modal-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="fermerFormulaire()"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="button"
+          class="btn-primary"
+          [disabled]="chargement"
+          (click)="envoyerDemande()"
+        >
+          <span *ngIf="!chargement">Envoyer la demande</span>
+          <span *ngIf="chargement">Enregistrement...</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

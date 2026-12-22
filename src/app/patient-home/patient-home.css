@@ -1,0 +1,102 @@
+.patient-home {
+  max-width: 980px;
+  margin: 0 auto;
+  color: #202522;
+}
+
+.patient-welcome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid #e2dfd6;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.patient-avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 50%;
+  background: #1f815c;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.patient-welcome-copy { flex: 1; min-width: 0; }
+.patient-welcome h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.patient-welcome p { margin: 0; color: #777872; font-size: 14px; }
+
+.patient-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 192px;
+  min-height: 52px;
+  border-radius: 12px;
+  background: #0b4f3b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.patient-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; }
+.patient-stats article { padding: 17px 20px; border: 1px solid #e2dfd6; border-radius: 14px; background: #fff; }
+.patient-stats span { display: block; color: #888983; font-size: 14px; }
+.patient-stats strong { display: block; margin-top: 6px; font-size: 25px; font-weight: 500; }
+
+.patient-home-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr); gap: 20px; }
+.patient-home-section { min-width: 0; }
+.patient-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+.patient-section-heading h2, .medical-file h2 { margin: 0; font-size: 18px; font-weight: 500; }
+.patient-section-heading a { color: #6f716c; font-size: 14px; text-decoration: none; }
+
+.next-appointment, .medical-file-card, .patient-documents-preview { border: 1px solid #e2dfd6; border-radius: 14px; background: #fff; }
+.next-appointment { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 19px 20px; border-left: 5px solid #0b4f3b; }
+.appointment-date { display: flex; flex-direction: column; gap: 4px; color: #777872; font-size: 13px; }
+.appointment-date strong { color: #26362d; font-size: 15px; }
+.appointment-details { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.appointment-details strong { font-size: 16px; }
+.appointment-details span { font-size: 15px; }
+.appointment-details small { color: #777872; }
+.appointment-actions { display: flex; gap: 8px; }
+.appointment-actions button { padding: 9px 12px; border: 1px solid #c9c7c0; border-radius: 9px; background: #fff; cursor: pointer; }
+.appointment-actions .muted { border: 0; background: #efeee9; color: #6f716c; }
+
+.medical-file { margin-top: 22px; }
+.medical-file-card { padding: 16px 20px; }
+.medical-file-card div { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px solid #ebe9e3; }
+.medical-file-card div:last-child { border-bottom: 0; }
+.medical-file-card span { color: #777872; }
+.medical-file-card strong { font-weight: 500; text-align: right; }
+
+.patient-documents-preview { padding: 18px; }
+.document-preview-list { display: grid; gap: 10px; }
+.document-preview-list article { display: grid; grid-template-columns: 22px minmax(0, 1fr) 14px; align-items: center; gap: 10px; min-height: 68px; padding: 12px 13px; border: 1px solid #e7e4dc; border-radius: 12px; }
+.document-preview-list article > i:first-child { color: #0b4f3b; }
+.document-preview-list strong, .document-preview-list span { display: block; }
+.document-preview-list strong { font-size: 14px; font-weight: 500; }
+.document-preview-list span { margin-top: 4px; color: #858680; font-size: 13px; }
+.document-preview-list article > i:last-child { color: #92938e; font-size: 12px; }
+.patient-empty, .patient-home-loading { color: #777872; font-size: 14px; }
+.patient-home-loading { padding: 30px; text-align: center; }
+
+@media (max-width: 800px) {
+  .patient-home-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .patient-welcome { align-items: flex-start; flex-wrap: wrap; }
+  .patient-primary-action { width: 100%; }
+  .patient-stats { grid-template-columns: 1fr; }
+  .next-appointment { grid-template-columns: 1fr; }
+  .appointment-actions { width: 100%; }
+  .appointment-actions button { flex: 1; }
+}

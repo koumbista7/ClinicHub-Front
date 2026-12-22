@@ -1,515 +1,292 @@
-
 <div class="dashboard-page">
 
-  <!-- SIDEBAR -->
+  <!-- ================= SIDEBAR ================= -->
+
   <aside class="sidebar" [class.closed]="!sidebarVisible">
 
     <div class="brand">
-      <div class="brand-logo">
-        ❤️
-      </div>
-
+      <div class="brand-logo">❤️</div>
       <div>
-        <h1>ClinicHub</h1>
-        <p>Gestion médicale</p>
+        <h1 *ngIf="sidebarVisible">ClinicHub</h1>
+        <p *ngIf="sidebarVisible">Gestion médicale</p>
       </div>
     </div>
 
-
-    <button class="sidebar-toggle"
-            type="button"
-            (click)="toggleSidebar()">
-      ☰
-    </button>
-
-
-
-    <!-- ESPACE DOCTEUR -->
     <nav class="menu-section">
 
-      <div class="section-title">
-        ESPACE DOCTEUR
-      </div>
+      <!-- ============================================ -->
+      <!-- MENU PATIENT                                  -->
+      <!-- ============================================ -->
+      <ul *ngIf="userRole === 'PATIENT'">
+
+        <li routerLink="/dashboard" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon"><i class="fas fa-home"></i></span>
+          <span>Tableau de bord</span>
+        </li>
+
+        <li routerLink="/dashboard/planning" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-calendar-check"></i></span>
+          <span>Mes rendez-vous</span>
+        </li>
+
+        <li routerLink="/dashboard/documents" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-folder-open"></i></span>
+          <span>Mes documents</span>
+        </li>
+
+        <li routerLink="/dashboard/medical-record" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-file-medical"></i></span>
+          <span>Mon dossier médical</span>
+        </li>
+
+        <li routerLink="/dashboard/facturation" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-file-invoice-dollar"></i></span>
+          <span>Facturation</span>
+        </li>
+
+      </ul>
+
+      <!-- ============================================ -->
+      <!-- MENU SECRÉTAIRE                               -->
+      <!-- ============================================ -->
+      <ul *ngIf="userRole === 'SECRETAIRE'">
+
+        <li routerLink="/dashboard" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon"><i class="fas fa-home"></i></span>
+          <span>Tableau de bord</span>
+        </li>
+
+        <li routerLink="/dashboard/patient" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-user-injured"></i></span>
+          <span>Patients</span>
+        </li>
+
+        <li routerLink="/dashboard/planning" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-calendar-alt"></i></span>
+          <span>Agenda</span>
+        </li>
+
+        <li routerLink="/dashboard/facturation" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-credit-card"></i></span>
+          <span>Paiements</span>
+        </li>
 
 
-      <ul>
+      </ul>
 
-        <li *ngFor="let item of menuDoctor"
-            [class.active]="item.label === activeMenu"
-            (click)="selectMenu(item.label)">
+      <!-- ============================================ -->
+      <!-- MENU MÉDECIN                                  -->
+      <!-- ============================================ -->
+      <ul *ngIf="userRole === 'MEDECIN'">
 
-          <span class="icon">
-            {{ item.icon }}
-          </span>
+        <li routerLink="/dashboard" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon"><i class="fas fa-home"></i></span>
+          <span>Tableau de bord</span>
+        </li>
 
-          <span>
-            {{ item.label }}
-          </span>
+        <li routerLink="/dashboard/planning" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-calendar-alt"></i></span>
+          <span>Agenda</span>
+        </li>
 
+        <li routerLink="/dashboard/patient" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-user-injured"></i></span>
+          <span>Patients</span>
+        </li>
 
-          <span *ngIf="item.badge"
-                class="badge">
-            {{ item.badge }}
-          </span>
+        <li routerLink="/dashboard/consultation" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-stethoscope"></i></span>
+          <span>Consultations</span>
+        </li>
 
+        <li routerLink="/dashboard/prescription" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-pills"></i></span>
+          <span>Prescriptions</span>
+        </li>
+
+        <li routerLink="/dashboard/examens" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-flask"></i></span>
+          <span>Examens</span>
+        </li>
+
+        <li routerLink="/dashboard/profil" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-user"></i></span>
+          <span>Mon profil</span>
+        </li>
+
+      </ul>
+
+      <!-- ============================================ -->
+      <!-- MENU ADMIN / RESPONSABLE CABINET              -->
+      <!-- ============================================ -->
+      <ul *ngIf="userRole === 'ADMIN' || userRole === 'RESPONSABLE_CABINET'">
+
+        <li routerLink="/dashboard" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+          <span class="icon"><i class="fas fa-home"></i></span>
+          <span>Tableau de bord</span>
+        </li>
+
+        <li routerLink="/dashboard/user" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-users"></i></span>
+          <span>Utilisateurs</span>
+        </li>
+
+        <li routerLink="/dashboard/medecin" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-user-md"></i></span>
+          <span>Médecins</span>
+        </li>
+
+        <li routerLink="/dashboard/patient" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-user-injured"></i></span>
+          <span>Patients</span>
+        </li>
+
+        <li routerLink="/dashboard/horaires" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-clock"></i></span>
+          <span>Horaires du cabinet</span>
+        </li>
+
+        <li routerLink="/dashboard/prestations" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-tags"></i></span>
+          <span>Prestations &amp; tarifs</span>
+        </li>
+
+        <li routerLink="/dashboard/facturation" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-file-invoice-dollar"></i></span>
+          <span>Facturation</span>
+        </li>
+
+        <li routerLink="/dashboard/consultation" routerLinkActive="active">
+          <span class="icon"><i class="fas fa-stethoscope"></i></span>
+          <span>Consultations</span>
         </li>
 
       </ul>
 
     </nav>
 
-
-
-
-
-    <!-- AUTRES -->
-    <nav class="menu-section">
-
-
-      <div class="section-title">
-        AUTRES
-      </div>
-
-
-      <ul>
-
-
-        <li *ngFor="let item of menuOther"
-            [class.active]="item.label === activeMenu"
-            (click)="selectMenu(item.label)">
-
-
-          <span class="icon">
-            {{ item.icon }}
-          </span>
-
-
-          <span>
-            {{ item.label }}
-          </span>
-
-
-        </li>
-
-
-      </ul>
-
-
-    </nav>
-
-
-
-
-    <button class="logout-button"
-            type="button"
-            (click)="logout()">
-
-      🚪 Déconnexion
-
+    <button class="logout-button" (click)="logout()">
+      🚪
+      <span *ngIf="sidebarVisible">Déconnexion</span>
     </button>
-
 
   </aside>
 
+  <!-- ================= CONTENU ================= -->
 
-
-
-
-
-  <!-- CONTENU PRINCIPAL -->
   <main class="main-panel">
 
-
-    <!-- BARRE SUPERIEURE -->
+    <!-- TOPBAR -->
     <header class="topbar">
-
 
       <div class="topbar-left">
 
-
-        <button class="toggle-sidebar topbar-icon"
-                type="button"
-                (click)="toggleSidebar()">
-
-          ☰
-
-        </button>
-
-
+        <button class="toggle-sidebar" (click)="toggleSidebar()">☰</button>
 
         <div class="search-box">
-
-          <span>
-            🔍
-          </span>
-
-
-          <input
-            type="search"
-            placeholder="Rechercher..."
-          />
-
+          🔍
+          <input type="text" placeholder="Rechercher..." />
         </div>
 
-
       </div>
-
-
-
-
 
       <div class="topbar-right">
 
+        <div class="notification-menu" *ngIf="notifications$ | async as notifications">
+          <button
+            type="button"
+            class="notification"
+            [class.has-notifications]="((unreadCount$ | async) ?? 0) > 0"
+            [attr.aria-expanded]="notificationsOpen"
+            aria-controls="notification-panel"
+            [attr.aria-label]="'Notifications non lues : ' + ((unreadCount$ | async) || 0)"
+            (click)="toggleNotifications()"
+          >
+            <span aria-hidden="true">🔔</span>
+            <span class="notification-count" *ngIf="(unreadCount$ | async) as unread">
+              <ng-container *ngIf="unread > 0">{{ unread }}</ng-container>
+            </span>
+          </button>
 
-        <button class="notify-btn"
-                type="button">
+          <section
+            *ngIf="notificationsOpen"
+            id="notification-panel"
+            class="notification-panel"
+            aria-label="Notifications"
+            aria-live="polite"
+          >
+            <header class="notification-panel-header">
+              <h2>Notifications</h2>
+              <button
+                *ngIf="(unreadCount$ | async) as unread"
+                [hidden]="unread === 0"
+                type="button"
+                class="notification-clear"
+                (click)="clearNotifications()"
+              >
+                Tout marquer comme lu
+              </button>
+            </header>
 
-          🔔
+            <p *ngIf="notificationError" class="notification-error" role="alert">
+              {{ notificationError }}
+            </p>
+            <p *ngIf="!notifications.length" class="notification-empty">
+              Aucune notification pour le moment.
+            </p>
 
-          <span *ngIf="notificationCount">
-            {{ notificationCount }}
-          </span>
-
-        </button>
-
-
-
+            <article
+              *ngFor="let notification of notifications"
+              class="notification-item"
+              [class.notification-item-unread]="!notification.readAt"
+            >
+              <span class="notification-item-icon" aria-hidden="true">●</span>
+              <div class="notification-item-content">
+                <strong>{{ notification.title || 'Notification' }}</strong>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.createdAt | date:'short' }}</small>
+              </div>
+              <button
+                *ngIf="!notification.readAt"
+                type="button"
+                class="notification-dismiss"
+                aria-label="Marquer comme lue"
+                (click)="dismissNotification(notification._id)"
+              >
+                ✓
+              </button>
+            </article>
+            <a class="notification-preferences" routerLink="/dashboard/notifications/preferences" (click)="notificationsOpen = false">
+              Gérer mes préférences
+            </a>
+          </section>
+        </div>
 
         <div class="profile-card">
 
-
-          <div class="avatar">
-            {{ userInitials }}
-          </div>
-
+          <div class="avatar">{{ userInitials }}</div>
 
           <div>
-
-            <strong>
-              {{ userName }}
-            </strong>
-
-
-            <small>
-              {{ userRole }}
-            </small>
-
-
+            <strong>{{ userName }}</strong>
+            <br>
+            <small>{{ userRoleLabel }}</small>
           </div>
-
 
         </div>
 
-
       </div>
 
-      
     </header>
 
-<router-outlet></router-outlet>
-
-
-
-
-
-    <!-- PRESENTATION -->
-    <section class="hero-card">
-
-
-      <div>
-
-        <p>
-          Bonjour {{ userName }}
-        </p>
-
-
-        <h2>
-          Aperçu de votre activité médicale
-        </h2>
-
-
-      </div>
-
-
-
-      <div class="hero-date">
-
-
-        <span>
-          {{ currentDate }}
-        </span>
-
-
-        <small>
-          Planning
-        </small>
-
-
-      </div>
-
-
-    </section>
-
-
-
-
-
-
-
-
-    <!-- INDICATEURS -->
-    <section class="overview-grid">
-
-
-      <article class="stat-card"
-               *ngFor="let card of overviewCards">
-
-
-        <div class="card-icon">
-
-          {{ card.icon }}
-
-        </div>
-
-
-
-        <div>
-
-          <p>
-            {{ card.label }}
-          </p>
-
-
-          <h3>
-            {{ card.value }}
-          </h3>
-
-
-          <small>
-            {{ card.sub }}
-          </small>
-
-
-        </div>
-
-
-      </article>
-
-
-    </section>
-
-
-
-
-
-
-
-
-    <!-- BLOCS PRINCIPAUX -->
-    <section class="content-grid">
-
-
-
-      <!-- RENDEZ-VOUS -->
-      <article class="panel appointments-panel">
-
-
-        <div class="panel-header">
-
-
-          <h3>
-            📅 Prochains rendez-vous
-          </h3>
-
-
-          <a>
-            Voir agenda
-          </a>
-
-
-        </div>
-
-
-
-        <ul>
-
-
-          <li *ngFor="let appointment of appointments">
-
-
-            <div>
-
-
-              <strong>
-                {{ appointment.time }}
-              </strong>
-
-
-              <span>
-                {{ appointment.patient }}
-              </span>
-
-
-              <small>
-                {{ appointment.reason }}
-              </small>
-
-
-            </div>
-
-
-
-            <span class="status"
-                  [class]="appointment.state">
-
-              {{ appointment.status }}
-
-            </span>
-
-
-
-          </li>
-
-
-
-        </ul>
-
-
-
-      </article>
-
-
-
-
-
-
-
-
-      <!-- STATISTIQUES -->
-      <article class="panel stats-panel">
-
-
-        <div class="panel-header">
-
-
-          <h3>
-            📊 Statistiques
-          </h3>
-
-
-        </div>
-
-
-
-
-        <div class="stats-chart">
-
-
-          <div class="chart-ring"></div>
-
-
-          <div class="chart-total">
-
-            {{ totalActivity }}
-
-          </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="stats-list">
-
-
-          <div *ngFor="let stat of stats"
-               class="stat-row">
-
-
-            <span>
-              {{ stat.label }}
-            </span>
-
-
-            <strong>
-
-              {{ stat.value }}
-
-
-              <small>
-                {{ stat.percent }}
-              </small>
-
-
-            </strong>
-
-
-          </div>
-
-
-        </div>
-
-
-      </article>
-
-
-
-
-
-
-
-
-      <!-- RAPPELS -->
-      <article class="panel reminders-panel">
-
-
-        <div class="panel-header">
-
-          <h3>
-            🔔 Rappels importants
-          </h3>
-
-
-        </div>
-
-
-
-
-        <ul>
-
-
-          <li *ngFor="let reminder of reminders">
-
-
-            <strong>
-              {{ reminder.title }}
-            </strong>
-
-
-            <small>
-              {{ reminder.subtitle }}
-            </small>
-
-
-          </li>
-
-
-        </ul>
-
-
-
-      </article>
-
-
-
-    </section>
-
-
+    <!-- CONTENU DES PAGES -->
+    <div class="router-content">
+      <router-outlet></router-outlet>
+    </div>
 
   </main>
-
-
 
 </div>

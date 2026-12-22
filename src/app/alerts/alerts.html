@@ -1,0 +1,11 @@
+<div class="alerts-top">
+  <div *ngFor="let a of alerts$ | async" class="alert" [ngClass]="'alert-' + a.type">
+    <div class="alert-content">
+      <div class="alert-icon">{{ a.type === 'success' ? '✔' : a.type === 'error' ? '⚠' : 'ℹ' }}</div>
+      <div class="alert-text">
+        <div class="alert-title">{{ a.title }}</div>
+        <div class="alert-message">{{ a.message }}</div>
+      </div>
+    </div>
+  </div>
+</div>

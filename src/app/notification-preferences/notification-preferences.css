@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.preferences-page {
+  width: min(940px, 100%);
+  margin: 0 auto;
+  padding: 28px;
+  color: #173b32;
+}
+
+.page-heading {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #16836d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 34px);
+}
+
+.page-heading p:last-child,
+.section-description {
+  color: #668078;
+}
+
+.settings-card {
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  border: 1px solid #e1ece8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(13, 61, 48, .05);
+}
+
+.settings-card h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.section-description {
+  margin: -4px 0 12px;
+  font-size: 13px;
+}
+
+.setting-row,
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf3f1;
+}
+
+.setting-row:last-child,
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-row span,
+.history-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.setting-row strong,
+.history-row strong {
+  color: #23463d;
+  font-size: 14px;
+}
+
+.setting-row small,
+.history-row small {
+  color: #748a83;
+  font-size: 12px;
+}
+
+.setting-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #16836d;
+}
+
+.setting-disabled {
+  opacity: .68;
+}
+
+.save-button {
+  min-height: 44px;
+  margin: 0 0 22px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #087c68;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eef5f2;
+}
+
+.notice-error {
+  background: #fff1f0;
+  color: #a6332a;
+}
+
+.notice-success {
+  background: #eaf7f0;
+  color: #176444;
+}
+
+.delivery-status {
+  flex: 0 0 auto;
+  color: #536f66;
+  font-size: 12px;
+}
+
+.delivery-status[data-status="FAILED"] {
+  color: #b42318;
+}
+
+.delivery-status[data-status="SENT"] {
+  color: #15803d;
+}
+
+@media (max-width: 600px) {
+  .preferences-page {
+    padding: 18px 12px;
+  }
+
+  .settings-card {
+    padding: 16px;
+  }
+}

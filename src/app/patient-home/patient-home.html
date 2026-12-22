@@ -1,0 +1,85 @@
+<div class="patient-home" *ngIf="!isLoading">
+  <section class="patient-welcome">
+    <div class="patient-avatar">{{ initiales }}</div>
+    <div class="patient-welcome-copy">
+      <h1>{{ nomPatient }}</h1>
+      <p *ngIf="prochainRendezVous">
+        Prochain rendez-vous le {{ formatDate(prochainRendezVous.date) }} à {{ prochainRendezVous.heure || '--:--' }}
+      </p>
+      <p *ngIf="!prochainRendezVous">Bienvenue dans votre espace patient.</p>
+    </div>
+    
+    <!--<a class="patient-primary-action" routerLink="/dashboard/planning">
+      <i class="fas fa-calendar-plus"></i>
+      Prendre rendez-vous
+    </a>
+  -->
+  </section>
+
+  <section class="patient-stats">
+    <article><span>Rendez-vous à venir</span><strong>{{ rendezVousAVenir.length }}</strong></article>
+    <article><span>Ordonnances actives</span><strong>{{ ordonnances.length }}</strong></article>
+    <article><span>Examens en attente</span><strong>{{ examens.length }}</strong></article>
+  </section>
+
+  <div class="patient-home-grid">
+    <div class="patient-main-column">
+      <section class="patient-home-section">
+        <div class="patient-section-heading">
+          <h2>Prochain rendez-vous</h2>
+          <a routerLink="/dashboard/planning">Historique</a>
+        </div>
+
+        <article class="next-appointment" *ngIf="prochainRendezVous; else noAppointment">
+          <div class="appointment-date">
+            <strong>{{ formatDate(prochainRendezVous.date) }}</strong>
+            <span>{{ prochainRendezVous.heure || '--:--' }}</span>
+          </div>
+          <div class="appointment-details">
+            <strong>{{ nomMedecin }}</strong>
+            <span>{{ motifRendezVous }}</span>
+            <small>{{ prochainRendezVous.lieu || 'Cabinet ClinicHub' }}</small>
+          </div>
+          <div class="appointment-actions">
+            <button type="button">Reporter</button>
+            <button type="button" class="muted">Annuler</button>
+          </div>
+        </article>
+        <ng-template #noAppointment>
+          <p class="patient-empty">Aucun rendez-vous à venir.</p>
+        </ng-template>
+      </section>
+
+      <section class="patient-home-section medical-file">
+        <h2>Mon dossier médical</h2>
+        <div class="medical-file-card">
+          <div><span>Groupe sanguin</span><strong>{{ patient?.groupeSanguin || 'Non renseigné' }}</strong></div>
+          <div><span>Allergies</span><strong>{{ allergiesPatient }}</strong></div>
+          <div><span>Médecin traitant</span><strong>{{ medecinTraitantPatient }}</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="patient-home-section patient-documents-preview">
+      <div class="patient-section-heading">
+        <h2>Mes documents</h2>
+        <a routerLink="/dashboard/documents">Voir tout</a>
+      </div>
+      <div class="document-preview-list">
+        <article *ngFor="let ordonnance of ordonnances | slice:0:2">
+          <i class="fas fa-prescription-bottle-alt"></i>
+          <div><strong>Ordonnance — {{ getLibelleDocument(ordonnance) }}</strong><span>Document disponible</span></div>
+          <i class="fas fa-chevron-right"></i>
+        </article>
+        <article *ngFor="let examen of examens | slice:0:1">
+          <i class="fas fa-file-medical"></i>
+          <div><strong>{{ getLibelleDocument(examen) }}</strong><span>Résultat disponible</span></div>
+          <i class="fas fa-chevron-right"></i>
+        </article>
+        <p class="patient-empty" *ngIf="ordonnances.length === 0 && examens.length === 0">Aucun document disponible.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="patient-home-loading" *ngIf="isLoading">Chargement de votre espace patient...</div>

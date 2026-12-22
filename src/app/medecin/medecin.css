@@ -1,0 +1,1173 @@
+/* ========================================================= */
+/* PAGE MÉDECINS                                             */
+/* ========================================================= */
+
+.medecin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-height: 100%;
+  padding: 32px;
+
+  background: #f7f5ef;
+  color: #272a27;
+
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ========================================================= */
+/* HEADER                                                    */
+/* ========================================================= */
+
+.medecin-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+}
+
+.medecin-page-title {
+  margin: 0;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.btn-ajouter-medecin {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 14.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  box-shadow: 0 2px 8px rgba(11, 61, 44, 0.20);
+}
+
+.btn-ajouter-medecin:hover {
+  background: #0f4d38;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 61, 44, 0.30);
+}
+
+.btn-ajouter-medecin .btn-icon {
+  font-size: 15px;
+}
+
+
+/* ========================================================= */
+/* TABLEAU DES MÉDECINS                                      */
+/* ========================================================= */
+
+.medecin-table-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+.medecin-table-header {
+  display: grid;
+  grid-template-columns:
+    1.5fr
+    1.2fr
+    1.5fr
+    1fr
+    80px;
+
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 24px;
+
+  background: #fafaf7;
+
+  border-bottom: 1px solid #f0eee6;
+
+  color: #9ca3af;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+
+/* ========================================================= */
+/* LIGNE MÉDECIN                                             */
+/* ========================================================= */
+
+.medecin-row {
+  display: grid;
+  grid-template-columns:
+    1.5fr
+    1.2fr
+    1.5fr
+    1fr
+    80px;
+
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 24px;
+
+  border-bottom: 1px solid #f0eee6;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.medecin-row:last-child {
+  border-bottom: none;
+}
+
+.medecin-row:hover {
+  background: #fafaf7;
+}
+
+.medecin-row.selected {
+  background: #f0f7f3;
+  border-left: 3px solid #0b3d2c;
+}
+
+
+/* ========================================================= */
+/* COLONNE MÉDECIN (avatar + nom)                            */
+/* ========================================================= */
+
+.col-medecin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.medecin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.medecin-avatar.avatar-vert {
+  background: #0b3d2c;
+  color: #ffffff;
+}
+
+.medecin-nom {
+  color: #1a1a1a;
+
+  font-size: 15.5px;
+  font-weight: 700;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ========================================================= */
+/* COLONNE SPÉCIALITÉ                                        */
+/* ========================================================= */
+
+.col-specialite {
+  color: #4b5563;
+
+  font-size: 14px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ========================================================= */
+/* COLONNE DISPONIBILITÉS                                    */
+/* ========================================================= */
+
+.col-disponibilites {
+  color: #4b5563;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+
+/* ========================================================= */
+/* COLONNE STATUT                                            */
+/* ========================================================= */
+
+.col-statut {
+  display: flex;
+  align-items: center;
+}
+
+.medecin-statut {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statut-actif {
+  background: #d1f0d8;
+  color: #14532d;
+}
+
+.statut-indisponible {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/* ========================================================= */
+/* COLONNE ACTIONS                                           */
+/* ========================================================= */
+
+.col-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.btn-edit-row,
+.btn-delete-row {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #9ca3af;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-edit-row:hover {
+  background: #f0f7f3;
+  color: #0b3d2c;
+}
+
+.btn-delete-row:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ========================================================= */
+/* ÉTAT VIDE                                                 */
+/* ========================================================= */
+
+.medecin-empty {
+  padding: 60px 20px;
+
+  color: #9ca3af;
+
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* FICHE DÉTAILLÉE                                           */
+/* ========================================================= */
+
+.medecin-fiche {
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  animation: fadeIn 0.25s ease;
+}
+
+.fiche-titre {
+  margin: 0 0 24px;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE FICHE                                          */
+/* ========================================================= */
+
+.fiche-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+
+  margin-bottom: 28px;
+}
+
+.fiche-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fiche-field label {
+  color: #9ca3af;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fiche-field input {
+  padding: 12px 16px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.fiche-field input:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.10);
+}
+
+
+/* ========================================================= */
+/* HORAIRES HEBDOMADAIRES                                    */
+/* ========================================================= */
+
+.fiche-horaires {
+  margin-bottom: 24px;
+}
+
+.horaires-titre {
+  margin: 0 0 16px;
+
+  color: #4b5563;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.horaires-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.horaire-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.horaire-jour {
+  color: #6b7280;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.horaire-pill {
+  width: 100%;
+
+  padding: 10px 8px;
+
+  background: #d1f0d8;
+  color: #14532d;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+
+  transition: all 0.18s ease;
+}
+
+.horaire-pill.inactif {
+  background: #f1efe9;
+  color: #9ca3af;
+}
+
+
+/* ========================================================= */
+/* ACTIONS FICHE                                             */
+/* ========================================================= */
+
+.fiche-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #f0eee6;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: #0f4d38;
+}
+
+
+/* ========================================================= */
+/* ANIMATION                                                 */
+/* ========================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .medecin-table-header,
+  .medecin-row {
+    grid-template-columns:
+      1.5fr
+      1.2fr
+      1fr
+      70px;
+  }
+
+  .col-disponibilites {
+    display: none;
+  }
+
+  .horaires-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+
+  .medecin-page {
+    padding: 20px 16px;
+  }
+
+  .medecin-page-title {
+    font-size: 26px;
+  }
+
+  .medecin-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-ajouter-medecin {
+    justify-content: center;
+  }
+
+  /* Tableau → cartes empilées */
+
+  .medecin-table-header {
+    display: none;
+  }
+
+  .medecin-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 12px;
+  }
+
+  .col-actions {
+    justify-content: flex-start;
+  }
+
+  .fiche-form {
+    grid-template-columns: 1fr;
+  }
+
+  .horaires-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ========================================================= */
+/* DISPONIBILITÉS — NON DÉFINIES                            */
+/* ========================================================= */
+
+.col-disponibilites.aucune-dispo {
+  color: #d1d5db;
+  font-style: italic;
+}
+
+
+/* ========================================================= */
+/* FICHE — HEADER                                            */
+/* ========================================================= */
+
+.fiche-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.btn-fermer-fiche {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-fermer-fiche:hover {
+  background: #e5e3db;
+  color: #1a1a1a;
+}
+/* ========================================================= */
+/* MODALE AJOUTER / MODIFIER UN MÉDECIN                      */
+/* ========================================================= */
+
+.medecin-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  animation: fadeIn 0.18s ease;
+}
+
+.medecin-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;
+
+  animation: slideUp 0.25s ease;
+}
+
+.medecin-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 22px 28px;
+
+  border-bottom: 1px solid #f0eee6;
+}
+
+.medecin-modal-title {
+  margin: 0;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background: #e5e3db;
+  color: #1a1a1a;
+}
+
+.medecin-modal-body {
+  padding: 24px 28px;
+
+  overflow-y: auto;
+
+  flex: 1;
+}
+
+
+/* ========================================================= */
+/* SECTION TITRE                                             */
+/* ========================================================= */
+
+.section-titre {
+  margin: 24px 0 14px;
+
+  color: #9ca3af;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-titre:first-child {
+  margin-top: 0;
+}
+
+
+/* ========================================================= */
+/* GRILLE 2 COLONNES                                         */
+/* ========================================================= */
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  margin-bottom: 16px;
+}
+
+
+/* ========================================================= */
+/* CHAMPS DU FORMULAIRE                                      */
+/* ========================================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 14px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14.5px;
+  font-family: inherit;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+
+/* ========================================================= */
+/* LIGNES D'HORAIRES                                         */
+/* ========================================================= */
+
+.horaires-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.horaire-ligne {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px 18px;
+
+  background: #fafaf7;
+  border-radius: 12px;
+
+  transition: all 0.18s ease;
+}
+
+.horaire-ligne.actif {
+  background: #f0f7f3;
+}
+
+.horaire-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+  min-width: 110px;
+}
+
+.horaire-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #d1d5db;
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.horaire-checkbox input[type="checkbox"]:checked + .checkbox-custom {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+}
+
+.horaire-checkbox input[type="checkbox"]:checked + .checkbox-custom::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.horaire-jour-label {
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.horaire-input {
+  padding: 8px 10px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 13.5px;
+  font-family: inherit;
+  font-weight: 500;
+
+  outline: none;
+
+  width: 100px;
+
+  transition: all 0.18s ease;
+}
+
+.horaire-input:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.horaire-separator {
+  color: #9ca3af;
+
+  font-size: 14px;
+}
+
+.horaire-inactif {
+  color: #9ca3af;
+
+  font-size: 13.5px;
+  font-style: italic;
+}
+
+
+/* ========================================================= */
+/* FOOTER MODALE                                             */
+/* ========================================================= */
+
+.medecin-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding: 20px 28px;
+
+  border-top: 1px solid #f0eee6;
+
+  background: #ffffff;
+}
+
+.btn-annuler {
+  flex: 1;
+
+  padding: 14px 24px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: #4b5563;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-annuler:hover {
+  background: #f5f5f1;
+  border-color: #c9c7c0;
+}
+
+.btn-ajouter {
+  flex: 1;
+
+  padding: 14px 24px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-ajouter:hover:not(:disabled) {
+  background: #0f4d38;
+}
+
+.btn-ajouter:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================================= */
+/* ANIMATIONS                                                */
+/* ========================================================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 600px) {
+
+  .medecin-modal {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .horaire-ligne {
+    flex-wrap: wrap;
+  }
+
+  .medecin-modal-footer {
+    flex-direction: column-reverse;
+  }
+}
+/* ========================================================= */
+/* INFO CABINET                                              */
+/* ========================================================= */
+
+.cabinet-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  background: #eff6ff;
+  color: #1e40af;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  margin-bottom: 16px;
+}
+
+.cabinet-info-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.horaire-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+.horaire-choix {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.horaire-option-label {
+  color: #4b5563;
+  font-size: 13px;
+}
+
+
+/* ========================================================= */
+/* LIGNE FERMÉE PAR LE CABINET                               */
+/* ========================================================= */
+
+.horaire-ligne.ferme-cabinet {
+  background: #f5f5f3;
+  opacity: 0.7;
+}
+
+.horaire-ligne.ferme-cabinet .jour-check,
+.horaire-ligne.ferme-cabinet .horaire-checkbox {
+  cursor: not-allowed;
+}
+
+.horaire-ligne.ferme-cabinet .horaire-jour-label {
+  color: #9ca3af;
+}
+
+
+/* ========================================================= */
+/* PLAGE CABINET                                             */
+/* ========================================================= */
+
+.cabinet-plage {
+  grid-column: 2 / 4;
+
+  color: #6b7280;
+
+  font-size: 12px;
+  font-style: italic;
+
+  padding: 4px 0;
+}
+
+.cabinet-ferme {
+  grid-column: 2 / -1;
+
+  color: #9ca3af;
+
+  font-size: 13px;
+  font-style: italic;
+}
+
+
+/* ========================================================= */
+/* BOUTON RESET JOUR                                         */
+/* ========================================================= */
+
+.btn-reset-jour {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #0b3d2c;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.btn-reset-jour:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+}

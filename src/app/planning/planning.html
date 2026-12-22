@@ -1,0 +1,1873 @@
+<!-- src/app/planning/planning.html -->
+
+<div
+  class="planning-container"
+  [class.mode-medecin]="mode === 'medecin'"
+>
+
+  <!-- ===================================================== -->
+  <!-- MODE MEDECIN -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="mode === 'medecin'" class="planning-medecin">
+
+    <!-- ===================================================== -->
+    <!-- CONTENU PLANNING MÉDECIN (Mon agenda) -->
+    <!-- ===================================================== -->
+
+    <div class="contenu">
+
+      <!-- ================================================= -->
+      <!-- EN-TÊTE : TITRE + DATE + VUES -->
+      <!-- ================================================= -->
+
+      <div class="medecin-agenda-header">
+
+        <h1 class="medecin-titre">Mon agenda</h1>
+
+        <div class="medecin-date-selector">
+
+          <button
+            type="button"
+            class="medecin-date-nav"
+            (click)="changerDatePrecedente()"
+          >‹</button>
+
+          <div class="medecin-date-bloc">
+            <span class="medecin-date-jour">
+              {{ vuePeriode === 'semaine' ? periodeSemaineAffichage
+                : vuePeriode === 'mois' ? nomMoisActuel
+                : formatDateAffichage(dateSelectionnee) }}
+            </span>
+            <input
+              type="date"
+              [(ngModel)]="dateSelectionnee"
+              (change)="changerDate()"
+              aria-label="Choisir une date"
+            >
+          </div>
+
+          <button
+            type="button"
+            class="medecin-date-nav"
+            (click)="changerDateSuivante()"
+          >›</button>
+
+          <button type="button" class="secretaire-aujourdhui" (click)="allerAujourdhui()">
+            Aujourd'hui
+          </button>
+
+        </div>
+
+        <div class="medecin-vues">
+
+          <button
+            type="button"
+            class="medecin-vue-btn"
+            [class.actif]="vuePeriode === 'jour'"
+            (click)="changerVuePeriode('jour')"
+          >
+            Jour
+          </button>
+
+          <button
+            type="button"
+            class="medecin-vue-btn"
+            [class.actif]="vuePeriode === 'semaine'"
+            (click)="changerVuePeriode('semaine')"
+          >
+            Semaine
+          </button>
+
+          <button
+            type="button"
+            class="medecin-vue-btn"
+            [class.actif]="vuePeriode === 'mois'"
+            (click)="changerVuePeriode('mois')"
+          >
+            Mois
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- ⭐ VUE JOUR                                       -->
+      <!-- ================================================= -->
+
+      <div *ngIf="vuePeriode === 'jour'" class="medecin-semaine">
+        <div class="secretaire-week-layout medecin-calendar-layout">
+          <aside class="secretaire-week-sidebar">
+            <section class="medecin-mini-calendar" aria-label="Calendrier mensuel">
+              <div class="medecin-mini-calendar-header">
+                <strong>{{ nomMoisActuel }}</strong>
+                <div>
+                  <button type="button" aria-label="Mois précédent" (click)="changerMoisPrecedent()">‹</button>
+                  <button type="button" aria-label="Mois suivant" (click)="changerMoisSuivant()">›</button>
+                </div>
+              </div>
+              <div class="medecin-mini-calendar-days">
+                <span *ngFor="let jour of ['L', 'M', 'M', 'J', 'V', 'S', 'D']">{{ jour }}</span>
+              </div>
+              <div class="medecin-mini-calendar-grid">
+                <button
+                  *ngFor="let cellule of moisMedecin"
+                  type="button"
+                  [disabled]="!cellule.estMoisActuel"
+                  [class.selectionne]="cellule.date === dateSelectionnee"
+                  [class.aujourdhui]="cellule.estAujourdHui"
+                  [class.avec-rdv]="cellule.nbRdv > 0"
+                  (click)="cellule.estMoisActuel && selectionnerDateSemaine(cellule.date)"
+                >
+                  {{ cellule.estMoisActuel ? cellule.jour : '' }}
+                </button>
+              </div>
+            </section>
+
+            <section class="medecin-week-agendas">
+              <h3>Agenda du médecin</h3>
+              <div class="medecin-week-doctor">
+                <span class="medecin-week-color"></span>
+                <span>{{ userPrenom }} {{ userNom }}</span>
+              </div>
+            </section>
+
+            <section class="medecin-week-legend">
+              <h3>Légende</h3>
+              <div><span class="legend-color confirme"></span> Confirmé</div>
+              <div><span class="legend-color en-attente"></span> En attente de confirmation</div>
+              <div><span class="legend-color termine"></span> Consultation terminée</div>
+            </section>
+          </aside>
+
+          <div class="medecin-week-calendar">
+            <div class="medecin-week-scroll">
+              <div class="medecin-week-head" [style.gridTemplateColumns]="colonnesAgendaMedecin">
+                <div class="medecin-week-time-head">Heure</div>
+                <div
+                  *ngFor="let jour of joursAffichesMedecin"
+                  class="medecin-week-day-head"
+                  [class.est-aujourdhui]="jour.estAujourdHui"
+                  [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+                >
+                  <span>{{ jour.nomJour | slice:0:3 }}</span>
+                  <strong>{{ jour.date | slice:8:10 }}</strong>
+                </div>
+              </div>
+
+              <div
+                class="medecin-week-body"
+                [style.gridTemplateColumns]="colonnesAgendaMedecin"
+              >
+                <div class="medecin-week-time-column">
+                  <div *ngFor="let heure of heuresAgenda">{{ heure | number:'2.0' }}:00</div>
+                </div>
+
+                <div
+                  *ngFor="let jour of joursAffichesMedecin"
+                  class="medecin-week-day-column"
+                  [class.est-aujourdhui]="jour.estAujourdHui"
+                  [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+                >
+                  <div
+                    *ngIf="getFermetureCabinetPourJour(jour.date) as fermeture"
+                    class="secretaire-plage-fermee"
+                    [ngStyle]="fermeture.style"
+                    aria-hidden="true"
+                  ></div>
+                  <div
+                    *ngIf="getPauseCabinetPourJour(jour.date) as pause"
+                    class="secretaire-pause-block"
+                    [ngStyle]="pause.style"
+                    aria-hidden="true"
+                  >
+                    <span>{{ pause.label }}</span>
+                  </div>
+                  <div class="medecin-week-hour-line" *ngFor="let heure of heuresAgenda"></div>
+                  <button
+                    *ngFor="let rdv of jour.rdv"
+                    type="button"
+                    class="medecin-week-event"
+                    [ngClass]="getCouleurRendezVous(rdv)"
+                    [ngStyle]="getPositionRendezVous(rdv)"
+                    [disabled]="!peutDemarrerConsultation({ heure: rdv.heure, rdv: rdv })"
+                    [attr.aria-label]="getNomPatient(rdv) + ', ' + rdv.heure + ', ' + getMotifLabel(rdv)"
+                    (click)="demarrerConsultation(rdv)"
+                  >
+                    <strong>{{ getNomPatient(rdv) }}</strong>
+                    <span>{{ rdv.heure }} · {{ getMotifLabel(rdv) }}</span>
+                    <small>
+                      {{ peutDemarrerConsultation({ heure: rdv.heure, rdv: rdv }) ? 'Démarrer' : getStatutLabelVue(rdv.statut) }}
+                    </small>
+                  </button>
+                  <div
+                    *ngIf="jour.rdv.length === 0 && afficherEtatVideAgenda(jour.date)"
+                    class="medecin-week-empty"
+                  >
+                    {{ jourCabinetOuvert(jour.date) ? 'Aucun rendez-vous' : 'Cabinet fermé' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- ⭐ VUE SEMAINE                                    -->
+      <!-- ================================================= -->
+
+      <div
+        *ngIf="vuePeriode === 'semaine'"
+        class="medecin-semaine"
+      >
+
+        <div class="secretaire-week-layout medecin-calendar-layout">
+          <aside class="secretaire-week-sidebar">
+            <section class="medecin-mini-calendar" aria-label="Calendrier mensuel">
+              <div class="medecin-mini-calendar-header">
+                <strong>{{ nomMoisActuel }}</strong>
+                <div>
+                  <button type="button" aria-label="Mois précédent" (click)="changerMoisPrecedent()">‹</button>
+                  <button type="button" aria-label="Mois suivant" (click)="changerMoisSuivant()">›</button>
+                </div>
+              </div>
+              <div class="medecin-mini-calendar-days">
+                <span *ngFor="let jour of ['L', 'M', 'M', 'J', 'V', 'S', 'D']">{{ jour }}</span>
+              </div>
+              <div class="medecin-mini-calendar-grid">
+                <button
+                  *ngFor="let cellule of moisMedecin"
+                  type="button"
+                  [disabled]="!cellule.estMoisActuel"
+                  [class.selectionne]="cellule.date === dateSelectionnee"
+                  [class.aujourdhui]="cellule.estAujourdHui"
+                  [class.avec-rdv]="cellule.nbRdv > 0"
+                  (click)="cellule.estMoisActuel && selectionnerDateSemaine(cellule.date)"
+                >
+                  {{ cellule.estMoisActuel ? cellule.jour : '' }}
+                </button>
+              </div>
+            </section>
+
+            <section class="medecin-week-agendas">
+              <h3>Agenda du médecin</h3>
+              <div class="medecin-week-doctor">
+                <span class="medecin-week-color"></span>
+                <span>{{ userPrenom }} {{ userNom }}</span>
+              </div>
+            </section>
+
+            <section class="medecin-week-legend">
+              <h3>Légende</h3>
+              <div><span class="legend-color confirme"></span> Confirmé</div>
+              <div><span class="legend-color en-attente"></span> En attente de confirmation</div>
+              <div><span class="legend-color termine"></span> Consultation terminée</div>
+            </section>
+          </aside>
+
+          <div class="medecin-week-calendar">
+            <div class="medecin-week-scroll">
+              <div class="medecin-week-head">
+                <div class="medecin-week-time-head">Heure</div>
+                <div
+                  *ngFor="let jour of semaineMedecin"
+                  class="medecin-week-day-head"
+                  [class.est-aujourdhui]="jour.estAujourdHui"
+                  [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+                >
+                  <span>{{ jour.nomJour | slice:0:3 }}</span>
+                  <strong>{{ jour.date | slice:8:10 }}</strong>
+                </div>
+              </div>
+
+              <div class="medecin-week-body">
+                <div class="medecin-week-time-column">
+                  <div *ngFor="let heure of heuresAgenda">{{ heure | number:'2.0' }}:00</div>
+                </div>
+
+                <div
+                  *ngFor="let jour of semaineMedecin"
+                  class="medecin-week-day-column"
+                  [class.est-aujourdhui]="jour.estAujourdHui"
+                  [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+                >
+                  <div
+                    *ngIf="getFermetureCabinetPourJour(jour.date) as fermeture"
+                    class="secretaire-plage-fermee"
+                    [ngStyle]="fermeture.style"
+                    aria-hidden="true"
+                  ></div>
+                  <div
+                    *ngIf="getPauseCabinetPourJour(jour.date) as pause"
+                    class="secretaire-pause-block"
+                    [ngStyle]="pause.style"
+                    aria-hidden="true"
+                  >
+                    <span>{{ pause.label }}</span>
+                  </div>
+                  <div class="medecin-week-hour-line" *ngFor="let heure of heuresAgenda"></div>
+                  <button
+                    *ngFor="let rdv of jour.rdv"
+                    type="button"
+                    class="medecin-week-event"
+                    [ngClass]="getCouleurRendezVous(rdv)"
+                    [ngStyle]="getPositionRendezVous(rdv)"
+                    [attr.aria-label]="getNomPatient(rdv) + ', ' + rdv.heure + ', ' + getMotifLabel(rdv)"
+                    (click)="peutDemarrerConsultation({ heure: rdv.heure, rdv: rdv }) ? demarrerConsultation(rdv) : selectionnerJourDepuisVue(jour.date)"
+                  >
+                    <strong>{{ getNomPatient(rdv) }}</strong>
+                    <span>{{ rdv.heure }} · {{ getMotifLabel(rdv) }}</span>
+                    <small>
+                      {{ peutDemarrerConsultation({ heure: rdv.heure, rdv: rdv }) ? 'Démarrer' : getStatutLabelVue(rdv.statut) }}
+                    </small>
+                  </button>
+                  <div
+                    *ngIf="jour.rdv.length === 0 && afficherEtatVideAgenda(jour.date)"
+                    class="medecin-week-empty"
+                  >
+                    {{ jourCabinetOuvert(jour.date) ? 'Aucun rendez-vous' : 'Cabinet fermé' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- ⭐ VUE MOIS                                       -->
+      <!-- ================================================= -->
+
+      <div
+        *ngIf="vuePeriode === 'mois'"
+        class="medecin-mois secretaire-mois"
+      >
+
+        <div class="medecin-mois-header">
+          <button
+            type="button"
+            class="medecin-mois-nav"
+            (click)="changerMoisPrecedent()"
+          >‹</button>
+          <h2 class="medecin-mois-titre">{{ nomMoisActuel }}</h2>
+          <button
+            type="button"
+            class="medecin-mois-nav"
+            (click)="changerMoisSuivant()"
+          >›</button>
+        </div>
+
+        <div class="secretaire-mois-jours">
+          <span *ngFor="let jour of ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']">{{ jour }}</span>
+        </div>
+
+        <div class="secretaire-mois-grille">
+          <button
+            *ngFor="let cellule of moisMedecin"
+            type="button"
+            [disabled]="!cellule.estMoisActuel"
+            [class.aujourdhui]="cellule.estAujourdHui"
+            [class.selectionne]="cellule.date === dateSelectionnee"
+            [class.avec-rdv]="cellule.nbRdv > 0"
+            (click)="cellule.estMoisActuel && selectionnerJourDepuisVue(cellule.date)"
+          >
+            <span>{{ cellule.estMoisActuel ? cellule.jour : '' }}</span>
+            <small *ngIf="cellule.nbRdv">{{ cellule.nbRdv }} RDV</small>
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- ========================================================= -->
+      <!-- CONSULTATIONS CLÔTURÉES -->
+      <!-- ========================================================= -->
+
+      <section
+        class="consultations-cloturees"
+        *ngIf="
+          mode === 'medecin' &&
+          vuePeriode === 'jour'
+        "
+      >
+
+        <!-- HEADER -->
+
+        <div class="consultations-cloturees-header">
+
+          <div>
+
+            <h2>
+              Consultations clôturées
+            </h2>
+
+            <p>
+              Historique des consultations terminées
+            </p>
+
+          </div>
+
+          <span class="consultations-count">
+            {{ consultationsCloturees.length }}
+          </span>
+
+        </div>
+
+
+        <!-- LISTE -->
+
+        <div
+          class="consultations-cloturees-list"
+          *ngIf="consultationsCloturees.length > 0"
+        >
+
+          <article
+            class="consultation-cloturee-card"
+            *ngFor="let consultation of consultationsCloturees"
+            (click)="afficherCompteRendu(consultation)"
+          >
+
+            <div class="consultation-icon">
+              ✓
+            </div>
+
+
+            <div class="consultation-content">
+
+              <div class="consultation-top">
+
+                <div>
+
+                  <h3>
+                    {{ getNomPatient(consultation) }}
+                  </h3>
+
+                  <span class="consultation-motif">
+                    {{ getMotifLabel(consultation) }}
+                  </span>
+
+                  <span
+                    *ngIf="aDesDetailsMotif(consultation)"
+                    class="consultation-motif-details"
+                  >
+                    {{ getMotifDetails(consultation) }}
+                  </span>
+
+                </div>
+
+                <span class="statut effectue">
+                  Clôturée
+                </span>
+
+              </div>
+
+
+              <div class="consultation-meta">
+
+                <span>
+                  📅
+                  {{ formatDatePatient(consultation.date, 'd MMMM yyyy') }}
+                </span>
+
+                <span>
+                  🕐
+                  {{ consultation.heure || '—' }}
+                </span>
+
+              </div>
+
+
+              <div
+                class="consultation-preview"
+                *ngIf="consultation.diagnostic"
+              >
+
+                <strong>Diagnostic :</strong>
+
+                <span>{{ consultation.diagnostic }}</span>
+
+              </div>
+
+
+              <div
+                class="consultation-preview"
+                *ngIf="consultation.traitement"
+              >
+
+                <strong>Traitement :</strong>
+
+                <span>{{ consultation.traitement }}</span>
+
+              </div>
+
+            </div>
+
+
+            <div class="consultation-arrow">
+              →
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- VIDE -->
+
+        <div
+          class="consultations-empty"
+          *ngIf="consultationsCloturees.length === 0"
+        >
+
+          <div class="empty-icon">
+            ✓
+          </div>
+
+          <h3>
+            Aucune consultation clôturée
+          </h3>
+
+          <p>
+            Les consultations terminées apparaîtront ici.
+          </p>
+
+        </div>
+
+      </section>
+
+
+    </div>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODE SECRÉTAIRE -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="mode === 'secretaire'" class="planning-secretaire">
+
+    <!-- FILTRE MÉDECIN + DATE -->
+
+    <div class="secretaire-filtres">
+
+      <div class="form-group">
+        <label for="filtre-medecin">Médecin</label>
+        <select
+          id="filtre-medecin"
+          [(ngModel)]="medecinFiltreId"
+          (change)="changerMedecinFiltre()"
+        >
+          <option value="">Tous les médecins</option>
+          <option
+            *ngFor="let m of medecins"
+            [value]="m._id"
+          >
+            Dr {{ m.prenom }} {{ m.nom }}
+          </option>
+        </select>
+      </div>
+
+      <div class="date-info">
+        <button
+          type="button"
+          class="date-nav"
+          (click)="changerDatePrecedente()"
+        >‹</button>
+
+        <div class="date-center">
+          <h3>
+            {{ vuePeriode === 'semaine' ? periodeSemaineAffichage
+              : vuePeriode === 'mois' ? nomMoisActuel
+              : formatDateAffichage(dateSelectionnee) }}
+          </h3>
+          <input
+            type="date"
+            [(ngModel)]="dateSelectionnee"
+            (change)="changerDate()"
+            class="date-input"
+          >
+        </div>
+
+        <button
+          type="button"
+          class="date-nav"
+          (click)="changerDateSuivante()"
+        >›</button>
+
+        <button type="button" class="secretaire-aujourdhui" (click)="allerAujourdhui()">
+          Aujourd'hui
+        </button>
+
+        <div class="medecin-vues secretaire-vues" aria-label="Vue de l'agenda">
+          <button type="button" class="medecin-vue-btn" [class.actif]="vuePeriode === 'jour'" (click)="changerVuePeriode('jour')">Jour</button>
+          <button type="button" class="medecin-vue-btn" [class.actif]="vuePeriode === 'semaine'" (click)="changerVuePeriode('semaine')">Semaine</button>
+          <button type="button" class="medecin-vue-btn" [class.actif]="vuePeriode === 'mois'" (click)="changerVuePeriode('mois')">Mois</button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- CHARGEMENT -->
+
+    <div
+      class="loading-spinner"
+      *ngIf="isLoadingJourSecretaire"
+    >
+      Chargement du planning...
+    </div>
+
+    <div
+      class="secretaire-week-layout"
+      *ngIf="!isLoadingJourSecretaire && vuePeriode !== 'mois'"
+    >
+      <aside class="secretaire-week-sidebar">
+        <button type="button" class="secretaire-sidebar-create" (click)="ouvrirPriseRdv()">
+          <span aria-hidden="true">＋</span>
+          Nouveau rendez-vous
+        </button>
+
+        <section class="medecin-mini-calendar" aria-label="Calendrier mensuel">
+          <div class="medecin-mini-calendar-header">
+            <strong>{{ nomMoisActuel }}</strong>
+            <div>
+              <button type="button" aria-label="Mois précédent" (click)="changerMoisPrecedent()">‹</button>
+              <button type="button" aria-label="Mois suivant" (click)="changerMoisSuivant()">›</button>
+            </div>
+          </div>
+          <div class="medecin-mini-calendar-days">
+            <span *ngFor="let jour of ['L', 'M', 'M', 'J', 'V', 'S', 'D']">{{ jour }}</span>
+          </div>
+          <div class="medecin-mini-calendar-grid">
+            <button
+              *ngFor="let cellule of moisMedecin"
+              type="button"
+              [disabled]="!cellule.estMoisActuel"
+              [class.selectionne]="cellule.date === dateSelectionnee"
+              [class.aujourdhui]="cellule.estAujourdHui"
+              [class.avec-rdv]="cellule.nbRdv > 0"
+              (click)="cellule.estMoisActuel && selectionnerDateSemaine(cellule.date)"
+            >
+              {{ cellule.estMoisActuel ? cellule.jour : '' }}
+            </button>
+          </div>
+        </section>
+
+        <section class="secretaire-confirmations-semaine">
+          <h2>
+            <span>Rendez-vous à confirmer</span>
+            <span class="secretaire-confirmations-count">{{ alerteRdvAConfirmer.length }}</span>
+          </h2>
+          <article
+            *ngFor="let rdv of alerteRdvAConfirmer"
+            class="secretaire-confirmation-item"
+            (click)="selectionnerDateSemaine(rdv.date)"
+          >
+            <div>
+              <strong>{{ getNomPatient(rdv) }}</strong>
+              <span>{{ rdv.date | date:'dd/MM' }} · {{ rdv.heure }}</span>
+            </div>
+            <button type="button" class="btn-confirmer" [disabled]="!rdv._id" (click)="$event.stopPropagation(); confirmerStatut(rdv._id)">
+              Confirmer
+            </button>
+          </article>
+          <p *ngIf="alerteRdvAConfirmer.length === 0" class="secretaire-confirmations-vides">
+            Aucun rendez-vous à confirmer cette semaine.
+          </p>
+        </section>
+
+        <section class="medecin-week-agendas">
+          <h3>Horaires du cabinet</h3>
+          <p *ngIf="horairesCabinetFormulaire as horaires" class="secretaire-horaires-info">
+            {{ formatDateAffichage(dateSelectionnee) }} · {{ horaires }}
+          </p>
+          <p *ngIf="dateSelectionnee && getErreurJourCabinet(dateSelectionnee)" class="secretaire-horaires-info">
+            {{ getErreurJourCabinet(dateSelectionnee) }}
+          </p>
+        </section>
+
+        <section class="medecin-week-legend">
+          <h3>Statuts</h3>
+          <div><span class="legend-color confirme"></span> Confirmé</div>
+          <div><span class="legend-color en-attente"></span> À confirmer</div>
+          <div><span class="legend-color termine"></span> Terminé</div>
+        </section>
+      </aside>
+
+      <div class="medecin-week-calendar">
+        <div class="medecin-week-scroll">
+          <div class="medecin-week-head" [style.gridTemplateColumns]="colonnesAgendaSecretaire">
+            <div class="medecin-week-time-head">Heure</div>
+            <div
+              *ngFor="let jour of joursAffichesSecretaire"
+              class="medecin-week-day-head"
+              [class.est-aujourdhui]="jour.estAujourdHui"
+              [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+            >
+              <span>{{ jour.nomJour | slice:0:3 }}</span>
+              <strong>{{ jour.date | slice:8:10 }}</strong>
+            </div>
+          </div>
+          <div
+            class="medecin-week-body secretaire-week-body"
+            [style.minHeight.px]="heuresAgendaSecretaire.length * 60"
+            [style.gridTemplateColumns]="colonnesAgendaSecretaire"
+          >
+            <div
+              class="medecin-week-time-column"
+              [style.gridTemplateRows]="'repeat(' + heuresAgendaSecretaire.length + ', 60px)'"
+            >
+              <div *ngFor="let heure of heuresAgendaSecretaire">{{ heure | number:'2.0' }}:00</div>
+            </div>
+            <div
+              *ngFor="let jour of joursAffichesSecretaire"
+              class="medecin-week-day-column"
+              [class.est-aujourdhui]="jour.estAujourdHui"
+              [class.jour-ferme]="!jourCabinetOuvert(jour.date)"
+            >
+              <div
+                *ngIf="getFermetureCabinetPourJour(jour.date) as fermeture"
+                class="secretaire-plage-fermee"
+                [ngStyle]="fermeture.style"
+                aria-hidden="true"
+              ></div>
+              <div
+                *ngIf="getPauseCabinetPourJour(jour.date) as pause"
+                class="secretaire-pause-block"
+                [ngStyle]="pause.style"
+                aria-hidden="true"
+              >
+                <span>{{ pause.label }}</span>
+              </div>
+              <div class="medecin-week-hour-line" *ngFor="let heure of heuresAgendaSecretaire"></div>
+              <button
+                  *ngFor="let rdv of jour.rdv"
+                  type="button"
+                  class="medecin-week-event"
+                  [ngClass]="getCouleurRendezVous(rdv)"
+                  [ngStyle]="getPositionRendezVousSecretaire(rdv)"
+                  [title]="getNomPatient(rdv) + ' · ' + rdv.heure + ' · ' + getMotifLabel(rdv)"
+                  (click)="ouvrirDetailsRendezVousSecretaire(rdv)"
+                >
+                  <strong>{{ getNomPatient(rdv) }}</strong>
+                  <span>{{ rdv.heure }} · {{ getMotifLabel(rdv) }}</span>
+                  <small>{{ getNomMedecinRdv(rdv) }}</small>
+              </button>
+              <div
+                *ngIf="jour.rdv.length === 0 && afficherEtatVideAgenda(jour.date)"
+                class="medecin-week-empty"
+              >
+                {{ jourCabinetOuvert(jour.date) ? 'Aucun rendez-vous' : 'Cabinet fermé' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section
+      class="medecin-mois secretaire-mois"
+      *ngIf="!isLoadingJourSecretaire && vuePeriode === 'mois'"
+    >
+      <div class="medecin-mois-header">
+        <button type="button" class="medecin-mois-nav" (click)="changerMoisPrecedent()">‹</button>
+        <h2 class="medecin-mois-titre">{{ nomMoisActuel }}</h2>
+        <button type="button" class="medecin-mois-nav" (click)="changerMoisSuivant()">›</button>
+      </div>
+      <div class="secretaire-mois-jours">
+        <span *ngFor="let jour of ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']">{{ jour }}</span>
+      </div>
+      <div class="secretaire-mois-grille">
+        <button
+          *ngFor="let cellule of moisMedecin"
+          type="button"
+          [disabled]="!cellule.estMoisActuel"
+          [class.aujourdhui]="cellule.estAujourdHui"
+          [class.selectionne]="cellule.date === dateSelectionnee"
+          [class.avec-rdv]="cellule.nbRdv > 0"
+          (click)="cellule.estMoisActuel && selectionnerDateSemaine(cellule.date)"
+        >
+          <span>{{ cellule.estMoisActuel ? cellule.jour : '' }}</span>
+          <small *ngIf="cellule.nbRdv">{{ cellule.nbRdv }} RDV</small>
+        </button>
+      </div>
+    </section>
+
+    <div
+      class="secretaire-rdv-overlay"
+      *ngIf="rendezVousSelectionneSecretaire as rdv"
+      (click)="fermerDetailsRendezVousSecretaire()"
+    >
+      <section
+        class="secretaire-rdv-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titre-details-rdv-secretaire"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          type="button"
+          class="secretaire-dialog-close"
+          aria-label="Fermer les détails du rendez-vous"
+          (click)="fermerDetailsRendezVousSecretaire()"
+        >×</button>
+        <div class="secretaire-dialog-heading">
+          <span class="secretaire-rdv-color" [ngClass]="getCouleurRendezVous(rdv)"></span>
+          <h2 id="titre-details-rdv-secretaire">{{ getNomPatient(rdv) }}</h2>
+        </div>
+        <p class="secretaire-dialog-date">
+          {{ formatDateAffichage(rdv.date) }} · {{ rdv.heure }}
+        </p>
+        <dl class="secretaire-dialog-details">
+          <div><dt>Médecin</dt><dd>{{ getNomMedecinRdv(rdv) }}</dd></div>
+          <div><dt>Motif</dt><dd>{{ getMotifLabel(rdv) }}</dd></div>
+          <div *ngIf="aDesDetailsMotif(rdv)"><dt>Détails</dt><dd>{{ getMotifDetails(rdv) }}</dd></div>
+          <div *ngIf="rdv.patient?.telephone || rdv.telephone">
+            <dt>Téléphone</dt><dd>{{ rdv.patient?.telephone || rdv.telephone }}</dd>
+          </div>
+          <div><dt>Statut</dt><dd>{{ getStatutLabelVue(rdv.statut) }}</dd></div>
+        </dl>
+
+        <div *ngIf="afficherFormulaireReportSecretaire" class="secretaire-report-form">
+          <label>
+            Nouvelle date
+            <input type="date" [(ngModel)]="dateReportSecretaire">
+          </label>
+          <label>
+            Nouvelle heure
+            <input type="time" [(ngModel)]="heureReportSecretaire">
+          </label>
+          <p
+            *ngIf="dateReportSecretaire && getErreurHoraireReportCabinet()"
+            class="no-creneaux"
+            role="alert"
+          >
+            {{ getErreurHoraireReportCabinet() }}
+          </p>
+        </div>
+
+        <div class="secretaire-dialog-actions">
+          <button
+            *ngIf="isRdvEnAttente(rdv)"
+            type="button"
+            class="secretaire-dialog-confirm"
+            [disabled]="!rdv._id"
+            (click)="confirmerStatut(rdv._id)"
+          >Confirmer</button>
+          <button
+            *ngIf="!afficherFormulaireReportSecretaire"
+            type="button"
+            class="secretaire-dialog-report"
+            (click)="preparerReportRendezVousSecretaire()"
+          >Reporter</button>
+          <button
+            *ngIf="afficherFormulaireReportSecretaire"
+            type="button"
+            class="secretaire-dialog-confirm"
+            [disabled]="!dateReportSecretaire || !heureReportSecretaire || !!getErreurHoraireReportCabinet()"
+            (click)="enregistrerReportRendezVousSecretaire()"
+          >Enregistrer</button>
+          <button
+            *ngIf="rdv.statut !== 'ANNULE' && rdv.statut !== 'annule'"
+            type="button"
+            class="secretaire-dialog-cancel"
+            [disabled]="!rdv._id"
+            (click)="annulerRdv(rdv._id)"
+          >Annuler</button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODE PATIENT -->
+  <!-- ===================================================== -->
+
+  <div
+    *ngIf="mode === 'patient'"
+    class="planning-patient"
+  >
+
+    <div class="header-patient">
+
+      <div class="avatar">
+        {{
+          patientConnecte
+            ? (patientConnecte.prenom?.charAt(0) || '') +
+              (patientConnecte.nom?.charAt(0) || '')
+            : 'P'
+        }}
+      </div>
+
+      <div class="patient-info">
+
+        <h1>
+          {{ patientConnecte?.prenom || 'Fatou' }}
+          {{ patientConnecte?.nom || 'Ndao' }}
+        </h1>
+
+        <span class="sous-titre">
+          Mes rendez-vous
+        </span>
+
+      </div>
+
+      <div class="header-actions">
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="ouvrirPriseRdv()"
+        >
+          + Prendre rendez-vous
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="onglets">
+
+      <button
+        type="button"
+        class="onglet"
+        [class.actif]="ongletActif === 'avenir'"
+        (click)="changerOnglet('avenir')"
+      >
+        À venir
+      </button>
+
+      <button
+        type="button"
+        class="onglet"
+        [class.actif]="ongletActif === 'historique'"
+        (click)="changerOnglet('historique')"
+      >
+        Historique
+      </button>
+
+    </div>
+
+
+    <!-- RDV À VENIR -->
+
+    <div
+      class="liste-rendezvous"
+      *ngIf="ongletActif === 'avenir'"
+    >
+
+      <div
+        *ngFor="let rdv of rendezVousAVenir"
+        class="rdv-card"
+      >
+
+        <div class="rdv-date">
+
+          <span class="jour">
+            {{ formatDatePatient(rdv.date, 'EEEE') | uppercase }}
+          </span>
+
+          <span class="date">
+            {{ formatDatePatient(rdv.date, 'dd MMMM') | uppercase }}
+          </span>
+
+          <span class="heure">
+            · {{ rdv.heure }}
+          </span>
+
+        </div>
+
+
+        <div class="rdv-details">
+
+          <div class="medecin-info">
+
+            <span class="nom">
+              Dr {{ rdv.medecin?.nom || rdv.medecinNom  }}
+            </span>
+
+            <span class="type">
+              {{ getMotifLabel(rdv) }}
+            </span>
+
+            <span
+              *ngIf="aDesDetailsMotif(rdv)"
+              class="motif-details"
+            >
+              {{ getMotifDetails(rdv) }}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="rdv-actions">
+
+          <button
+            type="button"
+            class="btn-reporter"
+            (click)="reporterRendezVous(rdv)"
+          >
+            Reporter
+          </button>
+
+          <button
+            type="button"
+            class="btn-annuler"
+            (click)="annulerRdv(rdv._id)"
+          >
+            Annuler
+          </button>
+
+        </div>
+
+
+        <div
+          *ngIf="isRdvEnAttente(rdv)"
+          class="rdv-status"
+        >
+          <span class="status-pending">
+            En attente de confirmation
+          </span>
+        </div>
+
+      </div>
+
+
+      <div
+        class="empty-rdv"
+        *ngIf="rendezVousAVenirCount === 0"
+      >
+        <p>Aucun rendez-vous à venir.</p>
+      </div>
+
+    </div>
+
+
+    <!-- HISTORIQUE -->
+
+    <div
+      class="liste-rendezvous"
+      *ngIf="ongletActif === 'historique'"
+    >
+
+      <div class="historique-titre">
+        <h3>Historique récent</h3>
+      </div>
+
+
+      <div
+        *ngFor="let rdv of rendezVousHistorique"
+        class="rdv-card historique"
+      >
+
+        <div class="rdv-date">
+
+          <span class="date">
+            {{ formatDatePatient(rdv.date, 'd MMMM yyyy') }}
+          </span>
+
+          <span class="medecin">
+            · Dr {{ rdv.medecin?.nom || rdv.medecinNom  }}
+          </span>
+
+        </div>
+
+
+        <div class="rdv-details">
+
+          <span class="motif">
+            {{ getMotifLabel(rdv) }}
+          </span>
+
+          <span
+            *ngIf="aDesDetailsMotif(rdv)"
+            class="motif-details"
+          >
+            {{ getMotifDetails(rdv) }}
+          </span>
+
+          <span
+            *ngIf="rdv.traitement"
+            class="traitement"
+          >
+            — {{ rdv.traitement }}
+          </span>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-compte-rendu"
+          (click)="afficherCompteRenduRendezVous(rdv)"
+        >
+          Voir le compte-rendu
+        </button>
+
+      </div>
+
+
+      <div
+        class="empty-rdv"
+        *ngIf="rendezVousHistoriqueCount === 0"
+      >
+        <p>Aucun historique de consultation.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- FORMULAIRE DE PRISE DE RDV -->
+  <!-- ===================================================== -->
+
+  <div
+    class="rdv-form-overlay"
+    *ngIf="showRdvForm"
+  >
+
+    <div class="rdv-form">
+
+      <div class="form-header">
+
+        <div>
+
+          <h3>
+            {{ rendezVousEnReportPatient ? 'Reporter mon rendez-vous' : 'Prendre rendez-vous' }}
+          </h3>
+
+          <p>
+            {{ rendezVousEnReportPatient
+              ? 'Choisissez une nouvelle date et une heure disponible.'
+              : 'Ajouter un nouveau rendez-vous' }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="fermerFormulaire()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div
+        class="form-group"
+        *ngIf="!estPatient()"
+      >
+
+        <label for="patient">
+          Patient
+        </label>
+
+        <select
+          id="patient"
+          [(ngModel)]="patientSelectionneId"
+        >
+
+          <option value="">
+            Sélectionner un patient
+          </option>
+
+          <option
+            *ngFor="let patient of patients"
+            [value]="patient._id"
+          >
+            {{ patient.prenom }} {{ patient.nom }}
+          </option>
+
+        </select>
+
+      </div>
+      <div class="form-group">
+
+        <label *ngIf="!rendezVousEnReportPatient" for="specialite">
+          Spécialité
+        </label>
+
+        <select
+          *ngIf="!rendezVousEnReportPatient"
+          id="specialite"
+          [(ngModel)]="specialite"
+          (change)="changerSpecialite()"
+        >
+
+          <option value="">
+            Sélectionner une spécialité
+          </option>
+
+          <option
+            *ngFor="let s of specialites"
+            [value]="s"
+          >
+            {{ s }}
+          </option>
+
+        </select>
+
+        <div *ngIf="rendezVousEnReportPatient" class="selected-patient">
+          <span>Spécialité</span>
+          <strong>{{ specialite || '-' }}</strong>
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label *ngIf="!rendezVousEnReportPatient" for="medecin">
+          Médecin
+        </label>
+
+        <select
+          *ngIf="!rendezVousEnReportPatient"
+          id="medecin"
+          [(ngModel)]="medecinId"
+          (change)="changerMedecin()"
+        >
+
+          <option value="">
+            Sélectionner un médecin
+          </option>
+
+          <option
+            *ngFor="let m of medecins"
+            [value]="m._id"
+          >
+            Dr {{ m.nom }} {{ m.prenom }}
+          </option>
+
+        </select>
+
+        <div *ngIf="rendezVousEnReportPatient" class="selected-patient">
+          <span>Médecin</span>
+          <strong>{{ getNomMedecinRdv(rendezVousEnReportPatient) }}</strong>
+        </div>
+
+      </div>
+
+
+           <div class="form-group">
+        <label for="date-rdv">
+          {{ rendezVousEnReportPatient ? 'Nouvelle date' : 'Date' }}
+        </label>
+        <input
+          id="date-rdv"
+          type="date"
+          [(ngModel)]="dateSelectionnee"
+          (change)="changerDateFormulaire()"
+        >
+      </div>
+
+      <div *ngIf="medecinId && planningMedecinFormulaire.length" class="medecin-dispo">
+        <strong>Jours de consultation du médecin :</strong>
+        <div class="medecin-dispo-jours">
+          <button
+            type="button"
+            *ngFor="let p of planningMedecinFormulaire"
+            class="medecin-dispo-jour"
+            [class.actif]="p.jour === getJourSemaine(dateSelectionnee)"
+            (click)="allerAuProchainJour(p.jour)"
+          >
+            <span>{{ p.jour | titlecase }}</span>
+            <small>{{ p.horaires }}</small>
+          </button>
+        </div>
+      </div>
+
+      <p
+        *ngIf="dateSelectionnee && getErreurJourFormulaire(dateSelectionnee)"
+        class="no-creneaux"
+        role="status"
+      >
+        {{ getErreurJourFormulaire(dateSelectionnee) }}
+      </p>
+
+      <p
+        *ngIf="dateSelectionnee && getErreurJourCabinet(dateSelectionnee)"
+        class="no-creneaux"
+        role="status"
+      >
+        {{ getErreurJourCabinet(dateSelectionnee) }}
+      </p>
+
+      <p *ngIf="horairesCabinetFormulaire as horaires" class="horaires-cabinet-info">
+        <strong>Horaires du cabinet :</strong>
+        <span>{{ horaires }}</span>
+      </p>
+
+      <div class="form-group">
+
+        <label>
+          Heure du rendez-vous
+        </label>
+
+        <div *ngIf="!horairesCabinetCharges" class="loading-spinner">
+          Chargement des horaires du cabinet...
+        </div>
+
+        <div
+          *ngIf="horairesCabinetCharges"
+          class="creneaux-periodes"
+        >
+          <div
+            *ngFor="let groupe of groupesCreneauxCabinetFormulaire"
+            class="creneaux-periode"
+          >
+            <p *ngIf="groupe.label" class="creneaux-periode-titre">
+              {{ groupe.label }}
+            </p>
+            <div class="horaires-buttons">
+              <button
+                type="button"
+                *ngFor="let heure of groupe.creneaux"
+                [class.selected]="heure === heureSelectionnee"
+                (click)="selectionnerHeure(heure)"
+              >
+                {{ heure }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          *ngIf="
+            horairesCabinetCharges &&
+            !erreurChargementHorairesCabinet &&
+            medecinId &&
+            dateSelectionnee &&
+            !getErreurJourFormulaire(dateSelectionnee) &&
+            creneauxCabinetFormulaire.length === 0
+          "
+          class="no-creneaux"
+        >
+          Aucun créneau disponible pour cette date.
+        </div>
+
+      </div>
+
+
+      <ng-container *ngIf="!rendezVousEnReportPatient">
+      <!-- MOTIF DE CONSULTATION (ENUM) -->
+
+      <div class="form-group">
+
+        <label for="motif">
+          Motif de consultation
+        </label>
+
+        <select
+          id="motif"
+          [(ngModel)]="motif"
+        >
+
+          <option value="">
+            Sélectionner un motif
+          </option>
+
+          <option
+            *ngFor="let m of motifs"
+            [value]="m"
+          >
+            {{ m }}
+          </option>
+
+        </select>
+
+      </div>
+      </ng-container>
+
+
+      <!-- DÉTAILS DU MOTIF (TEXTE LIBRE) -->
+
+      <div
+        class="form-group"
+        *ngIf="motif && !rendezVousEnReportPatient"
+      >
+
+        <label for="motifDetails">
+          Précisions (optionnel)
+        </label>
+
+        <input
+          id="motifDetails"
+          type="text"
+          placeholder="Ex : douleurs thoraciques depuis 3 jours..."
+          [(ngModel)]="motifDetails"
+          maxlength="500"
+        >
+
+        <small class="field-hint">
+          {{ motifDetails.length || 0 }} / 500 caractères
+        </small>
+
+      </div>
+
+
+
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="fermerFormulaire()"
+        >
+          Annuler
+        </button>
+
+               <button
+          type="button"
+          class="btn-primary"
+          (click)="confirmerRdv()"
+          [disabled]="!heureSelectionnee || !medecinId || (!rendezVousEnReportPatient && !motif) || !!erreurHoraireFormulaire(dateSelectionnee, heureSelectionnee, dureeCreneauFormulaire)"
+        >
+          {{ rendezVousEnReportPatient ? 'Enregistrer le report' : 'Confirmer le rendez-vous' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODALE DÉTAILS CONSULTATION -->
+<!-- ========================================================= -->
+
+<div
+  class="compte-rendu-overlay"
+  *ngIf="showConsultationDetailsModal && consultationSelectionnee"
+  (click)="fermerDetailsConsultation()"
+>
+
+  <div
+    class="compte-rendu-modal"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="compte-rendu-header">
+
+      <div class="compte-rendu-titre">
+
+        <span class="compte-rendu-icone">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        </span>
+
+        <div>
+
+          <span class="compte-rendu-sous-titre">
+            Consultation clôturée
+          </span>
+
+          <h2>Compte-rendu</h2>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="compte-rendu-fermer"
+        (click)="fermerDetailsConsultation()"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="compte-rendu-medecin">
+
+      <div class="medecin-avatar">
+        <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+      </div>
+
+      <div class="medecin-informations">
+
+        <h3>
+          Dr
+          {{
+            consultationSelectionnee.medecin?.prenom ||
+            medecinConnecte?.prenom ||
+            'Médecin'
+          }}
+          {{
+            consultationSelectionnee.medecin?.nom ||
+            medecinConnecte?.nom ||
+            ''
+          }}
+        </h3>
+
+        <p>
+          {{
+            consultationSelectionnee.medecin?.specialite ||
+            consultationSelectionnee.specialite ||
+            medecinConnecte?.specialite ||
+            'Médecine générale'
+          }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="compte-rendu-date-heure">
+
+      <div class="date-heure-item">
+
+        <span class="date-heure-icone"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
+        <span>Date</span>
+        <strong>
+          {{ formatDatePatient(consultationSelectionnee.date, 'd MMMM yyyy') }}
+        </strong>
+
+      </div>
+
+      <div class="date-heure-item">
+
+        <span class="date-heure-icone"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+        <span>Heure</span>
+        <strong>{{ consultationSelectionnee.heure || '—' }}</strong>
+
+      </div>
+
+      <div class="date-heure-item">
+
+        <span class="date-heure-icone"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+        <span>Motif</span>
+        <strong>
+          {{ getMotifLabel(consultationSelectionnee) }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <div class="compte-rendu-contenu">
+
+      <div class="compte-rendu-section">
+        <h4>Motif de consultation</h4>
+        <p>
+          {{ getMotifLabel(consultationSelectionnee) }}
+        </p>
+        <p
+          *ngIf="consultationSelectionnee.motifDetails"
+          class="motif-details"
+        >
+          <em>Précisions :</em> {{ consultationSelectionnee.motifDetails }}
+        </p>
+      </div>
+
+      <div class="compte-rendu-section">
+        <h4>Observations</h4>
+        <p>
+          {{ consultationSelectionnee.compteRendu
+   || 'Aucun compte rendu renseigné.' }}
+        </p>
+      </div>
+
+      <div class="compte-rendu-section">
+        <h4>Diagnostic</h4>
+        <p>
+          {{ normaliserValeurConsultation(consultationSelectionnee.diagnostic) || 'Aucun diagnostic renseigné.' }}
+        </p>
+      </div>
+
+      <div class="compte-rendu-section">
+        <h4>Prescription</h4>
+
+        <ng-container
+          *ngIf="consultationSelectionnee.ordonnance?.medicaments?.length; else noPrescription"
+        >
+          <div
+            class="prescription-card"
+            *ngFor="let medicament of consultationSelectionnee.ordonnance.medicaments"
+          >
+            <strong>{{ medicament.nom || medicament.medicament }}</strong>
+            <span *ngIf="medicament.posologie">{{ medicament.posologie }}</span>
+            <span *ngIf="medicament.duree">pendant {{ medicament.duree }}</span>
+            <span *ngIf="medicament.quantite">Quantité : {{ medicament.quantite }}</span>
+          </div>
+        </ng-container>
+
+        <ng-template #noPrescription>
+          <p>Aucune prescription.</p>
+        </ng-template>
+      </div>
+
+      <div class="compte-rendu-section">
+        <h4>Recommandations</h4>
+        <p>
+          {{ normaliserValeurConsultation(consultationSelectionnee.traitement) || 'Aucun traitement renseigné.' }}
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="compte-rendu-footer">
+
+      <button
+        type="button"
+        class="btn-compte-rendu btn-telecharger"
+        (click)="telechargerCompteRendu()"
+      >
+        <span>↓</span>
+        Télécharger
+      </button>
+
+      <button
+        type="button"
+        class="btn-compte-rendu btn-partager"
+        (click)="partagerCompteRendu()"
+      >
+        <span>↗</span>
+        Partager
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODALE MODIFICATION CONSULTATION -->
+<!-- ========================================================= -->
+
+<div
+  class="consultation-modal-overlay"
+  *ngIf="showModifierConsultationModal && consultationEnModification"
+  (click)="fermerModificationConsultation()"
+>
+
+  <div
+    class="consultation-modal consultation-modal-large"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="consultation-modal-header">
+
+      <div>
+
+        <span class="modal-kicker">
+          Modification
+        </span>
+
+        <h2>
+          Consultation de
+          {{ getNomPatient(consultationEnModification) }}
+        </h2>
+
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="fermerModificationConsultation()"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="form-group">
+      <label>Diagnostic</label>
+      <textarea
+        rows="4"
+        [(ngModel)]="consultationEnModification.diagnostic"
+        placeholder="Saisir le diagnostic..."
+      ></textarea>
+    </div>
+
+
+    <div class="form-group">
+      <label>Traitement</label>
+      <textarea
+        rows="4"
+        [(ngModel)]="consultationEnModification.traitement"
+        placeholder="Saisir le traitement..."
+      ></textarea>
+    </div>
+
+
+    <div class="form-group">
+      <label>Compte-rendu</label>
+      <textarea
+        rows="6"
+        [(ngModel)]="consultationEnModification.compteRendu"
+        placeholder="Compte-rendu détaillé de la consultation..."
+      ></textarea>
+    </div>
+
+
+    <div class="edit-section">
+
+      <div class="edit-section-header">
+        <div>
+          <h3>🧪 Examens demandés</h3>
+          <p>Ajouter ou supprimer les examens demandés.</p>
+        </div>
+      </div>
+
+      <div class="add-row">
+
+        <input
+          type="text"
+          [(ngModel)]="nouvelExamen"
+          placeholder="Ex : NFS, Glycémie..."
+          (keyup.enter)="ajouterExamenConsultation()"
+        >
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="ajouterExamenConsultation()"
+        >
+          + Ajouter
+        </button>
+
+      </div>
+
+      <div class="edit-list">
+
+        <div
+          *ngFor="let examen of consultationEnModification.examens; let i = index"
+          class="edit-list-item"
+        >
+          <span>{{ getExamenLabel(examen) }}</span>
+          <button
+            type="button"
+            (click)="supprimerExamenConsultation(i)"
+          >
+            ×
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="edit-section">
+
+      <h3>💊 Ordonnance</h3>
+
+      <div class="medicament-form">
+
+        <input
+          type="text"
+          [(ngModel)]="nouveauMedicament"
+          placeholder="Médicament"
+        >
+
+        <input
+          type="text"
+          [(ngModel)]="nouvellePosologie"
+          placeholder="Posologie"
+        >
+
+        <input
+          type="text"
+          [(ngModel)]="nouvelleDuree"
+          placeholder="Durée"
+        >
+
+        <input
+          type="text"
+          [(ngModel)]="nouvelleQuantite"
+          placeholder="Quantité"
+        >
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="ajouterMedicamentConsultation()"
+        >
+          + Ajouter
+        </button>
+
+      </div>
+
+      <div class="edit-list">
+
+        <div
+          *ngFor="
+            let medicament of consultationEnModification.ordonnance.medicaments;
+            let i = index
+          "
+          class="medicament-edit-item"
+        >
+          <div>
+            <strong>{{ medicament.nom }}</strong>
+            <span>{{ medicament.posologie }}</span>
+            <span>Durée : {{ medicament.duree }}</span>
+            <span>Quantité : {{ medicament.quantite }}</span>
+          </div>
+
+          <button
+            type="button"
+            (click)="consultationEnModification.ordonnance.medicaments.splice(i, 1)"
+          >
+            ×
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="consultation-modal-actions">
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="fermerModificationConsultation()"
+      >
+        Annuler
+      </button>
+
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="isSavingConsultation"
+        (click)="enregistrerModificationConsultation()"
+      >
+        {{
+          isSavingConsultation
+            ? 'Enregistrement...'
+            : 'Enregistrer les modifications'
+        }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

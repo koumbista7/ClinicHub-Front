@@ -1,5 +1,13 @@
+<!-- Using global alerts component; local alerts removed to avoid duplicates -->
+
 <div class="auth-card">
   <h2>Connexion</h2>
+  <p *ngIf="error" class="login-message login-message-error" role="alert">
+    {{ error }}
+  </p>
+  <p *ngIf="success" class="login-message login-message-success" role="status">
+    {{ success }}
+  </p>
   <form [formGroup]="form" (ngSubmit)="submitLogin()">
     <label>
       Email
@@ -14,13 +22,19 @@
       <input formControlName="motdepasse" type="password" placeholder="Votre mot de passe" />
     </label>
 
-    <button type="submit" [disabled]="form.invalid">Se connecter</button>
+    <button type="submit" [disabled]="form.invalid || isSubmitting">
+      {{ isSubmitting ? 'Connexion…' : 'Se connecter' }}
+    </button>
   </form>
 
   <p class="small">
-    Pas encore inscrit ? <a routerLink="/register">Créer un compte</a>
+    <a routerLink="/forgot">Mot de passe oublié ?</a>
   </p>
 
-  <div *ngIf="success" class="success">{{ success }}</div>
-  <div *ngIf="error" class="error">{{ error }}</div>
+  <div class="small status">
+    <span *ngIf="attempts > 0 && !isLocked">Tentatives échouées: {{ attempts }} / 3</span>
+    <span *ngIf="isLocked" class="locked">Trop de tentatives. Réessayez dans {{ remainingLockSeconds | number:'1.0-0' }}s</span>
+  </div>
+
+
 </div>

@@ -1,0 +1,33 @@
+.medical-record-page { max-width: 980px; margin: 0 auto; color: #202522; }
+.medical-record-header { margin: 10px 0 22px; }
+.medical-record-header h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 500; }
+.medical-record-header p { margin: 4px 0 0; color: #777872; font-size: 16px; }
+.medical-record-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.record-column { min-width: 0; }
+.column-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 40px; margin-bottom: 10px; }
+.column-heading h2, .history-title { margin: 0; font-size: 18px; font-weight: 500; }
+.badge { display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 9px; font-size: 12px; line-height: 1.1; }
+.editable { background: #f9ecd7; color: #815a25; }
+.readonly { background: #e8f2dc; color: #3c6d2b; }
+.record-card { margin-bottom: 16px; padding: 17px 20px; border: 1px solid #e2dfd6; border-radius: 14px; background: #fff; }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font-size: 16px; }
+.card-title i { color: #888983; font-size: 12px; }
+.record-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.allergy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.allergy-row strong { font-size: 16px; font-weight: 500; }
+.pending { background: #f9ecd7; color: #815a25; }
+.empty-value { color: #777872; }
+.clinical-card { padding: 14px 20px; }
+.clinical-card div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebe9e3; }
+.clinical-card div:last-child { border-bottom: 0; }
+.clinical-card span { color: #777872; font-size: 16px; }
+.clinical-card strong { text-align: right; font-weight: 500; }
+.history-title { margin: 16px 0 10px; }
+.consultation-history { display: grid; gap: 10px; }
+.history-card { display: flex; flex-direction: column; gap: 4px; padding: 15px 18px; border: 1px solid #e2dfd6; border-left: 5px solid #aaa99f; border-radius: 14px; background: #fff; }
+.history-card:first-child { border-left-color: #0b4f3b; }
+.history-date { color: #888983; font-size: 14px; }
+.history-card strong { font-size: 16px; font-weight: 500; }
+.history-card > span:last-child { color: #777872; font-size: 14px; }
+.medical-record-loading { padding: 40px; color: #777872; text-align: center; }
+@media (max-width: 760px) { .medical-record-grid { grid-template-columns: 1fr; } .column-heading { flex-wrap: wrap; } }

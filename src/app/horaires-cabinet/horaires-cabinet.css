@@ -1,0 +1,818 @@
+/* ========================================================= */
+/* PAGE HORAIRES DU CABINET                                  */
+/* ========================================================= */
+
+.horaires-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-height: 100%;
+  padding: 32px;
+
+  background: #f7f5ef;
+  color: #272a27;
+
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ========================================================= */
+/* HEADER                                                    */
+/* ========================================================= */
+
+.horaires-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+}
+
+.horaires-titre {
+  margin: 0;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.btn-enregistrer {
+  padding: 14px 32px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  box-shadow: 0 2px 8px rgba(11, 61, 44, 0.20);
+}
+
+.btn-enregistrer:hover:not(:disabled) {
+  background: #0f4d38;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 61, 44, 0.30);
+}
+
+.btn-enregistrer:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ========================================================= */
+/* CONTENU 2 COLONNES                                        */
+/* ========================================================= */
+
+.horaires-contenu {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+
+  align-items: start;
+}
+
+.section-titre {
+  margin: 0 0 16px;
+
+  color: #1f2937;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+
+/* ========================================================= */
+/* LISTE DES HORAIRES                                        */
+/* ========================================================= */
+
+.horaires-list {
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+.horaire-ligne {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr 100px;
+
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px 24px;
+
+  border-bottom: 1px solid #f0eee6;
+
+  transition: background 0.18s ease;
+}
+
+.horaire-ligne:last-child {
+  border-bottom: none;
+}
+
+.horaire-ligne.inactif {
+  background: #fafaf7;
+}
+
+.horaire-ligne.inactif .jour-label {
+  color: #9ca3af;
+}
+
+
+/* ========================================================= */
+/* CASE À COCHER                                             */
+/* ========================================================= */
+
+.jour-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  cursor: pointer;
+}
+
+.jour-check input[type="checkbox"] {
+  display: none;
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.jour-check input[type="checkbox"]:checked + .check-box {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+}
+
+.jour-check input[type="checkbox"]:checked + .check-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jour-label {
+  color: #1a1a1a;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+
+/* ========================================================= */
+/* INPUTS TIME                                               */
+/* ========================================================= */
+
+.time-input {
+  padding: 10px 14px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14.5px;
+  font-weight: 500;
+  font-family: inherit;
+
+  outline: none;
+
+  width: 100%;
+  max-width: 120px;
+
+  transition: all 0.18s ease;
+}
+
+.time-input:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+
+/* ========================================================= */
+/* PAUSE INFO                                                */
+/* ========================================================= */
+
+.pause-info {
+  color: #9ca3af;
+
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: right;
+}
+
+
+/* ========================================================= */
+/* JOUR FERMÉ                                                */
+/* ========================================================= */
+
+.jour-ferme {
+  color: #9ca3af;
+
+  font-size: 14px;
+  font-style: italic;
+
+  grid-column: 2 / -1;
+}
+
+
+/* ========================================================= */
+/* FERMETURES EXCEPTIONNELLES                                */
+/* ========================================================= */
+
+.fermetures-card {
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+}
+
+.fermeture-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #f0eee6;
+}
+
+.fermeture-item:last-of-type {
+  border-bottom: none;
+}
+
+.fermeture-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1;
+}
+
+.fermeture-date {
+  color: #1a1a1a;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fermeture-motif {
+  padding: 6px 10px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 6px;
+
+  background: #fafaf7;
+  color: #4b5563;
+
+  font-size: 13px;
+
+  outline: none;
+}
+
+.fermeture-motif:focus {
+  border-color: #0b3d2c;
+  background: #ffffff;
+}
+
+.btn-supprimer-fermeture {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #9ca3af;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.btn-supprimer-fermeture:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ========================================================= */
+/* BOUTON AJOUTER FERMETURE                                  */
+/* ========================================================= */
+
+.btn-ajouter-fermeture {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+
+  margin-top: 12px;
+  padding: 12px 16px;
+
+  border: 1px dashed #c9c7c0;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #0b3d2c;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-ajouter-fermeture:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  border-style: solid;
+}
+
+.plus-icon {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* ========================================================= */
+/* INFO CARD                                                 */
+/* ========================================================= */
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding: 18px 20px;
+
+  background: #fef3c7;
+  color: #78350f;
+
+  border-radius: 14px;
+
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.info-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.info-card p {
+  margin: 0;
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .horaires-contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .horaire-ligne {
+    grid-template-columns: 140px 1fr 1fr 90px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .horaires-page {
+    padding: 20px 16px;
+  }
+
+  .horaires-titre {
+    font-size: 26px;
+  }
+
+  .horaires-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-enregistrer {
+    width: 100%;
+  }
+
+  .horaire-ligne {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pause-info {
+    text-align: left;
+  }
+
+  .jour-ferme {
+    grid-column: auto;
+  }
+}
+/* ========================================================= */
+/* GROUPES DE FERMETURES                                     */
+/* ========================================================= */
+
+.feries-group {
+  margin-bottom: 16px;
+}
+
+.feries-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.feries-group-label {
+  margin-bottom: 10px;
+
+  color: #9ca3af;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+
+/* ========================================================= */
+/* JOUR FÉRIÉ                                                */
+/* ========================================================= */
+
+.ferie-item {
+  display: flex;
+  align-items: center;
+
+  padding: 8px 0;
+}
+
+.ferie-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+
+  cursor: pointer;
+
+  padding: 8px 0;
+}
+
+.ferie-check input[type="checkbox"] {
+  display: none;
+}
+
+.ferie-check .check-box {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #d1d5db;
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.ferie-check input[type="checkbox"]:checked + .check-box {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+}
+
+.ferie-check input[type="checkbox"]:checked + .check-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ferie-label {
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1.35;
+}
+
+
+/* ========================================================= */
+/* FERMETURE MANUELLE                                        */
+/* ========================================================= */
+
+.fermeture-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1;
+}
+
+.fermeture-date-input {
+  padding: 8px 12px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #fafaf7;
+  color: #1f2937;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.fermeture-date-input:focus {
+  border-color: #0b3d2c;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.fermeture-motif {
+  padding: 8px 12px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #fafaf7;
+  color: #4b5563;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.fermeture-motif:focus {
+  border-color: #0b3d2c;
+  background: #ffffff;
+}
+/* ========================================================= */
+/* GROUPE PAUSE                                              */
+/* ========================================================= */
+
+/* ========================================================= */
+/* GROUPE PAUSE                                              */
+/* ========================================================= */
+
+.pause-group {
+  grid-column: 4 / -1;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+  padding: 6px 0;
+}
+
+
+/* ========================================================= */
+/* CHECKBOX "SANS PAUSE"                                     */
+/* ========================================================= */
+
+.pause-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  cursor: pointer;
+
+  margin-right: 6px;
+}
+
+.pause-check input[type="checkbox"] {
+  display: none;
+}
+
+.pause-check-box {
+  width: 16px;
+  height: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+
+  background: #ffffff;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.pause-check input[type="checkbox"]:checked + .pause-check-box {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+}
+
+.pause-check input[type="checkbox"]:checked + .pause-check-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pause-label {
+  color: #6b7280;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ========================================================= */
+/* INPUTS PAUSE                                              */
+/* ========================================================= */
+
+.pause-separator {
+  color: #9ca3af;
+
+  font-size: 12.5px;
+  font-weight: 600;
+
+  margin-right: 2px;
+}
+
+.time-input.pause-input {
+  padding: 6px 8px;
+
+  font-size: 12.5px;
+
+  width: 90px;
+  max-width: 90px;
+}
+
+.horaire-separator {
+  color: #9ca3af;
+
+  font-size: 12px;
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 900px) {
+
+  .pause-group {
+    grid-column: 2 / -1;
+
+    padding-top: 10px;
+  }
+}
+/* ========================================================= */
+/* GROUPE PAUSE                                              */
+/* ========================================================= */
+
+.pause-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+  grid-column: 4 / -1;
+}
+
+.pause-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  cursor: pointer;
+
+  margin-right: 4px;
+}
+
+.pause-check input[type="checkbox"] {
+  display: none;
+}
+
+.pause-check-box {
+  width: 16px;
+  height: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+
+  background: #ffffff;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.pause-check input[type="checkbox"]:checked + .pause-check-box {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+}
+
+.pause-check input[type="checkbox"]:checked + .pause-check-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pause-label {
+  color: #6b7280;
+
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pause-separator {
+  color: #9ca3af;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.time-input.pause-input {
+  padding: 6px 8px;
+  font-size: 12.5px;
+  width: 85px;
+  max-width: 85px;
+}
+
+.horaire-separator {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .pause-group {
+    grid-column: 2 / -1;
+    padding-top: 10px;
+  }
+}

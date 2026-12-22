@@ -1,0 +1,5 @@
+<app-secretary-home *ngIf="role === 'SECRETAIRE'"></app-secretary-home>
+<app-patient-home *ngIf="role === 'PATIENT'"></app-patient-home>
+<div *ngIf="role !== 'SECRETAIRE' && role !== 'PATIENT'" class="dashboard-home-empty">
+  Sélectionnez une rubrique dans le menu.
+</div>

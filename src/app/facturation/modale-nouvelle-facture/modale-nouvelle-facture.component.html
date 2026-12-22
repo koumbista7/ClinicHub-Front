@@ -1,0 +1,245 @@
+
+<div class="modal-backdrop" (click)="annuler()">
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    (click)="$event.stopPropagation()">
+
+    <!-- En-tête -->
+    <header class="modal-header">
+      <h2 id="modal-title">Nouvelle facture</h2>
+
+      <button
+        class="close-btn"
+        type="button"
+        (click)="annuler()"
+        [disabled]="isSaving"
+        aria-label="Fermer">
+        ×
+      </button>
+    </header>
+
+    <div class="modal-body">
+
+      <!-- Patient sélectionné -->
+      <div class="form-group">
+        <label>Patient</label>
+
+        <div class="patient-selected" *ngIf="patientSelectionne">
+          <span class="patient-avatar">{{ initialesPatient }}</span>
+
+          <span class="patient-name">
+            {{ patientSelectionne.prenom }} {{ patientSelectionne.nom }}
+          </span>
+
+          <button
+            class="change-btn"
+            type="button"
+            (click)="changerPatient()"
+            [disabled]="isSaving">
+            Changer
+          </button>
+        </div>
+
+        <div class="search-patient-wrap" *ngIf="!patientSelectionne">
+          <input
+            id="patient-search"
+            type="search"
+            [(ngModel)]="recherchePatient"
+            (ngModelChange)="rechercherPatients()"
+            (focus)="afficherDropdownPatient = true"
+            placeholder="Rechercher par nom ou numéro de téléphone..."
+            aria-label="Rechercher un patient par nom ou numéro de téléphone"
+            autocomplete="off"
+            [disabled]="isSaving">
+
+          <div
+            class="dropdown"
+            *ngIf="afficherDropdownPatient && recherchePatient.trim().length >= 2">
+
+            <button
+              class="dropdown-item"
+              type="button"
+              *ngFor="let patient of patientsTrouves; trackBy: trackByPatient"
+              (click)="selectionnerPatient(patient)">
+
+              <span class="mini-avatar">
+                {{ patient.prenom?.charAt(0) }}{{ patient.nom?.charAt(0) }}
+              </span>
+
+              <span>{{ patient.prenom }} {{ patient.nom }}</span>
+
+              <small *ngIf="patient.telephone">
+                {{ patient.telephone }}
+              </small>
+            </button>
+
+            <p class="dropdown-empty" *ngIf="patientsTrouves.length === 0">
+              {{ erreurRecherchePatient || 'Aucun patient trouvé.' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prestations -->
+      <div class="form-group">
+        <label>Prestations</label>
+
+        <div class="prestations-card">
+
+          <div
+            class="prestation-ligne"
+            *ngFor="let ligne of lignes; let index = index">
+
+            <div class="prestation-info">
+              <span class="ligne-libelle">{{ ligne.libelle }}</span>
+              <small class="ligne-details">Prestation médicale</small>
+            </div>
+
+            <span class="ligne-montant">
+              {{ getMontantFormate(ligne.montant) }}
+            </span>
+
+            <button
+              class="remove-btn"
+              type="button"
+              (click)="supprimerLigne(index)"
+              [disabled]="isSaving"
+              aria-label="Supprimer la prestation">
+              ×
+            </button>
+          </div>
+
+          <!-- Ajouter une prestation -->
+          <div class="add-prestation-wrap">
+            <button
+              class="add-btn"
+              type="button"
+              (click)="afficherDropdownPrestation = !afficherDropdownPrestation"
+              [disabled]="isSaving">
+                  <span class="add-icon">＋</span>
+              {{ afficherDropdownPrestation
+                ? 'Masquer le catalogue'
+                : 'Ajouter une prestation' }}
+            </button>
+
+            <div class="dropdown-catalogue" *ngIf="afficherDropdownPrestation">
+
+              <input
+                class="search-prestation"
+                type="search"
+                [(ngModel)]="recherchePrestation"
+                placeholder="Rechercher une prestation..."
+                autocomplete="off">
+
+              <div class="catalogue-list">
+                <button
+                  class="catalogue-item"
+                  type="button"
+                  *ngFor="let prestation of prestationsFiltrees; trackBy: trackByPrestation"
+                  (click)="ajouterPrestation(prestation)"
+                  [disabled]="isSaving">
+
+                  <span class="catalogue-info">
+                    <strong class="cat-nom">{{ prestation.nom }}</strong>
+                    <small class="cat-cat">{{ prestation.categorie }}</small>
+                  </span>
+
+                  <span class="cat-tarif">
+                    {{ getMontantFormate(prestation.tarif) }}
+                  </span>
+                </button>
+
+                <p
+                  class="catalogue-empty"
+                  *ngIf="prestationsFiltrees.length === 0">
+                  {{ erreurCatalogue || 'Aucune prestation trouvée.' }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Récapitulatif -->
+      <section class="recap-card" aria-label="Récapitulatif de la facture">
+
+        <div class="recap-row">
+          <span>Sous-total</span>
+          <strong>{{ getMontantFormate(sousTotal) }}</strong>
+        </div>
+
+        <div class="recap-row remise-row">
+          <label for="remise-input">Remise</label>
+
+          <div class="remise-input-wrap">
+            <input
+              id="remise-input"
+              type="number"
+              [(ngModel)]="remise"
+              (blur)="normaliserRemise()"
+              min="0"
+              [max]="sousTotal"
+              step="1"
+              [disabled]="isSaving"
+              aria-label="Montant de la remise">
+
+            <span>F</span>
+          </div>
+        </div>
+
+        <div class="recap-row total-row">
+          <span>Total à payer</span>
+          <strong>{{ getMontantFormate(total) }}</strong>
+        </div>
+      </section>
+
+      <!-- Mode de paiement -->
+      <div class="form-group payment-fieldset">
+        <label>Mode de paiement</label>
+
+        <div class="payment-modes">
+          <button
+            *ngFor="let mode of modesPaiement"
+            type="button"
+            class="mode-btn"
+            [class.active]="modePaiement === mode"
+            [attr.aria-pressed]="modePaiement === mode"
+            [disabled]="isSaving"
+            (click)="choisirModePaiement(mode)">
+            {{ mode }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Erreur -->
+      <p class="error-msg" *ngIf="erreur" role="alert">
+        {{ erreur }}
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <footer class="modal-footer">
+      <button
+        class="secondary-btn"
+        type="button"
+        [disabled]="isSaving"
+        (click)="facturerSansEncaisser()">
+        {{ isSaving ? 'Enregistrement...' : 'Facturer sans encaisser' }}
+      </button>
+
+      <button
+        class="primary-btn"
+        type="button"
+        [disabled]="isSaving || total <= 0 || lignes.length === 0 || !patientSelectionne"
+        (click)="encaisserEtGenerer()">
+
+        <span aria-hidden="true">✓</span>
+        {{ isSaving ? 'Enregistrement...' : 'Encaisser & générer' }}
+      </button>
+    </footer>
+
+  </section>
+</div>

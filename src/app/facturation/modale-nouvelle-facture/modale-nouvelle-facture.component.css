@@ -1,0 +1,59 @@
+.modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgb(20 35 28 / 45%); }
+.modal { width: min(620px, 100%); max-height: min(92vh, 820px); display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: #fff; color: #26322c; box-shadow: 0 20px 55px rgb(0 0 0 / 18%); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 19px 24px; border-bottom: 1px solid #eceae4; }
+.modal-header h2 { margin: 0; color: #18352b; font: 600 1.25rem Georgia, serif; }
+.close-btn { width: 34px; height: 34px; border: 0; border-radius: 7px; background: transparent; color: #67716b; font-size: 1.3rem; cursor: pointer; }
+.close-btn:hover { background: #f2f1ed; }
+.modal-body { overflow-y: auto; padding: 20px 24px; }
+.form-group { position: relative; min-width: 0; margin: 0 0 19px; padding: 0; border: 0; }
+.form-group > label { display: block; margin-bottom: 8px; color: #606b64; font-size: .82rem; font-weight: 600; }
+.form-group > label { width: 100%; }
+.search-patient-wrap { display: block; width: 100%; min-height: 42px; }
+.search-patient-wrap input { display: block; min-height: 42px; visibility: visible; opacity: 1; }
+.search-patient-wrap { position: relative; }
+.search-patient-wrap input, .search-prestation, .remise-input-wrap input { box-sizing: border-box; width: 100%; padding: 11px 13px; border: 1px solid #deded7; border-radius: 8px; background: #fff; color: #27352e; font: inherit; }
+.search-patient-wrap input:focus, .search-prestation:focus, .remise-input-wrap input:focus { outline: 2px solid #b6d8c3; outline-offset: 1px; }
+.patient-selected { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid #e6e4dd; border-radius: 8px; background: #faf9f6; }
+.patient-avatar, .mini-avatar { width: 34px; height: 34px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e9eee8; color: #365447; font-size: .75rem; font-weight: 700; }
+.patient-name { flex: 1; font-size: .9rem; font-weight: 600; }
+.change-btn { border: 0; background: transparent; color: #146342; font: inherit; cursor: pointer; }
+.dropdown { position: absolute; z-index: 12; top: calc(100% + 5px); right: 0; left: 0; max-height: 220px; overflow-y: auto; border: 1px solid #e0ded8; border-radius: 8px; background: white; box-shadow: 0 10px 25px rgb(0 0 0 / 10%); }
+.dropdown-item { display: flex; width: 100%; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-bottom: 1px solid #f0eee9; background: white; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.dropdown-item:hover { background: #f7f8f5; }
+.dropdown-item small { margin-left: auto; color: #777f79; }
+.dropdown-empty, .catalogue-empty { margin: 0; padding: 14px; color: #7a817b; font-size: .85rem; text-align: center; }
+.prestations-card { overflow: visible; border: 1px solid #e5e3dc; border-radius: 9px; background: #fff; }
+.prestation-ligne { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 11px 13px; border-bottom: 1px solid #efede8; }
+.ligne-libelle { font-size: .9rem; }
+.ligne-montant { white-space: nowrap; font-size: .9rem; font-weight: 600; }
+.remove-btn { width: 29px; height: 29px; border: 0; border-radius: 6px; background: transparent; color: #9a433b; font-size: 1.2rem; cursor: pointer; }
+.add-prestation-wrap { position: relative; }
+.add-btn { width: 100%; padding: 12px 14px; border: 0; border-radius: 0 0 8px 8px; background: transparent; color: #12613f; text-align: left; font: 600 .86rem inherit; cursor: pointer; }
+.add-btn:hover { background: #f7f8f5; }
+.dropdown-catalogue { position: absolute; z-index: 11; top: 100%; right: 0; left: 0; padding: 12px; border: 1px solid #e4e2db; border-radius: 0 0 9px 9px; background: #fff; box-shadow: 0 12px 25px rgb(0 0 0 / 10%); }
+.search-prestation { margin-bottom: 8px; font-size: .86rem; }
+.catalogue-list { max-height: 190px; overflow-y: auto; }
+.catalogue-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border: 0; border-radius: 6px; background: white; color: inherit; text-align: left; cursor: pointer; }
+.catalogue-item:hover { background: #f3f6f1; }
+.cat-nom, .cat-cat { display: block; }
+.cat-nom { font-size: .86rem; font-weight: 600; }
+.cat-cat { margin-top: 3px; color: #7c847e; font-size: .74rem; }
+.cat-tarif { white-space: nowrap; font-size: .84rem; font-weight: 600; }
+.recap-card { margin: 0 0 18px; padding: 14px 16px; border-radius: 9px; background: #f6f5f1; }
+.recap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; color: #5b655f; font-size: .88rem; }
+.recap-row strong { color: #27332c; }
+.remise-input-wrap { display: flex; align-items: center; gap: 7px; }
+.remise-input-wrap input { width: 120px; padding: 7px 9px; text-align: right; }
+.total-row { margin-top: 8px; padding-top: 12px; border-top: 1px solid #dfddd6; color: #1e3027; font-weight: 600; }
+.total-row strong { color: #0e5138; font-size: 1.05rem; }
+.payment-fieldset { display: block; min-width: 0; margin: 0 0 18px; padding: 0; }
+.payment-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-btn { display: inline-flex; min-width: 0; min-height: 42px; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid #deded7; border-radius: 7px; background: #fff; color: #58645d; font: inherit; font-size: .82rem; cursor: pointer; visibility: visible; opacity: 1; }
+.mode-btn.active { border-color: #0e6041; background: #edf5ef; color: #0e6041; font-weight: 600; }
+.error-msg { margin: 14px 0 0; padding: 10px 12px; border-radius: 7px; background: #fae9e6; color: #9b3029; font-size: .84rem; }
+.modal-footer { display: flex; justify-content: space-between; gap: 10px; padding: 15px 24px; border-top: 1px solid #eceae4; }
+.modal-footer button { flex: 1; min-height: 42px; padding: 9px 12px; border-radius: 8px; font: 600 .84rem inherit; cursor: pointer; }
+.secondary-btn { border: 1px solid #deded7; background: #fff; color: #445149; }
+.primary-btn { border: 0; background: #0d4937; color: #fff; }
+.modal-footer button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 520px) { .modal-backdrop { padding: 8px; } .modal { max-height: 96vh; border-radius: 10px; } .modal-header, .modal-body, .modal-footer { padding-right: 16px; padding-left: 16px; } .modal-footer { flex-direction: column; } }

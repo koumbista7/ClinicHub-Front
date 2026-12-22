@@ -1,0 +1,653 @@
+/* ========================================================= */
+/* PAGE EXAMENS                                              */
+/* ========================================================= */
+
+.examen-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-height: 100%;
+  padding: 32px;
+
+  background: #f7f5ef;
+  color: #272a27;
+
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ========================================================= */
+/* HEADER                                                    */
+/* ========================================================= */
+
+.examen-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+}
+
+.examen-page-title {
+  margin: 0;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.btn-prescrire-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 14.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  box-shadow: 0 2px 8px rgba(11, 61, 44, 0.20);
+}
+
+.btn-prescrire-header:hover {
+  background: #0f4d38;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 61, 44, 0.30);
+}
+
+.btn-prescrire-header .btn-icon {
+  font-size: 16px;
+}
+
+
+/* ========================================================= */
+/* FILTRES                                                   */
+/* ========================================================= */
+
+.examen-filtres {
+  display: flex;
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.filtre-btn {
+  padding: 12px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.filtre-btn:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+}
+
+.filtre-btn.actif {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+  color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* LISTE DES EXAMENS                                         */
+/* ========================================================= */
+
+.examen-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.examen-card {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 18px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 14px;
+
+  /* Bordure gauche colorée */
+  border-left-width: 4px;
+  border-left-style: solid;
+
+  transition: all 0.18s ease;
+}
+
+.examen-card.examen-attente {
+  border-left-color: #f59e0b;
+}
+
+.examen-card.examen-recue {
+  border-left-color: #10b981;
+}
+
+.examen-card.examen-annule {
+  border-left-color: #ef4444;
+}
+
+.examen-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+
+/* ========================================================= */
+/* AVATAR                                                    */
+/* ========================================================= */
+
+.examen-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.examen-card.examen-attente .examen-avatar {
+  background: #f1efe9;
+  color: #4b5563;
+}
+
+.examen-card.examen-recue .examen-avatar {
+  background: #0b3d2c;
+  color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* CONTENU                                                   */
+/* ========================================================= */
+
+.examen-contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.examen-titre {
+  color: #1a1a1a;
+
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.examen-date {
+  color: #9ca3af;
+
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+
+/* ========================================================= */
+/* BADGE STATUT                                              */
+/* ========================================================= */
+
+.examen-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+.badge-attente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-recue {
+  background: #d1f0d8;
+  color: #14532d;
+}
+
+.badge-annule {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ========================================================= */
+/* ÉTAT VIDE                                                 */
+/* ========================================================= */
+
+.examen-empty {
+  padding: 60px 20px;
+
+  background: #ffffff;
+
+  border: 1px dashed #e5e3db;
+  border-radius: 14px;
+
+  color: #9ca3af;
+
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* NOTE D'INFORMATION                                        */
+/* ========================================================= */
+
+.examen-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 18px 22px;
+
+  background: #fef3c7;
+  color: #78350f;
+
+  border-radius: 14px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.examen-note .note-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+
+/* ========================================================= */
+/* MODALE                                                    */
+/* ========================================================= */
+
+.examen-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  animation: fadeIn 0.18s ease;
+}
+
+.examen-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  animation: slideUp 0.25s ease;
+}
+
+.examen-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #f0eee6;
+}
+
+.modal-kicker {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #9ca3af;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.examen-modal-header h2 {
+  margin: 0 0 4px;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.examen-modal-header p {
+  margin: 0;
+
+  color: #9ca3af;
+  font-size: 13.5px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background: #e5e3db;
+  color: #1a1a1a;
+}
+
+
+/* ========================================================= */
+/* MESSAGES                                                  */
+/* ========================================================= */
+
+.message-success {
+  padding: 12px 16px;
+
+  margin-bottom: 16px;
+
+  background: #d1f0d8;
+  color: #14532d;
+
+  border-radius: 10px;
+
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.message-error {
+  padding: 12px 16px;
+
+  margin-bottom: 16px;
+
+  background: #fee2e2;
+  color: #991b1b;
+
+  border-radius: 10px;
+
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE                                                */
+/* ========================================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 11px 13px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14px;
+  font-family: inherit;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+
+/* ========================================================= */
+/* ACTIONS MODALE                                            */
+/* ========================================================= */
+
+.examen-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #f0eee6;
+}
+
+.btn-primary {
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0f4d38;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 11px 22px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #4b5563;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: #f5f5f1;
+  border-color: #c9c7c0;
+}
+
+
+/* ========================================================= */
+/* ANIMATIONS                                                */
+/* ========================================================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 700px) {
+
+  .examen-page {
+    padding: 20px 16px;
+  }
+
+  .examen-page-title {
+    font-size: 26px;
+  }
+
+  .examen-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-prescrire-header {
+    justify-content: center;
+  }
+
+  .examen-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .examen-badge {
+    align-self: flex-start;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .examen-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .examen-modal-actions button {
+    width: 100%;
+  }
+}

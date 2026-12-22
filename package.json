@@ -12,6 +12,7 @@
   "private": true,
   "packageManager": "npm@11.6.2",
   "dependencies": {
+    "@angular/animations": "^21.2.18",
     "@angular/cdk": "^21.2.14",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
@@ -21,10 +22,14 @@
     "@angular/platform-server": "^21.2.0",
     "@angular/router": "^21.2.0",
     "@angular/ssr": "^21.2.19",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "@nestjs/mapped-types": "*",
     "express": "^5.1.0",
+    "jspdf": "^4.2.1",
+    "ngx-toastr": "^20.0.5",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zone.js": "^0.16.3"
   },
   "devDependencies": {
     "@angular/build": "^21.2.19",

@@ -1,0 +1,421 @@
+<!-- src/app/prescription/prescription.html -->
+
+<div class="prescription-page">
+
+  <!-- ========================================================= -->
+  <!-- HEADER DE PAGE                                            -->
+  <!-- ========================================================= -->
+
+  <header class="page-header">
+
+    <div class="page-header-left">
+
+      <h1 class="page-title">
+        Prescriptions & Examens
+      </h1>
+
+      <!-- Onglets Prescriptions / Examens -->
+
+      <div class="tabs">
+
+        <button
+          type="button"
+          class="tab"
+          [class.actif]="ongletActif === 'prescriptions'"
+          (click)="changerOnglet('prescriptions')"
+        >
+          Prescriptions
+        </button>
+
+        <button
+          type="button"
+          class="tab"
+          [class.actif]="ongletActif === 'examens'"
+          (click)="changerOnglet('examens')"
+        >
+          Examens
+        </button>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-nouvelle-ordonnance"
+      (click)="ouvrirNouvelleOrdonnance()"
+    >
+      <span class="btn-icon">📄</span>
+      Nouvelle ordonnance
+    </button>
+
+  </header>
+
+
+  <!-- ========================================================= -->
+  <!-- ONGLET PRESCRIPTIONS                                      -->
+  <!-- ========================================================= -->
+
+  <div
+    *ngIf="ongletActif === 'prescriptions'"
+    class="contenu-principal"
+  >
+
+    <!-- ============================== -->
+    <!-- COLONNE GAUCHE : ORDONNANCES   -->
+    <!-- ============================== -->
+
+    <section class="colonne-gauche">
+
+      <h2 class="section-titre">
+        Ordonnances récentes
+      </h2>
+
+      <div class="liste-ordonnances">
+
+        <article
+          class="ordonnance-card"
+          *ngFor="let ordonnance of anciennesOrdonnances"
+        >
+
+          <div class="ordonnance-header">
+
+            <strong class="ordonnance-patient">
+              {{ getNomPatientOrdonnance(ordonnance) }}
+            </strong>
+
+            <span class="ordonnance-date">
+              {{ formatDateLongue(ordonnance.createdAt) }}
+            </span>
+
+          </div>
+
+          <p class="ordonnance-medicaments">
+            {{ getResumeMedicaments(ordonnance) }}
+          </p>
+
+          <div class="ordonnance-actions">
+
+            <button
+              type="button"
+              class="btn-pdf"
+              (click)="telechargerPDFOrdonnance(ordonnance)"
+            >
+              <span class="icon">📄</span>
+              PDF
+            </button>
+
+            <button
+              type="button"
+              class="btn-renouveler"
+              (click)="renouvelerOrdonnance(ordonnance)"
+            >
+              <span class="icon">🔄</span>
+              Renouveler
+            </button>
+
+          </div>
+
+        </article>
+
+        <!-- Vide -->
+
+        <div
+          class="empty-state"
+          *ngIf="anciennesOrdonnances.length === 0"
+        >
+          <p>Aucune ordonnance récente.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ============================== -->
+    <!-- COLONNE DROITE : EXAMENS       -->
+    <!-- ============================== -->
+
+    <section class="colonne-droite">
+
+      <h2 class="section-titre">
+        Demandes d'examens
+      </h2>
+
+      <div class="liste-examens">
+
+        <article
+          class="examen-card"
+          *ngFor="let examen of demandesExamens"
+          [class.examen-attente]="examen.statut === 'EN_ATTENTE'"
+          [class.examen-recue]="examen.statut === 'RESULTAT_RECU'"
+        >
+
+          <div class="examen-content">
+
+            <div class="examen-text">
+
+              <strong class="examen-titre">
+                {{ getNomPatientExamen(examen) }} — {{ examen.examen }}
+              </strong>
+
+              <span class="examen-date">
+                {{ getDateInfoExamen(examen) }}
+              </span>
+
+            </div>
+
+            <span
+              class="examen-badge"
+              [ngClass]="getBadgeClassExamen(examen.statut)"
+            >
+              {{ getBadgeLabelExamen(examen.statut) }}
+            </span>
+
+          </div>
+
+        </article>
+
+        <!-- Vide -->
+
+        <div
+          class="empty-state"
+          *ngIf="demandesExamens.length === 0"
+        >
+          <p>Aucune demande d'examen.</p>
+        </div>
+
+        <!-- Bouton Prescrire un examen -->
+
+        <button
+          type="button"
+          class="btn-prescrire-examen"
+          (click)="ouvrirNouvelExamen()"
+        >
+          <span class="icon">📋</span>
+          Prescrire un examen
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- ONGLET EXAMENS (optionnel)                                -->
+  <!-- ========================================================= -->
+
+  <div
+    *ngIf="ongletActif === 'examens'"
+    class="contenu-principal"
+  >
+
+    <section class="colonne-full">
+
+      <h2 class="section-titre">
+        Tous les examens
+      </h2>
+
+      <div class="liste-examens">
+
+        <article
+          class="examen-card"
+          *ngFor="let examen of demandesExamens"
+          [class.examen-attente]="examen.statut === 'EN_ATTENTE'"
+          [class.examen-recue]="examen.statut === 'RESULTAT_RECU'"
+        >
+
+          <div class="examen-content">
+
+            <div class="examen-text">
+
+              <strong class="examen-titre">
+                {{ getNomPatientExamen(examen) }} — {{ examen.examen }}
+              </strong>
+
+              <span class="examen-date">
+                {{ getDateInfoExamen(examen) }}
+              </span>
+
+            </div>
+
+            <span
+              class="examen-badge"
+              [ngClass]="getBadgeClassExamen(examen.statut)"
+            >
+              {{ getBadgeLabelExamen(examen.statut) }}
+            </span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </div>
+  <!-- ========================================================= -->
+  <!-- MODALE FORMULAIRE ORDONNANCE                              -->
+  <!-- ========================================================= -->
+
+  <div
+    class="ordonnance-modal-overlay"
+    *ngIf="showFormModal"
+    (click)="fermerFormModal()"
+  >
+
+    <div
+      class="ordonnance-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- HEADER -->
+
+      <div class="ordonnance-modal-header">
+
+        <div>
+
+          <span class="modal-kicker">
+            {{ modeForm === 'renouveler' ? 'Renouvellement' : 'Nouvelle ordonnance' }}
+          </span>
+
+          <h2>
+            {{ modeForm === 'renouveler'
+              ? 'Renouveler l\'ordonnance'
+              : 'Créer une ordonnance'
+            }}
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="fermerFormModal()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- MÉDICAMENTS -->
+
+      <div class="medicaments-list">
+
+        <div
+          class="medicament-card"
+          *ngFor="let medicament of medicaments; let i = index"
+        >
+
+          <div class="medicament-header">
+
+            <input
+              class="medicament-name"
+              type="text"
+              placeholder="Nom du médicament"
+              [(ngModel)]="medicament.nom"
+              [name]="'nom' + i"
+            >
+
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="supprimerMedicament(i)"
+              title="Supprimer"
+            >
+              ×
+            </button>
+
+          </div>
+
+
+          <div class="medicament-grid">
+
+            <div class="form-group">
+              <label>Posologie</label>
+              <input
+                type="text"
+                placeholder="Ex : 1 cp x3/jour"
+                [(ngModel)]="medicament.posologie"
+                [name]="'posologie' + i"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Durée</label>
+              <input
+                type="text"
+                placeholder="Ex : 5 jours"
+                [(ngModel)]="medicament.duree"
+                [name]="'duree' + i"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Quantité</label>
+              <input
+                type="text"
+                placeholder="Ex : 1 boîte"
+                [(ngModel)]="medicament.quantite"
+                [name]="'quantite' + i"
+              >
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- AJOUTER UN MÉDICAMENT -->
+
+      <button
+        type="button"
+        class="btn-add-medicament"
+        (click)="ajouterMedicament()"
+      >
+        <span>+</span>
+        Ajouter un médicament
+      </button>
+
+
+      <!-- ACTIONS -->
+
+      <div class="ordonnance-modal-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="fermerFormModal()"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="button"
+          class="btn-primary"
+          [disabled]="isSaving || ordonnanceEnregistree"
+          (click)="enregistrer()"
+        >
+          {{
+            isSaving
+              ? 'Enregistrement...'
+              : (ordonnanceEnregistree
+                  ? '✓ Enregistrée'
+                  : 'Enregistrer l\'ordonnance'
+                )
+          }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

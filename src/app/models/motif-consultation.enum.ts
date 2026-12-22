@@ -1,0 +1,21 @@
+export enum MotifConsultation {
+  CONSULTATION_GENERALE = 'Consultation générale',
+  CONSULTATION_SUIVI = 'Consultation de suivi',
+  CONSULTATION_URGENCE = 'Consultation urgente',
+  CONTROLE = 'Contrôle',
+  VACCINATION = 'Vaccination',
+  CERTIFICAT_MEDICAL = 'Certificat médical',
+  RENOUVELLEMENT_ORDONNANCE = 'Renouvellement d\'ordonnance',
+  BILAN_SANTE = 'Bilan de santé',
+  CONSULTATION_PRE_NATALE = 'Consultation pré-natale',
+  CONSULTATION_PEDIATRIQUE = 'Consultation pédiatrique',
+  CONSULTATION_CARDIOLOGIE = 'Consultation cardiologie',
+  CONSULTATION_DERMATOLOGIE = 'Consultation dermatologie',
+  CONSULTATION_GYNECOLOGIE = 'Consultation gynécologie',
+  CONSULTATION_OPHTALMOLOGIE = 'Consultation ophtalmologie',
+  CONSULTATION_ORL = 'Consultation ORL',
+  CONSULTATION_NEUROLOGIE = 'Consultation neurologie',
+  CONSULTATION_ORTHOPEDIE = 'Consultation orthopédie',
+  CONSULTATION_PSYCHIATRIE = 'Consultation psychiatrie',
+  CONSULTATION_AUTRE = 'Autre'
+}

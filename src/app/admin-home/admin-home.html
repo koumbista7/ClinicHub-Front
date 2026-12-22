@@ -1,0 +1,104 @@
+<section class="admin-dashboard">
+  <header class="dashboard-heading">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>{{ dateLabel }}</p>
+    </div>
+    <a class="primary-action" routerLink="/dashboard/user">
+      <i class="fas fa-user-plus" aria-hidden="true"></i>
+      Nouvel utilisateur
+    </a>
+  </header>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Utilisateurs</span>
+      <strong>{{ usersLoading ? '…' : usersError ? '—' : users.length }}</strong>
+      <small *ngIf="usersError">{{ usersError }}</small>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Patients</span>
+      <strong>{{ patientsLoading ? '…' : patientsError ? '—' : patients.length }}</strong>
+      <small *ngIf="patientsError">{{ patientsError }}</small>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Médecins</span>
+      <strong>{{ medecinsLoading ? '…' : medecinsError ? '—' : medecins.length }}</strong>
+      <small *ngIf="medecinsError">{{ medecinsError }}</small>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Rendez-vous ce mois</span>
+      <strong>{{ rendezVousLoading ? '…' : rendezVousError ? '—' : rendezVousDuMois }}</strong>
+      <small *ngIf="rendezVousError">{{ rendezVousError }}</small>
+    </article>
+  </div>
+
+  <div class="dashboard-columns">
+    <div class="dashboard-main-column">
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <h2>Utilisateurs par rôle</h2>
+          <a routerLink="/dashboard/user">Voir les utilisateurs</a>
+        </div>
+
+        <div class="role-card">
+          <p *ngIf="usersLoading" class="empty-state">Chargement des utilisateurs…</p>
+          <p *ngIf="usersError" class="empty-state error-state">{{ usersError }}</p>
+          <ng-container *ngIf="!usersLoading && !usersError">
+            <div class="role-row">
+              <div class="role-caption"><span>Patients</span><span>{{ nombreParRole('PATIENT') }}</span></div>
+              <div class="role-track"><span [style.width.%]="users.length ? nombreParRole('PATIENT') / users.length * 100 : 0"></span></div>
+            </div>
+            <div class="role-row">
+              <div class="role-caption"><span>Médecins</span><span>{{ nombreParRole('MEDECIN') }}</span></div>
+              <div class="role-track"><span [style.width.%]="users.length ? nombreParRole('MEDECIN') / users.length * 100 : 0"></span></div>
+            </div>
+            <div class="role-row">
+              <div class="role-caption"><span>Secrétaires</span><span>{{ nombreParRole('SECRETAIRE') }}</span></div>
+              <div class="role-track"><span [style.width.%]="users.length ? nombreParRole('SECRETAIRE') / users.length * 100 : 0"></span></div>
+            </div>
+            <div class="role-row">
+              <div class="role-caption"><span>Responsables / Admins</span><span>{{ nombreParRole('RESPONSABLE_CABINET') + nombreParRole('ADMIN') }}</span></div>
+              <div class="role-track"><span [style.width.%]="users.length ? (nombreParRole('RESPONSABLE_CABINET') + nombreParRole('ADMIN')) / users.length * 100 : 0"></span></div>
+            </div>
+            <p *ngIf="!users.length" class="empty-state">Aucun utilisateur enregistré.</p>
+          </ng-container>
+        </div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <h2>Derniers utilisateurs créés</h2>
+          <a routerLink="/dashboard/user">Voir tout</a>
+        </div>
+        <div class="users-card">
+          <p *ngIf="usersLoading" class="empty-state">Chargement des utilisateurs…</p>
+          <p *ngIf="usersError" class="empty-state error-state">{{ usersError }}</p>
+          <p *ngIf="!usersLoading && !usersError && !derniersUtilisateurs.length" class="empty-state">
+            Aucun utilisateur enregistré.
+          </p>
+          <div class="user-row" *ngFor="let user of derniersUtilisateurs">
+            <span class="user-avatar">{{ initiales(user) }}</span>
+            <span class="user-name">{{ nomUtilisateur(user) }}</span>
+            <span class="user-role">{{ roleUtilisateur(user) }}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="dashboard-side-column">
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <h2>Accès rapides</h2>
+        </div>
+        <nav class="quick-links" aria-label="Accès rapides administrateur">
+          <a routerLink="/dashboard/user"><i class="fas fa-users" aria-hidden="true"></i> Utilisateurs</a>
+          <a routerLink="/dashboard/patient"><i class="fas fa-user-injured" aria-hidden="true"></i> Patients</a>
+          <a routerLink="/dashboard/medecin"><i class="fas fa-user-md" aria-hidden="true"></i> Médecins</a>
+          <a routerLink="/dashboard/planning"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Planning</a>
+          <a routerLink="/dashboard/consultation"><i class="fas fa-stethoscope" aria-hidden="true"></i> Consultations</a>
+        </nav>
+      </section>
+    </aside>
+  </div>
+</section>

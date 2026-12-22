@@ -1,0 +1,901 @@
+<!-- src/app/patient/patient.html -->
+
+<div class="patient-page">
+
+  <!-- ========================================================= -->
+  <!-- FICHE PATIENT DÉTAILLÉE (modale plein écran) -->
+  <!-- ========================================================= -->
+
+  <div
+    class="patient-detail-overlay"
+    *ngIf="selectedPatient"
+    (click)="closeDetail()"
+  >
+
+    <div
+      class="patient-detail-page"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- HEADER FICHE -->
+
+      <div class="patient-detail-header">
+
+        <h1 class="detail-title">
+          <span class="detail-title-icon">□</span>
+          Fiche patient
+        </h1>
+
+        <button
+          type="button"
+          class="detail-close"
+          (click)="closeDetail()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- CARTE PRINCIPALE PATIENT -->
+
+      <div class="patient-hero">
+
+        <div class="patient-hero-avatar">
+          {{ getPatientInitials(selectedPatient) }}
+        </div>
+
+        <div class="patient-hero-info">
+
+          <h2 class="patient-hero-nom">
+            {{ selectedPatient.prenom }} {{ selectedPatient.nom }}
+          </h2>
+
+          <p class="patient-hero-meta">
+
+            <span>{{ getAgePatient(selectedPatient) }} ans</span>
+
+            <span *ngIf="selectedPatient.sexe">
+              · {{ selectedPatient.sexe }}
+            </span>
+
+            <span *ngIf="selectedPatient.groupeSanguin">
+              · {{ selectedPatient.groupeSanguin }}
+            </span>
+
+            <span *ngIf="selectedPatient.telephone">
+              · {{ selectedPatient.telephone }}
+            </span>
+
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="patient-hero-action"
+          (click)="demarrerConsultationPatient(selectedPatient)"
+        >
+          <span class="play-icon">▶</span>
+          Démarrer une consultation
+        </button>
+
+      </div>
+
+
+      <!-- CORPS : 2 COLONNES -->
+
+      <div class="patient-detail-body">
+
+
+        <!-- COLONNE GAUCHE : ALLERGIES / ANTÉCÉDENTS / DOCUMENTS -->
+
+        <div class="patient-detail-left">
+
+
+          <!-- ALLERGIES DÉCLARÉES -->
+
+          <div class="detail-block">
+
+            <h3 class="detail-block-title">
+              Allergies déclarées
+            </h3>
+
+            <div class="detail-block-card">
+
+              <div
+                *ngIf="normaliserAllergiesDetail(selectedPatient.allergies).length > 0; else aucuneAllergieDetail"
+                class="allergie-list"
+              >
+
+                <div
+                  *ngFor="let allergie of normaliserAllergiesDetail(selectedPatient.allergies)"
+                  class="allergie-item"
+                >
+
+                  <span class="allergie-nom">
+                    {{ allergie.nom }}
+                  </span>
+
+                  <span
+                    class="allergie-badge"
+                    [ngClass]="allergie.verifiee ? 'validee' : 'non-verifiee'"
+                  >
+                    {{ allergie.verifiee ? 'Validée' : 'Non vérifiée' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <ng-template #aucuneAllergieDetail>
+                <p class="detail-empty">Aucune allergie renseignée.</p>
+              </ng-template>
+
+            </div>
+
+          </div>
+
+
+          <!-- ANTÉCÉDENTS -->
+
+          <div class="detail-block">
+
+            <h3 class="detail-block-title">
+              Antécédents
+            </h3>
+
+            <div class="detail-block-card">
+
+              <div
+                *ngIf="normaliserAntecedentsDetail(selectedPatient.antecedents).length > 0; else aucunAntecedent"
+                class="antecedent-list"
+              >
+
+                <div
+                  *ngFor="let antecedent of normaliserAntecedentsDetail(selectedPatient.antecedents)"
+                  class="antecedent-item"
+                >
+                  {{ antecedent }}
+                </div>
+
+              </div>
+
+              <ng-template #aucunAntecedent>
+                <p class="detail-empty">Aucun antécédent renseigné.</p>
+              </ng-template>
+
+            </div>
+
+          </div>
+
+
+          <!-- DOCUMENTS -->
+
+          <div class="detail-block">
+
+            <h3 class="detail-block-title">
+              Documents
+            </h3>
+
+            <div class="detail-block-card">
+
+              <div
+                *ngIf="selectedPatient.documents && selectedPatient.documents.length > 0; else aucunDocument"
+                class="document-list"
+              >
+
+                <div
+                  *ngFor="let doc of selectedPatient.documents"
+                  class="document-item"
+                >
+                  <span class="document-icon">□</span>
+                  <span>{{ doc.titre || doc.nom || 'Document' }}</span>
+                  <span class="document-date">{{ doc.date || '' }}</span>
+                </div>
+
+              </div>
+
+              <ng-template #aucunDocument>
+                <p class="detail-empty">Aucun document.</p>
+              </ng-template>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- COLONNE DROITE : HISTORIQUE CONSULTATIONS -->
+
+        <div class="patient-detail-right">
+
+          <h3 class="detail-block-title">
+            Historique des consultations
+          </h3>
+
+          <div class="historique-list">
+
+            <div
+              *ngIf="selectedPatient.historique && selectedPatient.historique.length > 0; else aucunHistorique"
+              class="historique-scroll"
+            >
+
+              <div
+                *ngFor="let consultation of selectedPatient.historique"
+                class="historique-item"
+              >
+
+                <div class="historique-header">
+
+                  <span class="historique-date">
+                    {{ consultation.date | uppercase }}
+                  </span>
+
+                  <span class="historique-medecin">
+                    · Dr {{ consultation.medecin || 'Médecin' }}
+                  </span>
+
+                </div>
+
+                <h4 class="historique-motif">
+                  {{ consultation.motif || 'Consultation' }}
+                </h4>
+
+                <p class="historique-detail">
+                  Diagnostic : {{ consultation.diagnostic || '—' }}
+                  <ng-container *ngIf="consultation.traitement">
+                    — {{ consultation.traitement }}
+                  </ng-container>
+                </p>
+
+              </div>
+
+            </div>
+
+            <ng-template #aucunHistorique>
+              <p class="detail-empty">Aucune consultation enregistrée.</p>
+            </ng-template>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE AJOUT / MODIFICATION (commune aux deux vues) -->
+  <!-- ========================================================= -->
+
+  <div
+    class="patient-modal-overlay"
+    *ngIf="showForm"
+    (click)="closeForm()"
+  >
+    <div
+      class="patient-modal"
+      (click)="$event.stopPropagation()"
+    >
+      <h2>{{ isEditMode ? 'Modifier patient' : 'Ajouter un patient' }}</h2>
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeForm()"
+        aria-label="Fermer"
+      >
+        ×
+      </button>
+
+      <form (ngSubmit)="addPatient()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Nom</label>
+            <input [(ngModel)]="newPatient.nom" name="nom" required>
+          </div>
+
+          <div class="form-group">
+            <label>Prénom</label>
+            <input [(ngModel)]="newPatient.prenom" name="prenom" required>
+          </div>
+
+          <div class="form-group">
+            <label>Date de naissance</label>
+            <input type="date" [(ngModel)]="newPatient.dateNaissance" name="dateNaissance">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="newPatient.email" name="email">
+          </div>
+
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input [(ngModel)]="newPatient.telephone" name="telephone">
+          </div>
+
+          <div class="form-group">
+            <label>Sexe</label>
+            <select [(ngModel)]="newPatient.sexe" name="sexe">
+              <option value="">Sélectionner</option>
+              <option value="Homme">Homme</option>
+              <option value="Femme">Femme</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-wide">
+            <label>Adresse</label>
+            <input [(ngModel)]="newPatient.adresse" name="adresse">
+          </div>
+
+          <div class="form-group form-group-wide">
+            <label>Contact d'urgence</label>
+            <input [(ngModel)]="newPatient.contactUrgence" name="contactUrgence">
+          </div>
+
+          <div class="form-section-title">
+            Informations médicales déclaratives
+          </div>
+
+          <div class="form-group">
+            <label>Groupe sanguin</label>
+            <select [(ngModel)]="newPatient.groupeSanguin" name="groupeSanguin">
+              <option value="">Non renseigné</option>
+              <option *ngFor="let groupe of ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']" [value]="groupe">{{ groupe }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Médecin traitant</label>
+            <select [(ngModel)]="newPatient.medecinTraitant" name="medecinTraitant">
+              <option value="">Sélectionner un médecin</option>
+              <option *ngFor="let medecin of medecins" [value]="getNomMedecin(medecin)">
+                Dr {{ getNomMedecin(medecin) }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-wide">
+            <label>Allergies connues</label>
+            <input [(ngModel)]="newPatient.allergies" name="allergies">
+          </div>
+
+          <div class="form-group form-group-wide">
+            <label>Antécédents familiaux</label>
+            <textarea [(ngModel)]="newPatient.antecedents" name="antecedents" rows="3"></textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-save">Enregistrer</button>
+          <button type="button" class="btn-cancel" (click)="closeForm()">Annuler</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- VUE ADMINISTRATEUR -->
+  <!-- ========================================================= -->
+
+  <div
+    class="patient-content patient-admin"
+    *ngIf="estAdministrateur()"
+  >
+
+    <div class="page-header">
+      <div>
+        <h1>Patients</h1>
+        <p>{{ patients.length }} patients · {{ archivedPatientsCount }} comptes archivés</p>
+      </div>
+    </div>
+
+    <div class="patient-admin-toolbar">
+
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="resetPage()"
+          placeholder="Nom, téléphone, email..."
+          aria-label="Rechercher un patient"
+        >
+      </label>
+
+      <div class="patient-admin-filters" role="group" aria-label="Filtrer les patients">
+        <button
+          type="button"
+          class="patient-filter-btn"
+          [class.actif]="adminStatusFilter === 'Tous'"
+          (click)="adminStatusFilter = 'Tous'; resetPage()"
+        >
+          Tous
+        </button>
+        <button
+          type="button"
+          class="patient-filter-btn"
+          [class.actif]="adminStatusFilter === 'Actif'"
+          (click)="adminStatusFilter = 'Actif'; resetPage()"
+        >
+          Actifs
+        </button>
+        <button
+          type="button"
+          class="patient-filter-btn"
+          [class.actif]="adminStatusFilter === 'Archivé'"
+          (click)="adminStatusFilter = 'Archivé'; resetPage()"
+        >
+          Archivés
+        </button>
+        <button
+          type="button"
+          class="patient-filter-btn patient-account-filter"
+          [class.actif]="adminWithoutAccountOnly"
+          [attr.aria-pressed]="adminWithoutAccountOnly"
+          (click)="adminWithoutAccountOnly = !adminWithoutAccountOnly; resetPage()"
+        >
+          Sans compte de connexion
+          <span class="filter-count">{{ patientsWithoutAccountCount }}</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="patient-table-card patient-admin-table">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Téléphone</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let patient of paginatedPatients" class="patient-row">
+            <td class="patient-name-cell">
+              <span class="patient-avatar">{{ getPatientInitials(patient) }}</span>
+              <span>{{ patient.prenom }} {{ patient.nom }}</span>
+            </td>
+            <td>{{ patient.telephone || 'Non renseigné' }}</td>
+            <td>
+              <span
+                class="patient-status"
+                [class.archived]="getPatientStatus(patient) !== 'Actif'"
+              >
+                {{ getPatientStatus(patient) }}
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedPatients.length === 0">
+            <td colspan="3" class="patient-admin-empty">
+              Aucun patient ne correspond à ces filtres.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="patient-list-footer">
+      <span>{{ paginatedPatients.length }} patients sur {{ filteredPatients.length }}</span>
+
+      <nav class="pagination" aria-label="Pagination des patients">
+        <button
+          type="button"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+        >
+          Précédent
+        </button>
+        <button
+          type="button"
+          class="page-number"
+          *ngFor="let page of [].constructor(totalPages); let index = index"
+          [class.active]="currentPage === index + 1"
+          (click)="goToPage(index + 1)"
+        >
+          {{ index + 1 }}
+        </button>
+        <button
+          type="button"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          Suivant
+        </button>
+      </nav>
+    </div>
+
+    <aside class="patient-admin-notice">
+      <span aria-hidden="true">ⓘ</span>
+      <p>
+        L'administrateur gère les comptes et les accès. Il ne modifie pas les données médicales
+        du patient : le contenu du dossier reste saisi par le médecin et le secrétariat.
+      </p>
+    </aside>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- VUE MÉDECIN -->
+  <!-- ========================================================= -->
+
+  <div
+    class="patient-content patient-medecin"
+    *ngIf="estMedecin()"
+  >
+
+    <!-- HEADER MÉDECIN -->
+
+    <div class="page-header">
+      <div>
+        <h1>Mes patients</h1>
+        <p>{{ filteredPatients.length }} patient{{ filteredPatients.length > 1 ? 's' : '' }} suivi{{ filteredPatients.length > 1 ? 's' : '' }}</p>
+      </div>
+    </div>
+
+
+    <!-- TOOLBAR MÉDECIN -->
+
+    <div class="patient-toolbar">
+
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="resetPage()"
+          placeholder="Nom, téléphone..."
+          aria-label="Rechercher un patient"
+        >
+      </label>
+
+      <button
+        type="button"
+        class="patient-filter-btn"
+        [class.actif]="filtreVusAujourdHui"
+        (click)="toggleFiltreVusAujourdHui()"
+      >
+        <span class="filter-dot"></span>
+        Vus aujourd'hui
+      </button>
+
+      <button
+        type="button"
+        class="patient-filter-btn"
+        [class.actif]="filtreAllergies"
+        (click)="toggleFiltreAllergies()"
+      >
+        Allergies signalées
+      </button>
+
+      <button
+        type="button"
+        class="patient-filter-btn"
+        [class.actif]="filtreResultats"
+        (click)="toggleFiltreResultats()"
+      >
+        Résultats en attente
+      </button>
+
+    </div>
+
+
+    <!-- TABLEAU MÉDECIN -->
+
+    <div class="patient-table-card">
+
+      <div class="patient-table-header">
+        <span class="col-patient">PATIENT</span>
+        <span class="col-age">ÂGE</span>
+        <span class="col-consult">DERNIÈRE CONSULTATION</span>
+        <span class="col-allergies">ALLERGIES</span>
+        <span class="col-arrow"></span>
+      </div>
+
+      <div
+        *ngFor="let patient of paginatedPatients"
+        class="patient-row patient-row-medecin"
+        (click)="voirPatient(patient._id)"
+      >
+
+        <div class="col-patient patient-cell-name">
+          <div class="patient-avatar">
+            {{ getPatientInitials(patient) }}
+          </div>
+          <strong class="patient-nom">
+            {{ patient.prenom }} {{ patient.nom }}
+          </strong>
+        </div>
+
+        <span class="col-age">
+          {{ getAgePatient(patient) }} ans
+        </span>
+
+        <div class="col-consult">
+          <span class="consult-date">
+            {{ patient.derniereVisite || 'Aucune consultation' }}
+          </span>
+          <span
+            *ngIf="patient.motifDerniereConsultation"
+            class="consult-motif"
+          >
+            {{ patient.motifDerniereConsultation }}
+          </span>
+        </div>
+
+        <div class="col-allergies">
+          <span
+            *ngIf="normaliserAllergiesDetail(patient.allergies).length > 0; else aucuneAllergie"
+            class="allergie-pill"
+            [ngClass]="getAllergieClass(patient)"
+          >
+            {{ formaterAllergies(patient.allergies) }}
+          </span>
+          <ng-template #aucuneAllergie>
+            <span class="allergie-none">Aucune</span>
+          </ng-template>
+        </div>
+
+        <span class="col-arrow">›</span>
+
+      </div>
+
+      <div
+        *ngIf="paginatedPatients.length === 0"
+        class="patient-empty"
+      >
+        Aucun patient ne correspond à votre recherche.
+      </div>
+
+    </div>
+
+
+    <!-- PAGINATION MÉDECIN -->
+
+    <div
+      class="patient-footer"
+      *ngIf="filteredPatients.length > 0"
+    >
+
+      <span class="footer-info">
+        {{ paginatedPatients.length }} patient{{ paginatedPatients.length > 1 ? 's' : '' }} sur {{ filteredPatients.length }}
+      </span>
+
+      <nav class="pagination" aria-label="Pagination des patients">
+
+        <button
+          type="button"
+          class="page-btn"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+        >
+          Précédent
+        </button>
+
+        <button
+          type="button"
+          class="page-number"
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          [class.active]="currentPage === i + 1"
+          (click)="goToPage(i + 1)"
+        >
+          {{ i + 1 }}
+        </button>
+
+        <button
+          type="button"
+          class="page-btn"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          Suivant
+        </button>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- VUE SECRÉTAIRE -->
+  <!-- ========================================================= -->
+
+  <div
+    class="patient-content patient-secretaire"
+    *ngIf="!estMedecin() && !estAdministrateur()"
+  >
+
+    <div class="page-header">
+      <div>
+        <h1>Patients</h1>
+        <p>{{ filteredPatients.length }} patients correspondant à votre recherche</p>
+      </div>
+
+      <button class="btn-add" (click)="openAddForm()">
+        <span aria-hidden="true">+</span>
+        Nouveau patient
+      </button>
+    </div>
+
+    <div class="patient-toolbar">
+
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="resetPage()"
+          placeholder="Nom, téléphone, numéro dossier..."
+          aria-label="Rechercher un patient"
+        >
+      </label>
+
+      <label class="filter-field">
+        <span class="sr-only">Médecin traitant</span>
+        <select
+          [(ngModel)]="doctorFilter"
+          (ngModelChange)="resetPage()"
+          aria-label="Filtrer par médecin"
+        >
+          <option value="">Médecin traitant</option>
+          <option *ngFor="let medecin of medecins" [value]="getNomMedecin(medecin)">
+            Dr {{ getNomMedecin(medecin) }}
+          </option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span class="sr-only">Statut</span>
+        <select
+          [(ngModel)]="statusFilter"
+          (ngModelChange)="resetPage()"
+          aria-label="Filtrer par statut"
+        >
+          <option value="">Statut</option>
+          <option value="Actif">Actif</option>
+          <option value="Archivé">Archivé</option>
+        </select>
+      </label>
+
+    </div>
+
+    <div
+      class="patient-filter-hint"
+      *ngIf="!filtersReady"
+    >
+      Sélectionnez un médecin traitant et un statut pour afficher les patients.
+    </div>
+
+    <div
+      class="patient-table-card"
+      *ngIf="filtersReady"
+    >
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Téléphone</th>
+            <th>Médecin traitant</th>
+            <th>Dernière visite</th>
+            <th>Statut</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let patient of paginatedPatients"
+            class="patient-row"
+          >
+
+            <td class="patient-name-cell">
+              <span class="patient-avatar">{{ getPatientInitials(patient) }}</span>
+              <span>{{ patient.prenom }}<br>{{ patient.nom }}</span>
+            </td>
+
+            <td>{{ patient.telephone || 'Non renseigné' }}</td>
+
+            <td>{{ getPatientDoctor(patient) }}</td>
+
+            <td>{{ patient.derniereVisite || patient.dateDerniereVisite || 'Non renseignée' }}</td>
+
+            <td>
+              <span
+                class="patient-status"
+                [class.archived]="getPatientStatus(patient) !== 'Actif'"
+              >
+                {{ getPatientStatus(patient) }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="btn-edit"
+                (click)="openEditForm(patient); $event.stopPropagation()"
+                aria-label="Modifier"
+              >
+                <span aria-hidden="true">✎</span>
+              </button>
+
+              <button
+                class="btn-delete"
+                (click)="deletePatient(patient._id); $event.stopPropagation()"
+                aria-label="Supprimer"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div
+      class="patient-list-footer"
+      *ngIf="filtersReady"
+    >
+
+      <span>{{ filteredPatients.length }} patients sur {{ patients.length }}</span>
+
+      <nav class="pagination" aria-label="Pagination des patients">
+
+        <button
+          type="button"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+        >
+          Précédent
+        </button>
+
+        <button
+          type="button"
+          class="page-number"
+          *ngFor="let page of [].constructor(totalPages); let index = index"
+          [class.active]="currentPage === index + 1"
+          (click)="goToPage(index + 1)"
+        >
+          {{ index + 1 }}
+        </button>
+
+        <button
+          type="button"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          Suivant
+        </button>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</div>

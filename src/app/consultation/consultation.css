@@ -1,0 +1,1896 @@
+/* ========================================================= */
+/* PAGE CONSULTATION                                         */
+/* ========================================================= */
+
+.consultation-page {
+  min-height: 100%;
+  padding: 32px;
+
+  background: #f7f5ef;
+  color: #272a27;
+
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.consultation-card {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* ========================================================= */
+/* PAGE LISTE — HEADER                                       */
+/* ========================================================= */
+
+.consultation-page .page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.consultation-page .page-header h1 {
+  margin: 0 0 6px;
+
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+.consultation-page .page-header p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+
+/* ========================================================= */
+/* TOOLBAR (recherche + filtres statuts)                     */
+/* ========================================================= */
+
+.consultation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.consultation-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+
+  padding: 11px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  transition: all 0.18s ease;
+}
+
+.consultation-search:focus-within {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.10);
+}
+
+.consultation-search .search-icon {
+  font-size: 16px;
+  color: #9ca3af;
+}
+
+.consultation-search input {
+  flex: 1;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.consultation-search input::placeholder {
+  color: #9ca3af;
+}
+
+
+/* ─── Filtres de statut ─── */
+
+.consultation-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.consultation-filter-btn:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+}
+
+.consultation-filter-btn.actif {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+  color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* TABLEAU CONSULTATIONS                                     */
+/* ========================================================= */
+
+.consultation-table-card {
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+.consultation-table-header {
+  display: grid;
+  grid-template-columns:
+    160px
+    minmax(180px, 1.6fr)
+    minmax(180px, 1.8fr)
+    140px
+    40px;
+
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 24px;
+
+  background: #fafaf7;
+
+  border-bottom: 1px solid #f0eee6;
+
+  color: #9ca3af;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.consultation-row {
+  display: grid;
+  grid-template-columns:
+    160px
+    minmax(180px, 1.6fr)
+    minmax(180px, 1.8fr)
+    140px
+    40px;
+
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 24px;
+
+  border-bottom: 1px solid #f0eee6;
+
+  cursor: pointer;
+
+  transition: background 0.18s ease;
+}
+
+.consultation-row:last-child {
+  border-bottom: none;
+}
+
+.consultation-row:hover {
+  background: #fafaf7;
+}
+
+
+/* ─── Colonne DATE ─── */
+
+.col-date {
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ─── Colonne PATIENT ─── */
+
+.col-patient {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.consultation-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Premier patient en vert */
+.consultation-row:first-child .consultation-avatar {
+  background: #0b3d2c;
+  color: #ffffff;
+}
+
+.consultation-patient-nom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #1a1a1a;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+/* ─── Colonne DIAGNOSTIC ─── */
+
+.col-diagnostic {
+  color: #4b5563;
+  font-size: 14px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ─── Colonne STATUT ─── */
+
+.col-statut {
+  display: flex;
+  align-items: center;
+}
+
+.statut-pill {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statut-pill.cloturee {
+  background: #d1f0d8;
+  color: #14532d;
+}
+
+.statut-pill.brouillon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.statut-pill.a-venir {
+  background: #edeae2;
+  color: #4b5563;
+}
+
+
+/* ─── Colonne FLÈCHE ─── */
+
+.col-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  color: #d1d5db;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  transition: all 0.18s ease;
+}
+
+.consultation-row:hover .col-arrow {
+  color: #0b3d2c;
+  transform: translateX(3px);
+}
+
+
+/* ─── État vide ─── */
+
+.consultation-empty {
+  padding: 60px 20px;
+
+  color: #9ca3af;
+
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* PAGINATION                                                */
+/* ========================================================= */
+
+.consultation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 20px;
+  padding: 0 4px;
+}
+
+.consultation-footer .footer-info {
+  color: #9ca3af;
+
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.consultation-footer .pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.consultation-footer .page-btn,
+.consultation-footer .page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 0 16px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #4b5563;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.consultation-footer .page-number {
+  min-width: 40px;
+  padding: 0;
+}
+
+.consultation-footer .page-btn:hover:not(:disabled),
+.consultation-footer .page-number:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  color: #0b3d2c;
+}
+
+.consultation-footer .page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.consultation-footer .page-number.active {
+  background: #0b3d2c;
+  border-color: #0b3d2c;
+  color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* PAGE CONSULTATION EN COURS                                */
+/* ========================================================= */
+
+.new-consultation {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* ─── Header consultation en cours ─── */
+
+.new-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 22px 26px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  margin-bottom: 24px;
+}
+
+.patient-header {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.patient-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.patient-details h2 {
+  margin: 0 0 4px;
+
+  color: #1a1a1a;
+
+  font-family: "Georgia", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.patient-details p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.draft-status {
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  background: #fef3c7;
+  color: #92400e;
+
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+
+/* ========================================================= */
+/* SECTIONS FORMULAIRE                                       */
+/* ========================================================= */
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section > label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #4b5563;
+
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.form-section > h3 {
+  margin: 0 0 14px;
+
+  color: #1f2937;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* ─── Textarea / input large ─── */
+
+.large-input,
+.form-section textarea {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  color: #1f2937;
+
+  font-size: 15px;
+  font-family: inherit;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.large-input:focus,
+.form-section textarea:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.10);
+}
+
+
+/* ─── Grille de constantes ─── */
+
+.constants-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.field-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-box label {
+  color: #6b7280;
+
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.field-box input {
+  padding: 12px 14px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #1f2937;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.field-box input:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.10);
+}
+
+
+/* ========================================================= */
+/* ANTÉCÉDENTS & ALLERGIES                                   */
+/* ========================================================= */
+
+.medical-history-section {
+  padding: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  margin-bottom: 24px;
+}
+
+.medical-history-header h3 {
+  margin: 0 0 4px;
+
+  color: #1f2937;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.medical-history-header p {
+  margin: 0 0 16px;
+
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.medical-actions {
+  display: flex;
+  gap: 10px;
+
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.medical-action-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #0b3d2c;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.medical-action-button:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+}
+
+.medical-action-button span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* ─── Ligne d'ajout ─── */
+
+.add-medical-line,
+.add-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  background: #fafaf7;
+  border-radius: 10px;
+
+  margin-bottom: 16px;
+}
+
+.add-medical-line input,
+.add-line input {
+  flex: 1;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14px;
+
+  outline: none;
+}
+
+.add-medical-line select {
+  padding: 10px 12px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-btn {
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #0f4d38;
+}
+
+.cancel-add-btn {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #9ca3af;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.cancel-add-btn:hover {
+  background: #edeae2;
+  color: #4b5563;
+}
+
+
+/* ─── Blocs antécédents/allergies ─── */
+
+.medical-block {
+  margin-bottom: 16px;
+}
+
+.medical-block:last-child {
+  margin-bottom: 0;
+}
+
+.medical-block-title {
+  margin-bottom: 10px;
+
+  color: #6b7280;
+
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.medical-empty {
+  padding: 14px 16px;
+
+  border: 1px dashed #e5e3db;
+  border-radius: 10px;
+
+  color: #9ca3af;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+.medical-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.medical-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 12px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.medical-tag.antecedent-tag {
+  background: #e8f3ed;
+  color: #0b3d2c;
+}
+
+.medical-tag.allergy-tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.medical-tag button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.medical-tag button:hover {
+  opacity: 1;
+}
+
+.allergy-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.allergy-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.allergy-gravity {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+
+/* ========================================================= */
+/* SECTION DIAGNOSTIC                                        */
+/* ========================================================= */
+
+.section-heading h3 {
+  margin: 0 0 14px;
+
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #0b3d2c;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.outline-button:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 12px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tag.diagnostic {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tag button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.tag button:hover {
+  opacity: 1;
+}
+
+
+/* ========================================================= */
+/* 3 ACTIONS (Prescrire / Demander un examen / Compte-rendu) */
+/* ========================================================= */
+
+.consultation-medical-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.medical-action-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  transition: all 0.18s ease;
+}
+
+.medical-action-card:hover {
+  border-color: #0b3d2c;
+  background: #f0f7f3;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 61, 44, 0.08);
+}
+
+.medical-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: #e8f3ed;
+
+  font-size: 20px;
+}
+
+.medical-action-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.medical-action-content strong {
+  color: #1f2937;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.medical-action-content small {
+  color: #6b7280;
+  font-size: 12.5px;
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE ACTION                                         */
+/* ========================================================= */
+
+.action-form {
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  margin-bottom: 24px;
+}
+
+.action-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid #f0eee6;
+}
+
+.action-form-header h3 {
+  margin: 0 0 4px;
+
+  color: #1f2937;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.action-form-header p {
+  margin: 0;
+
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.close-form {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1efe9;
+  color: #4b5563;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.close-form:hover {
+  background: #e5e3db;
+}
+
+
+/* ─── Carte médicament ─── */
+
+.medicament-card {
+  padding: 18px;
+
+  background: #fafaf7;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  margin-bottom: 14px;
+}
+
+.medicament-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.medicament-name {
+  flex: 1;
+
+  padding: 11px 14px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  outline: none;
+}
+
+.medicament-name:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.btn-remove {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #fee2e2;
+  color: #991b1b;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.btn-remove:hover {
+  background: #fecaca;
+}
+
+.medicament-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+
+/* ─── Champs de formulaire ─── */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 11px 13px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 14px;
+  font-family: inherit;
+
+  outline: none;
+
+  transition: all 0.18s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+.form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 10px 12px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #1f2937;
+
+  font-size: 13.5px;
+
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #0b3d2c;
+  box-shadow: 0 0 0 3px rgba(11, 61, 44, 0.08);
+}
+
+
+/* ─── Message vide ─── */
+
+.treatment-empty {
+  padding: 20px;
+
+  color: #9ca3af;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* ─── Bouton ajouter médicament ─── */
+
+.btn-add-medicament {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 20px;
+
+  border: 1px dashed #c9c7c0;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #0b3d2c;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  margin-bottom: 16px;
+}
+
+.btn-add-medicament:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  border-style: solid;
+}
+
+
+/* ─── Message statut ─── */
+
+.exam-status {
+  padding: 12px 16px;
+
+  background: #d1f0d8;
+  color: #14532d;
+
+  border-radius: 10px;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  margin-bottom: 16px;
+}
+
+
+/* ─── Boutons d'action du formulaire ─── */
+
+.action-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid #f0eee6;
+}
+
+.btn-secondary {
+  padding: 11px 22px;
+
+  border: 1px solid #e5e3db;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #4b5563;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background: #f5f5f1;
+  border-color: #c9c7c0;
+}
+
+.btn-primary {
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: #0f4d38;
+}
+
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: #0f4d38;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-download {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #e8f3ed;
+  color: #0b3d2c;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  background: #d1e8dc;
+}
+
+
+/* ========================================================= */
+/* RÉSUMÉ CONSULTATION                                       */
+/* ========================================================= */
+
+.consultation-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #fafaf7;
+
+  border-radius: 12px;
+
+  margin-bottom: 20px;
+}
+
+.consultation-summary > div {
+  display: flex;
+  gap: 12px;
+
+  font-size: 14px;
+}
+
+.consultation-summary strong {
+  min-width: 100px;
+
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.consultation-summary span {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+
+/* ========================================================= */
+/* FORM ACTIONS FINALES                                      */
+/* ========================================================= */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e5e3db;
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .consultation-page {
+    padding: 22px 20px;
+  }
+
+  .consultation-table-header,
+  .consultation-row {
+    grid-template-columns:
+      120px
+      minmax(160px, 1.5fr)
+      minmax(160px, 1.6fr)
+      110px
+      30px;
+
+    gap: 14px;
+    padding: 14px 18px;
+  }
+
+  .constants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .consultation-medical-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .consultation-page {
+    padding: 20px 16px;
+  }
+
+  .consultation-page .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .consultation-page .page-header h1 {
+    font-size: 26px;
+  }
+
+  .consultation-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consultation-search {
+    max-width: none;
+  }
+
+  .consultation-filter-btn {
+    justify-content: center;
+  }
+
+  /* Tableau → cartes empilées */
+
+  .consultation-table-header {
+    display: none;
+  }
+
+  .consultation-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    padding: 18px 20px;
+  }
+
+  .col-arrow {
+    display: none;
+  }
+
+  .new-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .constants-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medicament-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-form-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .action-form-buttons button {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .consultation-page {
+    padding: 16px 12px;
+  }
+
+  .patient-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .patient-details h2 {
+    font-size: 17px;
+  }
+
+  .medical-action-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+
+
+/* ========================================================= */
+/* ANIMATIONS                                                */
+/* ========================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.consultation-row,
+.consultation-table-card,
+.action-form,
+.medical-history-section {
+  animation: fadeIn 0.25s ease;
+}
+/* ========================================================= */
+/* COLONNE DROITE — SIDE BLOCKS                              */
+/* ========================================================= */
+
+.new-consultation-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  margin-top: 24px;
+}
+
+
+/* ========================================================= */
+/* BLOC LATÉRAL (Prescription / Examen / Allergies)          */
+/* ========================================================= */
+
+.side-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-block > h3 {
+  margin: 0;
+
+  color: #1f2937;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+
+/* ========================================================= */
+/* CARTE LATÉRALE                                            */
+/* ========================================================= */
+
+.side-card {
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 14px;
+
+  transition: all 0.18s ease;
+}
+
+.side-card:hover {
+  border-color: #d6d4cc;
+}
+
+.side-card-alertes {
+  background: #fffdf7;
+}
+
+
+/* ========================================================= */
+/* SECTION PRESCRIPTION                                      */
+/* ========================================================= */
+
+.medicament-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.medicament-preview-item {
+  display: flex;
+  align-items: center;
+
+  padding: 12px 14px;
+
+  background: #f0f7f3;
+
+  border-left: 3px solid #0b3d2c;
+  border-radius: 8px;
+
+  color: #1f2937;
+
+  font-size: 13.5px;
+  font-weight: 500;
+
+  line-height: 1.4;
+}
+
+.medicament-preview-item span {
+  display: block;
+  width: 100%;
+}
+
+.medicament-preview-item strong {
+  color: #0b3d2c;
+  font-weight: 700;
+}
+
+
+/* ========================================================= */
+/* SECTION DEMANDE D'EXAMEN                                  */
+/* ========================================================= */
+
+.examen-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.examen-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 14px;
+
+  background: #eff6ff;
+
+  border-left: 3px solid #1e40af;
+  border-radius: 8px;
+
+  color: #1f2937;
+
+  font-size: 13.5px;
+  font-weight: 500;
+
+  line-height: 1.4;
+}
+
+.examen-preview-item::before {
+  content: "🔬";
+  font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* SECTION ALLERGIES                                         */
+/* ========================================================= */
+
+.allergies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 4px;
+}
+
+.allergie-ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  background: #fef3c7;
+
+  border-left: 3px solid #f59e0b;
+  border-radius: 8px;
+
+  color: #78350f;
+
+  font-size: 13.5px;
+}
+
+.allergie-ligne span {
+  font-weight: 600;
+}
+
+.allergie-ligne small {
+  color: #92400e;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+
+  opacity: 0.8;
+}
+
+
+/* ========================================================= */
+/* MESSAGE VIDE                                              */
+/* ========================================================= */
+
+.detail-empty {
+  margin: 0 0 14px;
+
+  padding: 16px 12px;
+
+  background: #fafaf7;
+
+  border: 1px dashed #e5e3db;
+  border-radius: 8px;
+
+  color: #9ca3af;
+
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* BOUTON "+ AJOUTER" (inline)                               */
+/* ========================================================= */
+
+.add-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: 100%;
+
+  padding: 11px 16px;
+
+  border: 1px dashed #c9c7c0;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #0b3d2c;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.add-inline-btn:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  border-style: solid;
+}
+
+.add-inline-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE                                                */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+
+  .new-consultation-side {
+    gap: 16px;
+  }
+
+  .side-card {
+    padding: 16px;
+  }
+
+  .medicament-preview-item,
+  .examen-preview-item,
+  .allergie-ligne {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

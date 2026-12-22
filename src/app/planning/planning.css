@@ -1,0 +1,5250 @@
+/* ========================================================= */
+/* PLANNING.CSS - CLINICHUB                                  */
+/* VERSION CORRIGÉE ET ADAPTÉE AU HTML FOURNI                */
+/* ========================================================= */
+
+
+/* ========================================================= */
+/* VARIABLES                                                 */
+/* ========================================================= */
+
+.planning-container {
+  --vert-principal: #003e22;
+  --vert-hover: #005c32;
+  --vert-clair: #e8f3ed;
+  --vert-tres-clair: #f3f9f5;
+
+  --gris-900: #1f2937;
+  --gris-700: #374151;
+  --gris-600: #4b5563;
+  --gris-500: #6b7280;
+  --gris-400: #9ca3af;
+  --gris-300: #d1d5db;
+  --gris-200: #e5e7eb;
+  --gris-100: #f3f4f6;
+  --gris-50: #f8faf9;
+
+  --blanc: #ffffff;
+
+  --orange: #ea580c;
+  --orange-clair: #fff7ed;
+
+  --rouge: #991b1b;
+  --rouge-clair: #fee2e2;
+
+  --jaune: #8a6500;
+  --jaune-clair: #fff7d6;
+
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+
+  font-family:
+    "Segoe UI",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  background: #f5f7fa;
+  color: var(--gris-900);
+}
+
+
+/* ========================================================= */
+/* RESET LOCAL                                               */
+/* ========================================================= */
+
+.planning-container *,
+.planning-container *::before,
+.planning-container *::after {
+  box-sizing: border-box;
+}
+
+.planning-container button,
+.planning-container input,
+.planning-container select,
+.planning-container textarea {
+  font-family: inherit;
+}
+
+.planning-container button {
+  cursor: pointer;
+}
+
+.planning-container button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* ========================================================= */
+/* MODE MEDECIN                                              */
+/* ========================================================= */
+
+.planning-medecin {
+  width: 100%;
+  background: #f7f5ef;
+  padding: 28px 32px;
+  border-radius: 16px;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ========================================================= */
+/* EN-TÊTE AGENDA (Mon agenda)                                */
+/* ========================================================= */
+
+.medecin-agenda-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-bottom: 22px;
+
+  flex-wrap: wrap;
+}
+
+.medecin-titre {
+  margin: 0;
+
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+
+  letter-spacing: -0.5px;
+}
+
+
+/* ========================================================= */
+/* SÉLECTEUR DATE                                            */
+/* ========================================================= */
+
+.medecin-date-selector {
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 14px;
+
+  padding: 8px 12px;
+
+  gap: 6px;
+}
+
+.medecin-date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  background: transparent;
+
+  color: #0b3d2c;
+
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+
+  border-radius: 8px;
+
+  transition: background 0.18s ease;
+}
+
+.medecin-date-nav:hover {
+  background: #f0f7f3;
+}
+
+.medecin-date-bloc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 2px 18px;
+
+  min-width: 130px;
+}
+
+.medecin-date-jour {
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-align: center;
+  line-height: 1.35;
+}
+
+
+/* ========================================================= */
+/* ONGLETS JOUR / SEMAINE / MOIS                             */
+/* ========================================================= */
+
+.medecin-vues {
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  padding: 4px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+}
+
+.medecin-vue-btn {
+  min-width: 90px;
+
+  padding: 9px 18px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #6b7280;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.18s ease;
+}
+
+.medecin-vue-btn:hover {
+  color: #0b3d2c;
+}
+
+.medecin-vue-btn.actif {
+  background: #0b3d2c;
+  color: #ffffff;
+
+  box-shadow: 0 2px 6px rgba(11, 61, 44, 0.25);
+}
+
+
+/* ========================================================= */
+/* BOUTON BLOQUER UN CRÉNEAU                                 */
+/* ========================================================= */
+
+.medecin-bloquer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-left: auto;
+
+  padding: 12px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 12px;
+
+  color: #1f2937;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.18s ease;
+}
+
+.medecin-bloquer-btn:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  color: #0b3d2c;
+}
+
+.medecin-bloquer-icon {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.medecin-bloquer-btn:hover .medecin-bloquer-icon {
+  color: #0b3d2c;
+}
+
+
+/* ========================================================= */
+/* LISTE AGENDA                                               */
+/* ========================================================= */
+
+.medecin-agenda-liste {
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e3db;
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+
+/* ========================================================= */
+/* LIGNE DE CRÉNEAU                                          */
+/* ========================================================= */
+
+.medecin-agenda-ligne {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+
+  align-items: stretch;
+
+  border-bottom: 1px solid #f0eee6;
+
+  min-height: 76px;
+
+  transition: background 0.18s ease;
+}
+
+.medecin-agenda-ligne[hidden] {
+  display: none !important;
+}
+
+.medecin-agenda-ligne:last-child {
+  border-bottom: none;
+}
+
+.medecin-agenda-ligne:hover {
+  background: #fafaf7;
+}
+
+
+/* ========================================================= */
+/* HEURE À GAUCHE                                            */
+/* ========================================================= */
+
+.medecin-agenda-heure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 10px;
+
+  background: #fafaf7;
+
+  border-right: 1px solid #f0eee6;
+
+  color: #6b7280;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+
+/* ========================================================= */
+/* CONTENU DU CRÉNEAU                                        */
+/* ========================================================= */
+
+.medecin-agenda-contenu {
+  display: flex;
+  align-items: center;
+
+  padding: 12px 20px;
+
+  min-width: 0;
+}
+
+
+/* ========================================================= */
+/* RDV                                                       */
+/* ========================================================= */
+
+.medecin-agenda-rdv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  width: 100%;
+
+  padding: 14px 18px;
+
+  border-radius: 10px;
+
+  border: 1px solid transparent;
+
+  transition: all 0.2s ease;
+}
+
+.medecin-agenda-rdv-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.medecin-agenda-rdv-info strong {
+  color: #1a1a1a;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medecin-agenda-rdv-info span {
+  color: #6b7280;
+
+  font-size: 13.5px;
+  font-weight: 500;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ========================================================= */
+/* STATUT TERMINÉ                                            */
+/* ========================================================= */
+
+.medecin-agenda-ligne.est-termine .medecin-agenda-rdv {
+  background: #e8f5eb;
+  border-color: #c5e3cd;
+  border-left: 4px solid #1a7f4b;
+}
+
+.medecin-agenda-ligne.est-termine .medecin-agenda-rdv-info strong {
+  color: #14532d;
+}
+
+
+/* ========================================================= */
+/* STATUT EN COURS (actif)                                   */
+/* ========================================================= */
+
+.medecin-agenda-ligne.est-actif .medecin-agenda-rdv {
+  background: #ffffff;
+  border-color: #0b3d2c;
+  border-left: 4px solid #0b3d2c;
+  box-shadow: 0 4px 14px rgba(11, 61, 44, 0.10);
+}
+
+.medecin-agenda-ligne.est-actif .medecin-agenda-rdv-info strong {
+  color: #0b3d2c;
+}
+
+
+/* ========================================================= */
+/* STATUT À VENIR                                            */
+/* ========================================================= */
+
+.medecin-agenda-ligne.est-a-venir .medecin-agenda-rdv {
+  background: #fdfcf7;
+  border: 1px solid #e8e6dd;
+}
+
+
+/* ========================================================= */
+/* STATUT LIBRE                                              */
+/* ========================================================= */
+
+.medecin-agenda-ligne.est-libre .medecin-agenda-contenu {
+  padding: 14px 20px;
+}
+
+.medecin-agenda-libre {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  padding: 14px 18px;
+
+  border: 1px dashed #d8d5c9;
+  border-radius: 10px;
+
+  background: #fbfbf8;
+
+  color: #9ca3af;
+
+  font-size: 13.5px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+}
+
+.medecin-agenda-libre:hover {
+  background: #f0f7f3;
+  border-color: #0b3d2c;
+  color: #0b3d2c;
+}
+
+
+/* ========================================================= */
+/* PAUSE DÉJEUNER                                            */
+/* ========================================================= */
+
+.medecin-agenda-ligne.est-pause {
+  background: #f7f5ef;
+  border: 1px solid #e7e0d2;
+  border-radius: 12px;
+}
+
+.medecin-agenda-ligne.est-pause .medecin-agenda-heure {
+  background: transparent;
+  color: #7c827d;
+}
+
+.medecin-agenda-pause {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 14px 18px;
+
+  background: #f2efe8;
+  border: 1px solid #e5dfd2;
+  border-radius: 10px;
+
+  color: #4b5563;
+
+  font-size: 13.5px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.medecin-pause-icon {
+  color: #6b7280;
+  font-size: 14px;
+  font-style: normal;
+}
+
+
+/* ========================================================= */
+/* STATUTS (PILLS)                                           */
+/* ========================================================= */
+
+.medecin-statut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 16px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.medecin-statut.termine {
+  background: #d1f0d8;
+  color: #14532d;
+}
+
+.medecin-statut.a-venir {
+  background: #edeae2;
+  color: #4b5563;
+}
+.medecin-dispo { margin: 8px 0 12px; font-size: 14px; }
+.medecin-dispo-jours { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.medecin-dispo-jour {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; cursor: pointer;
+}
+.medecin-dispo-jour small { color: #64748b; }
+.medecin-dispo-jour.actif { border-color: #2563eb; background: #eff6ff; }
+
+/* ========================================================= */
+/* BOUTON DÉMARRER                                           */
+/* ========================================================= */
+
+.medecin-btn-demarrer {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0b3d2c;
+  color: #ffffff;
+
+  font-size: 13.5px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.medecin-btn-demarrer:hover {
+  background: #0f4d38;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 61, 44, 0.25);
+}
+
+.medecin-play-icon {
+  font-size: 11px;
+}
+
+
+/* ========================================================= */
+/* AUCUN CRÉNEAU                                             */
+/* ========================================================= */
+
+.medecin-agenda-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+  padding: 40px 20px;
+
+  color: #9ca3af;
+
+  text-align: center;
+}
+
+.medecin-agenda-vide span {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.medecin-agenda-vide p {
+  margin: 0;
+  font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* ONGLETS MEDECIN                                          */
+/* ========================================================= */
+
+.onglets-medecin {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+  margin-bottom: 22px;
+
+  padding: 5px;
+
+  background: #e9eeeb;
+  border-radius: 10px;
+
+  width: fit-content;
+}
+
+.onglet-medecin {
+  min-width: 130px;
+
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--gris-600);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.onglet-medecin:hover {
+  color: var(--vert-principal);
+}
+
+.onglet-medecin.actif {
+  background: #ffffff;
+  color: var(--vert-principal);
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================================= */
+/* BOUTON PRINCIPAL                                          */
+/* ========================================================= */
+
+.planning-container .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--vert-principal);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.planning-container .btn-primary:hover {
+  background: var(--vert-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 62, 34, 0.2);
+}
+
+.planning-container .btn-primary:active {
+  transform: translateY(0);
+}
+
+
+/* ========================================================= */
+/* CONTENU PRINCIPAL                                         */
+/* ========================================================= */
+
+.contenu {
+  width: 100%;
+}
+
+
+/* ========================================================= */
+/* CONSULTATIONS CLÔTURÉES                                   */
+/* ========================================================= */
+
+.consultations-cloturees {
+  width: 100%;
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e6ebe7;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+.consultations-cloturees-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.consultations-cloturees-header h2 {
+  margin: 0;
+  color: #003e22;
+  font-size: 21px;
+}
+
+.consultations-cloturees-header p {
+  margin: 5px 0 0;
+  color: #718078;
+  font-size: 14px;
+}
+
+.consultations-count {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 50%;
+  background: #e9f5ee;
+  color: #003e22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.consultations-cloturees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consultation-cloturee-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px;
+  border: 1px solid #e7ece9;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: #fff;
+}
+
+.consultation-cloturee-card:hover {
+  border-color: #8db6a0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 62, 34, 0.08);
+}
+
+.consultation-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #e7f5ec;
+  color: #08733e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.consultation-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.consultation-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.consultation-top h3 {
+  margin: 0;
+  color: #1c2922;
+  font-size: 16px;
+}
+
+.consultation-motif {
+  display: block;
+  margin-top: 4px;
+  color: #77847d;
+  font-size: 13px;
+}
+
+.consultation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+  color: #68766f;
+  font-size: 13px;
+}
+
+.consultation-preview {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.consultation-preview strong {
+  color: #304139;
+}
+
+.consultation-preview span {
+  color: #68766f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.consultation-arrow {
+  font-size: 22px;
+  color: #587066;
+}
+
+.consultations-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7b8781;
+}
+
+.empty-icon {
+  margin: auto auto 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f0f5f2;
+  color: #08733e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ========================================================= */
+/* SIDEBAR                                                   */
+/* ========================================================= */
+
+.sidebar {
+  width: 100%;
+  margin-top: 20px;
+}
+
+
+/* ========================================================= */
+/* EXCEPTION                                                 */
+/* ========================================================= */
+
+.exception-card {
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-left: 4px solid var(--orange);
+
+  border-radius: 12px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.exception-card h4 {
+  margin: 0 0 10px;
+
+  color: var(--gris-900);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exception-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.exception-info .date {
+  color: var(--gris-600);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.exception-info .motif {
+  color: var(--orange);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* ========================================================= */
+/* DISPONIBILITES                                            */
+/* ========================================================= */
+
+.contenu-disponibilites {
+  width: 100%;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 16px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.disponibilites-header {
+  margin-bottom: 25px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--gris-200);
+}
+
+.disponibilites-header h2 {
+  margin: 0 0 4px;
+
+  color: var(--gris-900);
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.disponibilites-subtitle {
+  margin: 0;
+
+  color: var(--gris-500);
+
+  font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* FORM GROUP                                                */
+/* ========================================================= */
+
+.contenu-disponibilites .form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-bottom: 24px;
+}
+
+.contenu-disponibilites .form-group > label {
+  color: var(--gris-700);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field-description {
+  margin: -2px 0 6px;
+
+  color: var(--gris-500);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ========================================================= */
+/* DUREE CRENEAUX                                            */
+/* ========================================================= */
+
+.duree-buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.duree-buttons button {
+  min-width: 85px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--gris-300);
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: var(--gris-600);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.duree-buttons button:hover {
+  border-color: var(--vert-principal);
+  color: var(--vert-principal);
+}
+
+.duree-buttons button.selected {
+  border-color: var(--vert-principal);
+
+  background: var(--vert-principal);
+  color: #ffffff;
+}
+
+
+/* ========================================================= */
+/* JOUR CONFIGURATION                                        */
+/* ========================================================= */
+
+.jour-config {
+  margin-bottom: 10px;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.jour-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 15px;
+
+  background: var(--gris-50);
+}
+
+.jour-header input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+
+  accent-color: var(--vert-principal);
+
+  cursor: pointer;
+}
+
+.jour-label {
+  margin: 0;
+
+  color: var(--gris-700);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.jour-horaires {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 13px 15px;
+
+  border-top: 1px solid var(--gris-200);
+}
+
+.horaire-ligne {
+  display: grid;
+
+  grid-template-columns: 110px minmax(120px, 180px) auto minmax(120px, 180px);
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.horaire-label {
+  color: var(--gris-600);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.horaire-ligne input[type="time"] {
+  width: 100%;
+
+  padding: 9px 10px;
+
+  border: 1px solid var(--gris-300);
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: var(--gris-700);
+
+  font-size: 13px;
+
+  outline: none;
+}
+
+.horaire-ligne input[type="time"]:focus {
+  border-color: var(--vert-principal);
+
+  box-shadow: 0 0 0 3px rgba(0, 62, 34, 0.08);
+}
+
+.horaire-ligne > span:not(.horaire-label) {
+  color: var(--gris-500);
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* JOURS FERIES                                              */
+/* ========================================================= */
+
+.feries-section {
+  border: 1px solid var(--gris-200);
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.feries-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 16px;
+
+  background: var(--gris-50);
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.feries-header:hover {
+  background: var(--vert-tres-clair);
+}
+
+.feries-title {
+  color: var(--gris-700);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feries-toggle {
+  color: var(--vert-principal);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feries-list {
+  display: flex;
+  flex-direction: column;
+
+  border-top: 1px solid var(--gris-200);
+}
+
+.ferie-item {
+  display: grid;
+
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 16px;
+
+  border-bottom: 1px solid var(--gris-200);
+}
+
+.ferie-item:last-child {
+  border-bottom: none;
+}
+
+.ferie-date {
+  color: var(--gris-600);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ferie-nom {
+  color: var(--gris-700);
+
+  font-size: 13px;
+}
+
+.ferie-badge {
+  padding: 4px 8px;
+
+  background: var(--vert-clair);
+  color: var(--vert-principal);
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.no-feries {
+  padding: 18px;
+
+  color: var(--gris-400);
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* ACTIONS DISPONIBILITES                                    */
+/* ========================================================= */
+
+.contenu-disponibilites .form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 28px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--gris-200);
+}
+
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+
+  padding: 10px 18px;
+
+  border: 1px solid var(--gris-300);
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: var(--gris-700);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: var(--gris-100);
+  border-color: #b8bec5;
+}
+
+
+/* ========================================================= */
+/* MODE PATIENT                                              */
+/* ========================================================= */
+
+.planning-patient {
+  width: 100%;
+}
+
+
+/* ========================================================= */
+/* HEADER PATIENT                                            */
+/* ========================================================= */
+
+.header-patient {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+  padding: 22px 26px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 16px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--vert-principal);
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.patient-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-info h1 {
+  margin: 0 0 5px;
+
+  color: var(--gris-900);
+
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.sous-titre {
+  color: var(--gris-500);
+
+  font-size: 13px;
+}
+
+.header-patient .header-actions {
+  margin-left: auto;
+}
+
+
+/* ========================================================= */
+/* ONGLETS PATIENT                                           */
+/* ========================================================= */
+
+.onglets {
+  display: flex;
+
+  gap: 4px;
+
+  width: fit-content;
+
+  margin-bottom: 20px;
+  padding: 5px;
+
+  background: #e9eeeb;
+
+  border-radius: 10px;
+}
+
+.onglet {
+  min-width: 110px;
+
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: var(--gris-600);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.onglet:hover {
+  color: var(--vert-principal);
+}
+
+.onglet.actif {
+  background: #ffffff;
+  color: var(--vert-principal);
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ========================================================= */
+/* LISTE RENDEZ-VOUS PATIENT                                 */
+/* ========================================================= */
+
+.liste-rendezvous {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* ========================================================= */
+/* CARD RDV PATIENT                                          */
+/* ========================================================= */
+
+.planning-patient .rdv-card {
+  display: grid;
+
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-left: 4px solid var(--vert-principal);
+
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.planning-patient .rdv-card:hover {
+  background: #fcfefd;
+}
+
+
+/* ========================================================= */
+/* DATE PATIENT                                              */
+/* ========================================================= */
+
+.rdv-date {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.rdv-date .jour {
+  color: var(--gris-500);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rdv-date .date {
+  color: var(--vert-principal);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rdv-date .heure {
+  color: var(--gris-600);
+
+  font-size: 13px;
+}
+
+
+/* ========================================================= */
+/* DETAILS PATIENT                                           */
+/* ========================================================= */
+
+.medecin-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.medecin-info .nom {
+  color: var(--gris-900);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.medecin-info .type {
+  color: var(--gris-600);
+
+  font-size: 13px;
+}
+
+.medecin-info .lieu {
+  color: var(--gris-500);
+
+  font-size: 12px;
+}
+
+
+/* ========================================================= */
+/* STATUS PATIENT                                            */
+/* ========================================================= */
+
+.rdv-status {
+  grid-column: 1 / -1;
+
+  margin-top: -5px;
+}
+
+.status-pending {
+  display: inline-flex;
+
+  padding: 6px 10px;
+
+  background: var(--jaune-clair);
+  color: var(--jaune);
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* ========================================================= */
+/* BOUTON REPORTER                                           */
+/* ========================================================= */
+
+.btn-reporter {
+  min-height: 34px;
+
+  padding: 7px 12px;
+
+  border: 1px solid #bfd4c7;
+  border-radius: 7px;
+
+  background: #f1f8f4;
+  color: var(--vert-principal);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-reporter:hover {
+  background: #e2f1e8;
+}
+
+
+/* ========================================================= */
+/* HISTORIQUE                                                */
+/* ========================================================= */
+
+.historique-titre {
+  margin-bottom: 2px;
+}
+
+.historique-titre h3 {
+  margin: 0;
+
+  color: var(--gris-900);
+
+  font-size: 17px;
+}
+
+.planning-patient .rdv-card.historique {
+  display: grid;
+
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) auto;
+
+  align-items: center;
+}
+
+.planning-patient .rdv-card.historique .rdv-date {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.planning-patient .rdv-card.historique .medecin {
+  color: var(--gris-600);
+
+  font-size: 13px;
+}
+
+.planning-patient .rdv-details .motif {
+  color: var(--gris-700);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.traitement {
+  color: var(--gris-500);
+
+  font-size: 12px;
+}
+
+.btn-compte-rendu {
+  min-height: 36px;
+
+  padding: 8px 13px;
+
+  border: 1px solid #bfd4c7;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: var(--vert-principal);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-compte-rendu:hover {
+  background: var(--vert-tres-clair);
+}
+
+
+/* ========================================================= */
+/* EMPTY RDV                                                 */
+/* ========================================================= */
+
+.empty-rdv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 150px;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px dashed var(--gris-300);
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.empty-rdv p {
+  margin: 0;
+
+  color: var(--gris-400);
+
+  font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* OVERLAY FORMULAIRE RDV                                    */
+/* ========================================================= */
+
+.rdv-form-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  overflow-y: auto;
+
+  backdrop-filter: blur(2px);
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE RDV                                            */
+/* ========================================================= */
+
+.rdv-form {
+  width: 100%;
+  max-width: 650px;
+
+  max-height: calc(100vh - 40px);
+
+  overflow-y: auto;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border-radius: 16px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================================= */
+/* HEADER FORMULAIRE                                         */
+/* ========================================================= */
+
+.form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--gris-200);
+}
+
+.form-header h3 {
+  margin: 0 0 5px;
+
+  color: var(--gris-900);
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.form-header p {
+  margin: 0;
+
+  color: var(--gris-500);
+
+  font-size: 13px;
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: var(--gris-100);
+  color: var(--gris-600);
+
+  font-size: 24px;
+  line-height: 1;
+}
+
+.close-button:hover {
+  background: var(--gris-200);
+  color: var(--gris-900);
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE GENERAL                                        */
+/* ========================================================= */
+
+.rdv-form .form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-bottom: 17px;
+}
+
+.rdv-form .form-group label {
+  color: var(--gris-700);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rdv-form .form-group input,
+.rdv-form .form-group select,
+.rdv-form .form-group textarea {
+  width: 100%;
+
+  padding: 11px 13px;
+
+  border: 1px solid var(--gris-300);
+  border-radius: 9px;
+
+  outline: none;
+
+  background: #ffffff;
+  color: var(--gris-900);
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rdv-form .form-group input:focus,
+.rdv-form .form-group select:focus,
+.rdv-form .form-group textarea:focus {
+  border-color: var(--vert-principal);
+
+  box-shadow: 0 0 0 3px rgba(0, 62, 34, 0.08);
+}
+
+
+/* ========================================================= */
+/* PATIENT CONNECTE                                          */
+/* ========================================================= */
+
+.selected-patient {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 17px;
+  padding: 12px 14px;
+
+  background: var(--vert-tres-clair);
+
+  border: 1px solid #c9e2d3;
+  border-radius: 9px;
+}
+
+.selected-patient span {
+  color: var(--gris-500);
+
+  font-size: 12px;
+}
+
+.selected-patient strong {
+  color: var(--vert-principal);
+
+  font-size: 13px;
+}
+
+
+/* ========================================================= */
+/* HORAIRES FORMULAIRE                                       */
+/* ========================================================= */
+
+.horaires-cabinet-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--vert-principal);
+  border-radius: 4px;
+  background: var(--gris-50);
+  color: var(--gris-700);
+  font-size: 13px;
+}
+
+.horaires-buttons {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.creneaux-periode + .creneaux-periode {
+  margin-top: 16px;
+}
+
+.creneaux-periode-titre {
+  margin: 0 0 8px;
+  color: var(--gris-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.horaires-buttons button {
+  padding: 9px 8px;
+
+  border: 1px solid var(--gris-300);
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: var(--gris-700);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.horaires-buttons button:hover {
+  border-color: var(--vert-principal);
+  color: var(--vert-principal);
+}
+
+.horaires-buttons button.selected {
+  border-color: var(--vert-principal);
+
+  background: var(--vert-principal);
+  color: #ffffff;
+}
+
+.loading-spinner {
+  padding: 15px;
+
+  color: var(--gris-500);
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+.no-creneaux {
+  padding: 13px;
+
+  background: var(--gris-50);
+
+  border: 1px dashed var(--gris-300);
+  border-radius: 8px;
+
+  color: var(--gris-500);
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+
+/* ========================================================= */
+/* RESUME RDV                                                */
+/* ========================================================= */
+
+.rdv-summary {
+  margin-top: 20px;
+  padding: 16px;
+
+  background: var(--gris-50);
+
+  border: 1px solid var(--gris-200);
+  border-radius: 10px;
+}
+
+.rdv-summary h4 {
+  margin: 0 0 13px;
+
+  color: var(--gris-900);
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 7px 0;
+
+  border-bottom: 1px solid #e8eaec;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item span {
+  color: var(--gris-500);
+
+  font-size: 12px;
+}
+
+.summary-item strong {
+  max-width: 60%;
+
+  color: var(--gris-700);
+
+  font-size: 12px;
+
+  text-align: right;
+  word-break: break-word;
+}
+
+
+/* ========================================================= */
+/* ACTIONS FORMULAIRE                                        */
+/* ========================================================= */
+
+.rdv-form .form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+
+/* ========================================================= */
+/* FOCUS ACCESSIBILITE                                       */
+/* ========================================================= */
+
+.planning-container button:focus-visible,
+.planning-container input:focus-visible,
+.planning-container select:focus-visible,
+.planning-container textarea:focus-visible {
+  outline: 2px solid var(--vert-principal);
+  outline-offset: 2px;
+}
+
+
+/* ========================================================= */
+/* MODALES CONSULTATION                                      */
+/* ========================================================= */
+
+.consultation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.consultation-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.consultation-modal-large {
+  max-width: 850px;
+}
+
+.consultation-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  background: #fff;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.modal-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #08733e;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.consultation-modal-header h2 {
+  margin: 0;
+  color: #003e22;
+  font-size: 22px;
+}
+
+.modal-close {
+  border: 0;
+  background: #f2f5f3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 25px;
+  cursor: pointer;
+  color: #405048;
+}
+
+.consultation-modal-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 20px 24px;
+}
+
+.info-item {
+  padding: 13px;
+  border-radius: 12px;
+  background: #f6f8f7;
+}
+
+.info-item span {
+  display: block;
+  margin-bottom: 4px;
+  color: #7a8680;
+  font-size: 12px;
+}
+
+.info-item strong {
+  color: #26362d;
+  font-size: 14px;
+}
+
+.consultation-detail-block {
+  margin: 0 24px 18px;
+  padding: 18px;
+  border: 1px solid #e8eeea;
+  border-radius: 14px;
+}
+
+.consultation-detail-block h3 {
+  margin: 0 0 10px;
+  color: #003e22;
+  font-size: 15px;
+}
+
+.consultation-detail-block p {
+  margin: 0;
+  color: #59675f;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.examens-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.examen-badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #edf6f0;
+  color: #08733e;
+  font-size: 13px;
+}
+
+.medicament-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.medicament-row span {
+  color: #68756e;
+}
+
+.consultation-modal-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 24px;
+  background: #fff;
+  border-top: 1px solid #edf0ee;
+}
+
+.btn-secondary,
+.btn-primary {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  border: 1px solid #d9e0dc;
+  background: #fff;
+  color: #405048;
+}
+
+.btn-primary {
+  border: 0;
+  background: #003e22;
+  color: #fff;
+}
+
+
+/* ========================================================= */
+/* FORMULAIRE MODIFICATION                                   */
+/* ========================================================= */
+
+.consultation-modal .form-group {
+  margin: 0 24px 20px;
+}
+
+.consultation-modal .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #304139;
+  font-weight: 600;
+}
+
+.consultation-modal textarea,
+.consultation-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce4df;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: inherit;
+  outline: none;
+}
+
+.consultation-modal textarea {
+  resize: vertical;
+}
+
+.consultation-modal textarea:focus,
+.consultation-modal input:focus {
+  border-color: #4c9270;
+}
+
+.edit-section {
+  margin: 0 24px 22px;
+  padding: 18px;
+  border: 1px solid #e6ece8;
+  border-radius: 14px;
+}
+
+.edit-section h3 {
+  margin: 0 0 15px;
+  color: #003e22;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-row input {
+  flex: 1;
+}
+
+.edit-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.edit-list-item,
+.medicament-edit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f7f9f8;
+  border-radius: 9px;
+}
+
+.edit-list-item button,
+.medicament-edit-item button {
+  border: 0;
+  background: transparent;
+  color: #b23b3b;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.medicament-form {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr auto;
+  gap: 8px;
+}
+
+.medicament-edit-item > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.medicament-edit-item span {
+  color: #6c7972;
+  font-size: 13px;
+}
+
+
+/* ========================================================= */
+/* MODAL COMPTE-RENDU                                        */
+/* ========================================================= */
+
+.compte-rendu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.compte-rendu-modal {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(760px, calc(100dvh - 24px));
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  min-height: 0;
+}
+
+.compte-rendu-header {
+  min-height: 72px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compte-rendu-titre {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.compte-rendu-icone {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e8f7e8;
+  font-size: 20px;
+  color: #104333;
+}
+
+.compte-rendu-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.compte-rendu-sous-titre {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #7b817d;
+}
+
+.compte-rendu-fermer {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compte-rendu-fermer:hover {
+  background: #e5e7eb;
+}
+
+.compte-rendu-medecin {
+  padding: 22px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.medecin-avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d7f3d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #104333;
+}
+
+.medecin-informations h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1f2937;
+}
+
+.medecin-informations p {
+  margin: 5px 0 0;
+  color: #737875;
+  font-size: 14px;
+}
+
+.compte-rendu-date-heure {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 20px 18px;
+}
+
+.compte-rendu-date-heure > .date-heure-item {
+  min-height: 38px;
+}
+
+.date-heure-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 3px 7px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #f6f8f7;
+  font-size: 12px;
+}
+
+.date-heure-item strong {
+  min-width: 0;
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: #26362d;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.date-heure-icone {
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #52675b;
+  font-size: 12px;
+}
+
+.compte-rendu-contenu {
+  border-top: 1px solid #e5e7eb;
+  padding: 20px;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.compte-rendu-section {
+  margin-bottom: 20px;
+}
+
+.compte-rendu-section:last-child {
+  margin-bottom: 0;
+}
+
+.compte-rendu-section h4 {
+  margin: 0 0 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #929691;
+}
+
+.compte-rendu-section p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #202522;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.prescription-card {
+  padding: 12px 14px;
+  background: #fafafa;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.prescription-card strong {
+  font-weight: 600;
+  color: #202522;
+}
+
+.prescription-card span {
+  color: #505652;
+}
+
+.compte-rendu-footer {
+  border-top: 1px solid #e5e7eb;
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.btn-compte-rendu {
+  flex: 1;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  font-weight: 500;
+  color: #303531;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-compte-rendu:hover {
+  background: #f8faf8;
+}
+
+
+/* ========================================================= */
+/* ========================================================= */
+/* MODE SECRÉTAIRE — VUE JOUR                                 */
+/* ========================================================= */
+/* ========================================================= */
+
+.planning-secretaire {
+  width: 100%;
+  animation: fadeInSecretaire 0.3s ease;
+}
+
+@keyframes fadeInSecretaire {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================================= */
+/* HEADER SECRÉTAIRE                                          */
+/* ========================================================= */
+
+.planning-secretaire .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 22px;
+  padding: 26px 30px;
+
+  background: linear-gradient(135deg, #ffffff 0%, #f6faf7 100%);
+
+  border: 1px solid var(--gris-200);
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 18px rgba(0, 62, 34, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.planning-secretaire .header h1 {
+  margin: 0 0 6px;
+
+  color: var(--vert-principal);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.planning-secretaire .specialite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 12px;
+
+  background: var(--vert-clair);
+  color: var(--vert-principal);
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planning-secretaire .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.planning-secretaire .header-actions .btn-primary {
+  min-height: 46px;
+  padding: 12px 22px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  border-radius: 11px;
+
+  box-shadow: 0 4px 12px rgba(0, 62, 34, 0.18);
+
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.planning-secretaire .header-actions .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 62, 34, 0.25);
+}
+
+
+/* ========================================================= */
+/* FILTRES (MÉDECIN + DATE)                                   */
+/* ========================================================= */
+
+.secretaire-filtres {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  align-items: end;
+  gap: 22px;
+
+  margin-bottom: 22px;
+  padding: 20px 24px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.secretaire-filtres .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+}
+
+.secretaire-filtres .form-group label {
+  color: var(--gris-700);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.secretaire-filtres .form-group select {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 11px 14px;
+
+  border: 1.5px solid var(--gris-300);
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--gris-900);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003e22' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 42px;
+}
+
+.secretaire-filtres .form-group select:hover {
+  border-color: var(--vert-principal);
+}
+
+.secretaire-filtres .form-group select:focus {
+  outline: none;
+  border-color: var(--vert-principal);
+  box-shadow: 0 0 0 4px rgba(0, 62, 34, 0.10);
+}
+
+.secretaire-filtres .date-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.secretaire-filtres .date-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.secretaire-filtres .date-center h3 {
+  margin: 0;
+
+  color: var(--gris-900);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.secretaire-filtres .date-input {
+  width: 160px;
+  padding: 8px 10px;
+
+  border: 1.5px solid var(--gris-300);
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: var(--gris-700);
+
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.secretaire-filtres .date-input:focus {
+  outline: none;
+  border-color: var(--vert-principal);
+  box-shadow: 0 0 0 3px rgba(0, 62, 34, 0.08);
+}
+
+.secretaire-filtres .date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border: 1.5px solid var(--gris-300);
+  border-radius: 11px;
+
+  background: #ffffff;
+  color: var(--vert-principal);
+
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+
+  transition: all 0.2s ease;
+}
+
+.secretaire-filtres .date-nav:hover {
+  background: var(--vert-principal);
+  border-color: var(--vert-principal);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 62, 34, 0.20);
+}
+
+
+/* ========================================================= */
+/* RÉSUMÉ DU JOUR                                             */
+/* ========================================================= */
+
+.resume-jour {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+
+  margin-bottom: 22px;
+}
+
+.resume-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 88px;
+
+  padding: 16px 14px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  transition: all 0.25s ease;
+
+  overflow: hidden;
+}
+
+.resume-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+
+  background: var(--gris-300);
+  border-radius: 14px 14px 0 0;
+}
+
+.resume-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.resume-label {
+  color: var(--gris-500);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.resume-item strong {
+  color: var(--gris-900);
+
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.resume-item:first-child::before {
+  background: var(--gris-500);
+}
+
+.resume-item.confirme::before {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+.resume-item.confirme strong {
+  color: #047857;
+}
+
+.resume-item.attente::before {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+.resume-item.attente strong {
+  color: #b45309;
+}
+
+.resume-item.termine::before {
+  background: linear-gradient(90deg, #64748b, #475569);
+}
+.resume-item.termine strong {
+  color: #475569;
+}
+
+.resume-item.annule::before {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+.resume-item.annule strong {
+  color: #b91c1c;
+}
+
+
+/* ========================================================= */
+/* ALERTE RDV À CONFIRMER                                     */
+/* ========================================================= */
+
+.alerte-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 22px;
+  padding: 15px 20px;
+
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+
+  color: #78350f;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.10);
+
+  animation: pulseAlerte 2.2s ease-in-out infinite;
+}
+
+.confirmations-en-attente {
+  display: grid;
+  gap: 10px;
+  margin: -8px 0 22px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+}
+
+.confirmations-en-attente h2 {
+  margin: 0;
+  color: #78350f;
+  font-size: 16px;
+}
+
+.confirmation-rdv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  background: #fffbeb;
+  border-radius: 8px;
+}
+
+.confirmation-rdv-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.confirmation-rdv-info strong {
+  color: var(--gris-900);
+}
+
+.confirmation-rdv-info span {
+  color: var(--gris-600);
+  font-size: 13px;
+}
+
+.confirmation-rdv .btn-confirmer {
+  flex-shrink: 0;
+}
+
+@keyframes pulseAlerte {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.10);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+  }
+}
+
+.alerte-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  background: #f59e0b;
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 18px;
+
+  animation: shakeAlerte 3s ease-in-out infinite;
+}
+
+@keyframes shakeAlerte {
+  0%, 90%, 100% {
+    transform: rotate(0);
+  }
+  92%, 96% {
+    transform: rotate(-8deg);
+  }
+  94%, 98% {
+    transform: rotate(8deg);
+  }
+}
+
+
+/* ========================================================= */
+/* CHARGEMENT                                                 */
+/* ========================================================= */
+
+.planning-secretaire .loading-spinner {
+  padding: 40px 20px;
+
+  color: var(--gris-500);
+
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ========================================================= */
+/* LISTE DES CRÉNEAUX                                         */
+/* ========================================================= */
+
+.journee-secretaire {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 4px;
+}
+
+
+/* ========================================================= */
+/* CRÉNEAU INDIVIDUEL                                         */
+/* ========================================================= */
+
+.creneau-jour {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+
+  align-items: stretch;
+
+  min-height: 78px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--gris-200);
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.creneau-jour::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+
+  background: var(--gris-300);
+
+  transition: background 0.2s ease;
+}
+
+.creneau-jour:hover {
+  border-color: #b8cfc2;
+  transform: translateX(2px);
+  box-shadow: 0 6px 16px rgba(0, 62, 34, 0.08);
+}
+
+
+/* ========================================================= */
+/* HEURE                                                      */
+/* ========================================================= */
+
+.creneau-heure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 10px;
+
+  background: var(--gris-50);
+
+  border-right: 1px solid var(--gris-200);
+
+  color: var(--vert-principal);
+
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+
+  transition: background 0.2s ease;
+}
+
+
+/* ========================================================= */
+/* STATUTS                                                    */
+/* ========================================================= */
+
+/* ─── Bloqué (pause déjeuner) ─── */
+.creneau-jour.creneau-bloque {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #f9fafb,
+      #f9fafb 8px,
+      #f3f4f6 8px,
+      #f3f4f6 16px
+    );
+
+  border-style: dashed;
+  border-color: #d1d5db;
+
+  cursor: not-allowed;
+}
+
+.creneau-jour.creneau-bloque::before {
+  background: #9ca3af;
+}
+
+.creneau-jour.creneau-bloque .creneau-heure {
+  background: transparent;
+  color: #9ca3af;
+}
+
+.creneau-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 18px;
+
+  color: var(--gris-500);
+
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+
+/* ─── Terminé ─── */
+.creneau-jour.creneau-termine {
+  background: #fafafa;
+  opacity: 0.85;
+}
+
+.creneau-jour.creneau-termine::before {
+  background: linear-gradient(180deg, #64748b, #475569);
+}
+
+.creneau-jour.creneau-termine .creneau-heure {
+  background: #f3f4f6;
+  color: #475569;
+}
+
+
+/* ─── À venir (confirmé) ─── */
+.creneau-jour.creneau-a-venir {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.creneau-jour.creneau-a-venir::before {
+  background: linear-gradient(180deg, #10b981, #059669);
+}
+
+.creneau-jour.creneau-a-venir .creneau-heure {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+
+/* ─── En attente ─── */
+.creneau-jour.creneau-attente {
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.creneau-jour.creneau-attente::before {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+
+.creneau-jour.creneau-attente .creneau-heure {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+/* ─── Libre ─── */
+.creneau-jour.creneau-libre::before {
+  background: #d1d5db;
+}
+
+.creneau-jour.creneau-libre .creneau-libre {
+  margin: 12px 16px;
+}
+
+
+/* ========================================================= */
+/* CONTENU DU RDV                                             */
+/* ========================================================= */
+
+.creneau-rdv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 16px;
+
+  cursor: grab;
+
+  transition: background 0.2s ease;
+}
+
+.creneau-rdv:active {
+  cursor: grabbing;
+}
+
+.creneau-rdv:hover {
+  background: rgba(0, 62, 34, 0.02);
+}
+
+
+/* ─── Drag handle ─── */
+.drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 6px;
+
+  color: #9ca3af;
+
+  font-size: 18px;
+  line-height: 1;
+
+  cursor: grab;
+
+  user-select: none;
+
+  transition: all 0.2s ease;
+}
+
+.drag-handle:hover {
+  background: var(--vert-clair);
+  color: var(--vert-principal);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+
+/* ─── Infos RDV ─── */
+.creneau-rdv-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.creneau-rdv-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--gris-900);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.creneau-motif {
+  display: block;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--gris-500);
+
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+
+/* ─── Statut pill ─── */
+.creneau-jour .statut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 74px;
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* ─── Actions rapides ─── */
+.creneau-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+}
+
+.creneau-actions button {
+  min-height: 32px;
+
+  padding: 6px 13px;
+
+  border-radius: 7px;
+
+  font-size: 11.5px;
+  font-weight: 700;
+
+  transition: all 0.2s ease;
+}
+
+.creneau-actions button:hover {
+  transform: translateY(-1px);
+}
+
+
+/* ========================================================= */
+/* CRÉNEAU LIBRE (à l'intérieur)                              */
+/* ========================================================= */
+
+.creneau-jour .creneau-libre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+
+  margin: 12px 16px;
+
+  padding: 10px;
+
+  border: 1.5px dashed #cbd5cf;
+  border-radius: 10px;
+
+  background: #fbfdfc;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.creneau-jour .creneau-libre:hover {
+  background: var(--vert-tres-clair);
+  border-color: var(--vert-principal);
+  border-style: solid;
+  transform: scale(1.005);
+}
+
+.creneau-jour .libre-label {
+  color: var(--gris-400);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.creneau-jour .creneau-libre:hover .libre-label {
+  color: var(--vert-principal);
+}
+
+
+/* ========================================================= */
+/* DRAG & DROP — feedback visuel                              */
+/* ========================================================= */
+
+.creneau-jour.drag-over {
+  border-color: var(--vert-principal);
+  background: var(--vert-tres-clair);
+  box-shadow: 0 0 0 3px rgba(0, 62, 34, 0.15);
+}
+
+.creneau-rdv[draggable="true"]:hover .drag-handle {
+  color: var(--vert-principal);
+}
+
+
+/* ========================================================= */
+/* STATUTS RDV (partagés)                                    */
+/* ========================================================= */
+
+.statut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: fit-content;
+
+  padding: 4px 8px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.statut.en-attente {
+  background: var(--jaune-clair);
+  color: var(--jaune);
+}
+
+.statut.confirme {
+  background: #e3f5e9;
+  color: #176b3a;
+}
+
+.statut.annule {
+  background: var(--rouge-clair);
+  color: var(--rouge);
+}
+
+.statut.termine {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.statut.effectue {
+  background: #e3f5e9;
+  color: #176b3a;
+}
+
+
+/* ========================================================= */
+/* BOUTONS ANNEXES (confirmé / annulé / supprimer)           */
+/* ========================================================= */
+
+.btn-confirmer {
+  border: 1px solid #a8d5b8;
+
+  background: #e8f6ed;
+  color: #176b3a;
+}
+
+.btn-confirmer:hover {
+  background: #d8f0e1;
+}
+
+.btn-annuler {
+  border: 1px solid #f0b7b7;
+
+  background: #fff5f5;
+  color: #b42323;
+}
+
+.btn-annuler:hover {
+  background: #fee8e8;
+}
+
+.btn-supprimer {
+  border: 1px solid #d1d5db;
+
+  background: #f8f9fa;
+  color: #4b5563;
+}
+
+.btn-supprimer:hover {
+  background: #eef0f2;
+}
+
+
+/* ========================================================= */
+/* SCROLLBAR FORMULAIRE                                      */
+/* ========================================================= */
+
+.rdv-form::-webkit-scrollbar {
+  width: 7px;
+}
+
+.rdv-form::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+
+.rdv-form::-webkit-scrollbar-thumb {
+  background: #cbd5d1;
+  border-radius: 10px;
+}
+
+.rdv-form::-webkit-scrollbar-thumb:hover {
+  background: #9fb3a8;
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE TABLETTE                                       */
+/* ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .planning-container {
+    padding: 18px;
+  }
+
+  .planning-medecin {
+    padding: 22px 20px;
+  }
+
+  .medecin-titre {
+    font-size: 26px;
+  }
+
+  .medecin-bloquer-btn {
+    margin-left: 0;
+  }
+
+  .medecin-agenda-header {
+    gap: 14px;
+  }
+
+  .planning-patient .rdv-card {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .planning-patient .rdv-card .rdv-actions {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .planning-patient .rdv-card.historique {
+    grid-template-columns: 1fr;
+  }
+
+  .planning-patient .rdv-card.historique .btn-compte-rendu {
+    justify-self: start;
+  }
+
+  .horaire-ligne {
+    grid-template-columns: 100px minmax(100px, 1fr) auto minmax(100px, 1fr);
+  }
+}
+
+
+/* ========================================================= */
+/* MOBILE                                                    */
+/* ========================================================= */
+
+@media (max-width: 700px) {
+
+  .planning-container {
+    padding: 12px;
+  }
+
+  .medecin-agenda-ligne {
+    grid-template-columns: 80px minmax(0, 1fr);
+    min-height: 68px;
+  }
+
+  .medecin-agenda-heure {
+    padding: 12px 6px;
+    font-size: 13px;
+  }
+
+  .medecin-agenda-contenu {
+    padding: 10px 14px;
+  }
+
+  .medecin-agenda-rdv {
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 12px 14px;
+  }
+
+  .medecin-agenda-rdv-action {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .medecin-agenda-rdv-info strong {
+    font-size: 14px;
+  }
+
+  .medecin-agenda-rdv-info span {
+    font-size: 12px;
+  }
+
+  .medecin-btn-demarrer {
+    padding: 9px 16px;
+    font-size: 12.5px;
+  }
+
+  .medecin-statut {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* ONGLETS */
+
+  .onglets-medecin,
+  .onglets {
+    width: 100%;
+  }
+
+  .onglet-medecin,
+  .onglet {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* PATIENT */
+
+  .header-patient {
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    padding: 18px;
+  }
+
+  .patient-info {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .patient-info h1 {
+    font-size: 20px;
+  }
+
+  .header-patient .header-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .header-patient .btn-primary {
+    width: 100%;
+  }
+
+  /* CARD PATIENT */
+
+  .planning-patient .rdv-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 14px;
+  }
+
+  .planning-patient .rdv-card .rdv-actions {
+    width: 100%;
+  }
+
+  .planning-patient .rdv-card .rdv-actions button {
+    flex: 1;
+  }
+
+  .planning-patient .rdv-card.historique {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* FORMULAIRE */
+
+  .rdv-form-overlay {
+    align-items: flex-start;
+
+    padding: 10px;
+  }
+
+  .rdv-form {
+    max-height: calc(100vh - 20px);
+
+    padding: 18px;
+
+    border-radius: 13px;
+  }
+
+  .horaires-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rdv-form .form-actions {
+    flex-direction: column;
+  }
+
+  .rdv-form .form-actions button {
+    width: 100%;
+  }
+
+  .summary-item {
+    flex-direction: column;
+
+    gap: 3px;
+  }
+
+  .summary-item strong {
+    max-width: 100%;
+
+    text-align: left;
+  }
+
+  /* CONSULTATIONS */
+
+  .consultations-cloturees {
+    padding: 16px;
+  }
+
+  .consultation-cloturee-card {
+    align-items: flex-start;
+  }
+
+  .consultation-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .consultation-arrow {
+    display: none;
+  }
+
+  .consultation-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .consultation-modal {
+    max-height: 94vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .consultation-modal-info {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .consultation-modal-actions button {
+    width: 100%;
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .medicament-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* SECRÉTAIRE */
+
+  .planning-secretaire .header h1 {
+    font-size: 22px;
+  }
+
+  .resume-jour {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .creneau-jour {
+    grid-template-columns: 70px minmax(0, 1fr);
+    min-height: 70px;
+  }
+
+  .creneau-heure {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .creneau-rdv {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .creneau-jour .statut {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .creneau-actions {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .creneau-actions button {
+    flex: 1;
+  }
+}
+
+
+/* ========================================================= */
+/* PETIT MOBILE                                              */
+/* ========================================================= */
+
+@media (max-width: 480px) {
+
+  .planning-container {
+    padding: 8px;
+  }
+
+  .planning-medecin {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+
+  .medecin-titre {
+    font-size: 22px;
+  }
+
+  .medecin-date-bloc {
+    min-width: 100px;
+    padding: 2px 10px;
+  }
+
+  .medecin-vue-btn {
+    min-width: 68px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .medecin-bloquer-btn {
+    padding: 10px 14px;
+    font-size: 12.5px;
+  }
+
+  .medecin-agenda-ligne {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .medecin-agenda-heure {
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+
+  .resume-jour {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .resume-item {
+    min-height: 76px;
+    padding: 12px 10px;
+  }
+
+  .resume-item strong {
+    font-size: 22px;
+  }
+
+  .resume-label {
+    font-size: 10px;
+  }
+
+  .creneau-jour {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .creneau-heure {
+    font-size: 12px;
+  }
+
+  .creneau-rdv-info strong {
+    font-size: 14px;
+  }
+
+  .creneau-motif {
+    font-size: 11.5px;
+  }
+
+  .horaires-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+
+    font-size: 15px;
+  }
+
+  .patient-info {
+    min-width: 0;
+  }
+
+  .patient-info h1 {
+    font-size: 18px;
+  }
+
+  .consultations-cloturees-header h2 {
+    font-size: 18px;
+  }
+
+  .consultation-icon {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+  }
+
+  .consultation-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .consultation-detail-block {
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+
+  .consultation-modal-header,
+  .consultation-modal-actions {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .compte-rendu-date-heure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ========================================================= */
+/* DESKTOP LARGE                                             */
+/* ========================================================= */
+
+@media (min-width: 1400px) {
+
+  .planning-container {
+    max-width: 1500px;
+  }
+}
+.medecin-agenda-rdv-details,
+.motif-details,
+.creneau-motif-details,
+.consultation-motif-details {
+  display: block;
+  font-size: 0.85em;
+  color: #6b7280;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.field-hint {
+  display: block;
+  text-align: right;
+  font-size: 0.75em;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.medecin-agenda-ligne.est-bloque {
+  background-color: #fef3c7;
+  border-left: 3px solid #f59e0b;
+}
+
+.medecin-agenda-blocage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #92400e;
+  font-style: italic;
+}
+
+/* Vue hebdomadaire du médecin */
+.planning-container.mode-medecin {
+  max-width: none;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.planning-medecin {
+  min-height: calc(100dvh - 110px);
+  padding: 18px;
+  border: 1px solid #e7e4dc;
+  background: #fff;
+}
+
+.medecin-week-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 650px;
+  overflow: hidden;
+  border: 1px solid #e3e1d8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.medecin-week-sidebar {
+  padding: 16px;
+  border-right: 1px solid #e5e3db;
+  background: #fbfaf7;
+}
+
+.medecin-week-create {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid #dedbd1;
+  border-radius: 24px;
+  background: #fff;
+  color: #173c2e;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(28, 43, 35, .08);
+}
+
+.medecin-week-create span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.medecin-mini-calendar {
+  margin-top: 24px;
+}
+
+.medecin-mini-calendar-header,
+.medecin-mini-calendar-header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.medecin-mini-calendar-header strong {
+  color: #303b35;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.medecin-mini-calendar-header button {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #52635a;
+  font-size: 19px;
+}
+
+.medecin-mini-calendar-header button:hover {
+  background: #eaf1ec;
+}
+
+.medecin-mini-calendar-days,
+.medecin-mini-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.medecin-mini-calendar-days {
+  margin-top: 12px;
+  color: #80877f;
+  font-size: 11px;
+}
+
+.medecin-mini-calendar-grid {
+  margin-top: 6px;
+}
+
+.medecin-mini-calendar-grid button {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #414b44;
+  font-size: 11px;
+}
+
+.medecin-mini-calendar-grid button:disabled {
+  visibility: hidden;
+}
+
+.medecin-mini-calendar-grid button.avec-rdv {
+  background: #e9f1e4;
+}
+
+.medecin-mini-calendar-grid button.aujourdhui {
+  outline: 1px solid #9ab7a4;
+  outline-offset: -2px;
+}
+
+.medecin-mini-calendar-grid button.selectionne {
+  background: #104936;
+  color: #fff;
+}
+
+.medecin-week-agendas,
+.medecin-week-legend {
+  margin-top: 26px;
+}
+
+.medecin-week-agendas h3,
+.medecin-week-legend h3 {
+  margin: 0 0 12px;
+  color: #38453d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.medecin-week-doctor,
+.medecin-week-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 9px 0;
+  color: #59645d;
+  font-size: 12px;
+}
+
+.medecin-week-color,
+.legend-color {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border-radius: 3px;
+  background: #23734c;
+}
+
+.legend-color.confirme {
+  border-left: 4px solid #19704a;
+  background: #dcebe1;
+}
+
+.legend-color.en-attente {
+  border: 1px dashed #c6841a;
+  background: #fff2d9;
+}
+
+.legend-color.termine {
+  background: #e8e7df;
+}
+
+.medecin-week-calendar {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.medecin-week-scroll {
+  min-width: 680px;
+  height: 100%;
+  overflow: auto;
+}
+
+.medecin-week-head,
+.medecin-week-body {
+  display: grid;
+  grid-template-columns: 52px repeat(7, minmax(88px, 1fr));
+}
+
+.medecin-week-head {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  min-height: 60px;
+  border-bottom: 1px solid #e2dfd7;
+  background: #fff;
+}
+
+.medecin-week-time-head {
+  align-self: end;
+  padding: 0 4px 8px;
+  color: #8a8c85;
+  font-size: 10px;
+}
+
+.medecin-week-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-left: 1px solid #ece9e1;
+  color: #757c75;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.medecin-week-day-head strong {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #3a443e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.medecin-week-day-head.est-aujourdhui strong {
+  background: #104936;
+  color: #fff;
+}
+
+.medecin-week-body {
+  min-height: 660px;
+}
+
+.medecin-week-time-column {
+  display: grid;
+  grid-template-rows: repeat(11, 60px);
+  color: #85877f;
+  font-size: 10px;
+  text-align: right;
+}
+
+.medecin-week-time-column div {
+  padding: 4px 6px 0 0;
+  transform: translateY(-7px);
+}
+
+.medecin-week-day-column {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid #e9e6de;
+  background: #fff;
+}
+
+.medecin-week-day-column.est-aujourdhui {
+  background: #fcfdfb;
+}
+
+.medecin-week-hour-line {
+  height: 60px;
+  border-top: 1px solid #eeece6;
+}
+
+.medecin-week-event {
+  position: absolute;
+  z-index: 1;
+  right: 4px;
+  left: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  overflow: hidden;
+  padding: 6px 6px 4px;
+  border: 0;
+  border-left: 3px solid #19704a;
+  border-radius: 7px;
+  background: #dcebe1;
+  color: #24553d;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.medecin-week-event:hover {
+  z-index: 2;
+  filter: saturate(1.12);
+  box-shadow: 0 2px 8px rgba(26, 54, 39, .16);
+}
+
+.medecin-calendar-layout .medecin-week-event:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.medecin-calendar-layout .medecin-week-event small {
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medecin-week-event strong,
+.medecin-week-event span {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medecin-week-event strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.medecin-week-event.en-attente {
+  border: 1px dashed #b77716;
+  background: #fff2d9;
+  color: #805412;
+}
+
+.medecin-week-event.termine {
+  border-left-color: #7d8580;
+  background: #ecebe5;
+  color: #646a65;
+}
+
+.medecin-week-event.annule {
+  border-left-color: #b42318;
+  background: #fde8e7;
+  color: #8f1b13;
+}
+
+.medecin-week-empty {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  color: #b0b2aa;
+  font-size: 10px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .medecin-week-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .medecin-week-sidebar {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .planning-container.mode-medecin {
+    padding: 0;
+  }
+
+  .planning-medecin {
+    padding: 12px;
+  }
+
+  .medecin-week-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .medecin-week-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e3db;
+  }
+
+  .medecin-week-create {
+    grid-column: 1 / -1;
+  }
+
+  .medecin-mini-calendar,
+  .medecin-week-agendas,
+  .medecin-week-legend {
+    margin-top: 0;
+  }
+
+  .medecin-week-scroll {
+    min-width: 680px;
+    max-height: 70vh;
+  }
+}
+
+.secretaire-vues {
+  flex-shrink: 0;
+}
+
+.medecin-date-bloc {
+  gap: 6px;
+}
+
+.medecin-date-bloc input {
+  width: 140px;
+  padding: 6px 8px;
+  border: 1px solid var(--gris-200);
+  border-radius: 8px;
+  color: var(--gris-700);
+  font: inherit;
+  font-size: 12px;
+}
+
+.medecin-date-bloc input:focus-visible {
+  outline: 2px solid var(--vert-principal);
+  outline-offset: 2px;
+}
+
+.secretaire-aujourdhui {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--gris-300);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gris-700);
+  font-weight: 600;
+}
+
+.secretaire-aujourdhui:hover {
+  background: var(--vert-tres-clair);
+}
+
+.secretaire-week-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 650px;
+  overflow: hidden;
+  border: 1px solid #e3e1d8;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.secretaire-week-sidebar {
+  padding: 16px;
+  border-right: 1px solid #e5e3db;
+  background: #fbfaf7;
+}
+
+.secretaire-sidebar-create {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dedbd1;
+  border-radius: 24px;
+  background: #fff;
+  color: #173c2e;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(28, 43, 35, .08);
+}
+
+.secretaire-sidebar-create span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.secretaire-sidebar-create:hover {
+  border-color: #9ab7a4;
+  background: #f7fbf8;
+}
+
+.secretaire-week-sidebar .medecin-mini-calendar {
+  margin-top: 22px;
+}
+
+.secretaire-confirmations-semaine {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid #f0d7a6;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fffaf0 0%, #fff4df 100%);
+  color: #704b0e;
+  box-shadow: 0 5px 16px rgba(89, 61, 13, .07);
+}
+
+.secretaire-confirmations-semaine h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 3px;
+  color: #573b0d;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .01em;
+}
+
+.secretaire-confirmations-count {
+  display: inline-flex;
+  min-width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border: 1px solid #f0d7a6;
+  border-radius: 999px;
+  background: #fff;
+  color: #805412;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.secretaire-confirmation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(183, 119, 22, .16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .9);
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.secretaire-confirmation-item:hover,
+.secretaire-confirmation-item:focus-within {
+  border-color: #d7a64e;
+  box-shadow: 0 4px 11px rgba(89, 61, 13, .1);
+  transform: translateY(-1px);
+}
+
+.secretaire-confirmation-item > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.secretaire-confirmation-item strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #292f28;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.secretaire-confirmation-item span {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #fff6e5;
+  color: #77551c;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.secretaire-confirmations-semaine .secretaire-confirmations-vides {
+  margin: 0;
+  padding: 10px 8px;
+  border: 1px dashed #e2c98e;
+  border-radius: 9px;
+  color: #77664a;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.secretaire-confirmation-item .btn-confirmer {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #176b3a;
+  border-radius: 8px;
+  background: #176b3a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.secretaire-confirmation-item .btn-confirmer:hover:not(:disabled) {
+  background: #10572e;
+  box-shadow: 0 3px 8px rgba(23, 107, 58, .22);
+  transform: translateY(-1px);
+}
+
+.secretaire-confirmation-item .btn-confirmer:focus-visible {
+  outline: 3px solid rgba(23, 107, 58, .25);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .secretaire-confirmations-semaine {
+    padding: 11px;
+  }
+
+  .secretaire-confirmation-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .secretaire-confirmation-item > div {
+    width: 100%;
+  }
+
+  .secretaire-confirmation-item .btn-confirmer {
+    width: 100%;
+  }
+}
+
+.secretaire-horaires-info {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #59645d;
+}
+
+.secretaire-week-layout .medecin-week-calendar {
+  min-width: 0;
+}
+
+.secretaire-week-layout .medecin-week-scroll {
+  height: auto;
+  max-height: 78vh;
+}
+
+.secretaire-week-layout .medecin-week-head,
+.secretaire-week-layout .medecin-week-body {
+  grid-template-columns: 52px repeat(7, minmax(88px, 1fr));
+}
+
+.secretaire-week-layout .medecin-week-event {
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 5px 6px;
+  cursor: pointer;
+}
+
+.secretaire-pause-block {
+  position: absolute;
+  z-index: 1;
+  right: 3px;
+  left: 3px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 3px 6px;
+  border-left: 3px solid #211fb7;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 243, 205, .96),
+    rgba(255, 243, 205, .96) 6px,
+    rgba(255, 232, 173, .96) 6px,
+    rgba(255, 232, 173, .96) 12px
+  );
+  color: #211fb7;
+  font-size: 10px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.secretaire-pause-block span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.secretaire-week-layout .medecin-week-event small {
+  width: 100%;
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.secretaire-plage-fermee {
+  position: absolute;
+  z-index: 0;
+  right: 3px;
+  left: 3px;
+  pointer-events: none;
+}
+
+.secretaire-week-layout .medecin-week-day-column.jour-ferme {
+  background: repeating-linear-gradient(
+    135deg,
+    #f6f5f0,
+    #f6f5f0 7px,
+    #eeece5 7px,
+    #eeece5 14px
+  );
+}
+
+.secretaire-plage-fermee {
+  background: repeating-linear-gradient(
+    135deg,
+    #f6f5f0,
+    #f6f5f0 7px,
+    #eeece5 7px,
+    #eeece5 14px
+  );
+}
+
+.secretaire-week-layout .medecin-week-day-column.jour-ferme .medecin-week-hour-line {
+  border-color: rgba(210, 207, 197, .65);
+}
+
+.secretaire-week-confirm {
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: #064e35;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secretaire-week-confirm:hover {
+  background: #08734d;
+}
+
+.secretaire-week-confirm:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.secretaire-rdv-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 18, .38);
+}
+
+.secretaire-rdv-dialog {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 24px;
+  border: 1px solid #e3e1d8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(20, 33, 25, .22);
+}
+
+.secretaire-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gris-600);
+  font-size: 24px;
+}
+
+.secretaire-dialog-close:hover {
+  background: var(--gris-100);
+}
+
+.secretaire-dialog-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 32px;
+}
+
+.secretaire-dialog-heading h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 20px;
+}
+
+.secretaire-rdv-color {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: 4px;
+  background: #23734c;
+}
+
+.secretaire-rdv-color.en-attente {
+  background: #c6841a;
+}
+
+.secretaire-rdv-color.termine {
+  background: #7d8580;
+}
+
+.secretaire-rdv-color.annule {
+  background: #b42318;
+}
+
+.secretaire-dialog-date {
+  margin: 10px 0 18px;
+  padding-left: 23px;
+  color: var(--gris-600);
+  font-size: 13px;
+}
+
+.secretaire-dialog-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.secretaire-dialog-details > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.secretaire-dialog-details dt {
+  color: var(--gris-500);
+  font-size: 12px;
+}
+
+.secretaire-dialog-details dd {
+  margin: 0;
+  color: var(--gris-800, #374151);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.secretaire-report-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.secretaire-report-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--gris-700);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.secretaire-report-form input {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid var(--gris-300);
+  border-radius: 8px;
+}
+
+.secretaire-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gris-200);
+}
+
+.secretaire-dialog-actions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--gris-300);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gris-900);
+  font-weight: 600;
+}
+
+.secretaire-dialog-actions .secretaire-dialog-confirm {
+  border-color: #064e35;
+  background: #064e35;
+  color: #fff;
+}
+
+.secretaire-dialog-actions .secretaire-dialog-report:hover {
+  background: var(--gris-50);
+}
+
+.secretaire-dialog-actions .secretaire-dialog-cancel {
+  color: #b42318;
+}
+
+.secretaire-dialog-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.secretaire-mois {
+  padding: 18px;
+  border: 1px solid var(--gris-200);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.secretaire-mois .medecin-mois-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.secretaire-mois .medecin-mois-titre {
+  margin: 0;
+  color: var(--gris-900);
+  font-size: 20px;
+}
+
+.secretaire-mois .medecin-mois-nav {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gris-200);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--vert-principal);
+  font-size: 22px;
+}
+
+.secretaire-mois-jours,
+.secretaire-mois-grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.secretaire-mois-jours {
+  margin-bottom: 6px;
+  color: var(--gris-600);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.secretaire-mois-grille button {
+  display: grid;
+  min-height: 74px;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--gris-200);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gris-900);
+  text-align: left;
+}
+
+.secretaire-mois-grille button:disabled {
+  visibility: hidden;
+}
+
+.secretaire-mois-grille button.avec-rdv {
+  background: var(--vert-tres-clair);
+}
+
+.secretaire-mois-grille button.aujourdhui,
+.secretaire-mois-grille button.selectionne {
+  border-color: var(--vert-principal);
+}
+
+.secretaire-mois-grille button.selectionne {
+  background: var(--vert-principal);
+  color: #fff;
+}
+
+.secretaire-mois-grille small {
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .secretaire-week-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .secretaire-filtres {
+    grid-template-columns: 1fr;
+  }
+
+  .secretaire-filtres .date-info {
+    flex-wrap: wrap;
+  }
+
+  .secretaire-vues {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .secretaire-week-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .secretaire-week-sidebar {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-right: 0;
+    border-bottom: 1px solid #e5e3db;
+  }
+
+  .secretaire-rdv-dialog {
+    padding: 20px;
+  }
+
+  .secretaire-week-layout .medecin-week-scroll {
+    max-height: 70vh;
+  }
+}
+
+
+
+/* =========================================================
+   HARMONISATION DU CALENDRIER MEDECIN / SECRETAIRE
+   À AJOUTER EN FIN DE FICHIER
+   Les fonctionnalités et les actions de chaque rôle restent
+   inchangées ; seules les règles visuelles sont uniformisées.
+   ========================================================= */
+
+/* Même structure générale pour les deux rôles */
+.planning-container .medecin-week-layout,
+.planning-container .secretaire-week-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 650px;
+  overflow: hidden;
+  border: 1px solid #e3e1d8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Même apparence de la colonne latérale */
+.planning-container .medecin-week-sidebar,
+.planning-container .secretaire-week-sidebar {
+  min-width: 0;
+  padding: 16px;
+  border-right: 1px solid #e5e3db;
+  border-bottom: 0;
+  background: #fbfaf7;
+}
+
+/* Même positionnement du mini-calendrier */
+.planning-container .medecin-mini-calendar,
+.planning-container .secretaire-week-sidebar .medecin-mini-calendar {
+  margin-top: 24px;
+}
+
+/* Même largeur et même comportement de la grille hebdomadaire */
+.planning-container .medecin-week-calendar,
+.planning-container .secretaire-week-layout .medecin-week-calendar {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.planning-container .medecin-week-scroll,
+.planning-container .secretaire-week-layout .medecin-week-scroll {
+  min-width: 680px;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+}
+
+.planning-container .medecin-week-head,
+.planning-container .medecin-week-body,
+.planning-container .secretaire-week-layout .medecin-week-head,
+.planning-container .secretaire-week-layout .medecin-week-body {
+  grid-template-columns: 52px repeat(7, minmax(88px, 1fr));
+}
+
+/* Même hauteur d'en-tête, de lignes horaires et de colonnes */
+.planning-container .medecin-week-head {
+  min-height: 60px;
+}
+
+.planning-container .medecin-week-body {
+  min-height: 660px;
+}
+
+.planning-container .medecin-week-time-column {
+  grid-template-rows: repeat(11, 60px);
+}
+
+.planning-container .medecin-week-hour-line {
+  height: 60px;
+}
+
+/* Même rendu des rendez-vous dans les deux calendriers */
+.planning-container .medecin-week-event,
+.planning-container .secretaire-week-layout .medecin-week-event {
+  right: 4px;
+  left: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 6px 6px 4px;
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.planning-container .medecin-week-event strong,
+.planning-container .medecin-week-event span,
+.planning-container .secretaire-week-layout .medecin-week-event strong,
+.planning-container .secretaire-week-layout .medecin-week-event span {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planning-container .medecin-week-event strong,
+.planning-container .secretaire-week-layout .medecin-week-event strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.planning-container .medecin-week-event small,
+.planning-container .secretaire-week-layout .medecin-week-event small {
+  width: 100%;
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La secrétaire conserve ses boutons et ses informations propres.
+   On uniformise uniquement leur intégration dans la colonne latérale. */
+.planning-container .secretaire-sidebar-create {
+  min-height: 44px;
+  border-radius: 24px;
+}
+
+/* Adaptation identique sur tablette */
+@media (max-width: 850px) {
+  .planning-container .medecin-week-layout,
+  .planning-container .secretaire-week-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
+
+/* Adaptation identique sur mobile */
+@media (max-width: 620px) {
+  .planning-container .medecin-week-layout,
+  .planning-container .secretaire-week-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .planning-container .medecin-week-sidebar,
+  .planning-container .secretaire-week-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e3db;
+  }
+
+  .planning-container .medecin-week-create,
+  .planning-container .secretaire-sidebar-create {
+    grid-column: 1 / -1;
+  }
+
+  .planning-container .medecin-week-scroll,
+  .planning-container .secretaire-week-layout .medecin-week-scroll {
+    min-width: 680px;
+    max-height: 70vh;
+  }
+}

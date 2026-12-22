@@ -1,0 +1,309 @@
+<div class="documents-page">
+
+  <header class="documents-header">
+    <div>
+      <h1>Mes documents</h1>
+      <p>Vos ordonnances et résultats d'examens</p>
+    </div>
+  </header>
+
+
+  <div
+    class="documents-tabs"
+    role="tablist"
+    aria-label="Mes documents"
+  >
+
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="ongletActif === 'ordonnances'"
+      [class.active]="ongletActif === 'ordonnances'"
+      (click)="changerOnglet('ordonnances')"
+    >
+      <i class="fas fa-prescription-bottle-alt"></i>
+      Ordonnances
+    </button>
+
+
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="ongletActif === 'examens'"
+      [class.active]="ongletActif === 'examens'"
+      (click)="changerOnglet('examens')"
+    >
+      <i class="fas fa-vials"></i>
+      Examens
+    </button>
+
+  </div>
+
+
+  <!-- CHARGEMENT -->
+  <div
+    class="documents-state"
+    *ngIf="isLoading"
+  >
+    <i class="fas fa-spinner fa-spin"></i>
+    Chargement de vos documents...
+  </div>
+
+
+  <!-- ERREUR -->
+  <div
+    class="documents-state error"
+    *ngIf="!isLoading && erreur"
+  >
+    <i class="fas fa-exclamation-circle"></i>
+    {{ erreur }}
+  </div>
+
+
+  <!-- =====================================================
+       ORDONNANCES
+       ===================================================== -->
+
+  <section
+    class="documents-list"
+    *ngIf="
+      !isLoading &&
+      !erreur &&
+      ongletActif === 'ordonnances'
+    "
+  >
+
+    <article
+      class="document-card prescription-card"
+      *ngFor="let ordonnance of ordonnances"
+    >
+
+      <div class="document-accent"></div>
+
+
+      <div class="document-content">
+
+        <span class="document-meta">
+
+          <i class="fas fa-calendar"></i>
+
+          {{
+            formatDate(
+              ordonnance.createdAt ||
+              ordonnance.date
+            )
+          }}
+
+          ·
+
+          {{
+            getNomMedecin(ordonnance)
+          }}
+
+        </span>
+
+
+        <h2>
+
+          <i class="fas fa-prescription-bottle-alt"></i>
+
+          Ordonnance —
+
+          {{
+            getMedicaments(ordonnance)[0]?.nom ||
+            getMedicaments(ordonnance)[0]?.medicament ||
+            'Prescription'
+          }}
+
+        </h2>
+
+
+        <p>
+
+          <i class="fas fa-pills"></i>
+
+          {{
+            getMedicaments(ordonnance).length
+          }}
+
+          médicament(s)
+
+        </p>
+
+      </div>
+
+
+      <div class="document-actions">
+        <button
+          type="button"
+          class="document-preview"
+          (click)="previsualiserOrdonnance(ordonnance)"
+          aria-label="Voir l’ordonnance sans la télécharger"
+          title="Voir le document"
+        >
+          <i class="fas fa-eye" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="document-download"
+          (click)="telechargerOrdonnance(ordonnance)"
+        >
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          Télécharger PDF
+        </button>
+      </div>
+
+    </article>
+
+
+    <p
+      class="documents-empty"
+      *ngIf="ordonnances.length === 0"
+    >
+      <i class="fas fa-folder-open"></i>
+      Aucune ordonnance disponible.
+    </p>
+
+  </section>
+
+
+
+  <!-- =====================================================
+       EXAMENS
+       ===================================================== -->
+
+  <section
+    class="documents-list"
+    *ngIf="
+      !isLoading &&
+      !erreur &&
+      ongletActif === 'examens'
+    "
+  >
+
+    <article
+      class="document-card exam-card"
+      *ngFor="let examen of examens"
+    >
+
+      <div class="document-accent"></div>
+
+
+      <div class="document-content">
+
+        <span class="document-meta">
+
+          <i class="fas fa-calendar"></i>
+
+          {{
+            formatDate(
+              examen.createdAt ||
+              examen.date
+            )
+          }}
+
+          ·
+
+          {{
+            getNomMedecin(examen)
+          }}
+
+        </span>
+
+
+        <h2>
+
+          <i class="fas fa-file-medical"></i>
+
+          Résultat d'examen —
+
+          {{
+            getLibelleExamen(examen)
+          }}
+
+        </h2>
+
+
+        <p>
+
+          <i class="fas fa-hospital"></i>
+
+          {{
+            examen.laboratoire ||
+            examen.statut ||
+            'Examen médical'
+          }}
+
+        </p>
+
+      </div>
+
+
+      <div class="document-actions">
+        <button
+          type="button"
+          class="document-preview"
+          (click)="previsualiserExamen(examen)"
+          aria-label="Voir la demande d’examen sans la télécharger"
+          title="Voir le document"
+        >
+          <i class="fas fa-eye" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="document-download secondary"
+          (click)="telechargerExamen(examen)"
+        >
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          Télécharger PDF
+        </button>
+      </div>
+
+    </article>
+
+
+    <p
+      class="documents-empty"
+      *ngIf="examens.length === 0"
+    >
+      <i class="fas fa-folder-open"></i>
+      Aucun examen disponible.
+    </p>
+
+  </section>
+
+</div>
+
+<div
+  class="document-preview-overlay"
+  *ngIf="documentPreviewUrl"
+  (click)="fermerApercu()"
+  (keydown.escape)="fermerApercu()"
+>
+  <section
+    class="document-preview-modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="documentPreviewTitle"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="document-preview-header">
+      <h2>{{ documentPreviewTitle }}</h2>
+      <button
+        type="button"
+        class="document-preview-close"
+        aria-label="Fermer l’aperçu"
+        (click)="fermerApercu()"
+      >
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </header>
+    <iframe
+      class="document-preview-frame"
+      [src]="documentPreviewUrl"
+      [title]="documentPreviewTitle"
+    ></iframe>
+  </section>
+</div>

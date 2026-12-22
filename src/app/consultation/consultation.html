@@ -1,0 +1,507 @@
+<!-- src/app/consultation/consultation.html -->
+
+<div class="consultation-page">
+
+  <!-- ========================================================= -->
+  <!-- MODE HISTORIQUE — LISTE DES CONSULTATIONS                 -->
+  <!-- ========================================================= -->
+
+  <ng-container *ngIf="mode === 'historique'">
+
+    <div class="consultation-card">
+
+      <!-- HEADER -->
+
+      <div class="page-header">
+        <div>
+          <h1>Consultations</h1>
+          <p>{{ consultationsFiltrees.length }} consultation{{ consultationsFiltrees.length > 1 ? 's' : '' }}</p>
+        </div>
+      </div>
+
+
+      <!-- TOOLBAR : recherche + filtres statuts -->
+
+      <div class="consultation-toolbar">
+
+        <label class="consultation-search">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            [(ngModel)]="rechercheConsultation"
+            (ngModelChange)="resetPageConsultations()"
+            placeholder="Nom du patient..."
+          >
+        </label>
+
+        <button
+          type="button"
+          class="consultation-filter-btn"
+          [class.actif]="filtreStatutConsultation === ''"
+          (click)="changerFiltreStatut('')"
+        >
+          Toutes
+        </button>
+
+        <button
+          type="button"
+          class="consultation-filter-btn"
+          [class.actif]="filtreStatutConsultation === 'BROUILLON'"
+          (click)="changerFiltreStatut('BROUILLON')"
+        >
+          Brouillons
+        </button>
+
+        <button
+          type="button"
+          class="consultation-filter-btn"
+          [class.actif]="filtreStatutConsultation === 'CLOTUREE'"
+          (click)="changerFiltreStatut('CLOTUREE')"
+        >
+          Clôturées
+        </button>
+
+        <button
+          type="button"
+          class="consultation-filter-btn"
+          [class.actif]="filtreCetteSemaine"
+          (click)="toggleFiltreCetteSemaine()"
+        >
+          Cette semaine
+        </button>
+
+      </div>
+
+
+      <!-- CHARGEMENT -->
+
+      <div class="loading" *ngIf="chargement">
+        Chargement des consultations...
+      </div>
+
+
+      <!-- TABLEAU CONSULTATIONS -->
+
+      <div class="consultation-table-card" *ngIf="!chargement">
+
+        <div class="consultation-table-header">
+          <span class="col-date">DATE</span>
+          <span class="col-patient">PATIENT</span>
+          <span class="col-diagnostic">DIAGNOSTIC</span>
+          <span class="col-statut">STATUT</span>
+          <span class="col-arrow"></span>
+        </div>
+
+        <div
+          *ngFor="let consultation of consultationsPaginees"
+          class="consultation-row"
+          (click)="modifierConsultation(consultation)"
+        >
+
+          <span class="col-date">
+            {{ formatDateAffichage(consultation.date) }}
+          </span>
+
+          <div class="col-patient">
+            <div class="consultation-avatar">
+              {{ getInitialesPatientConsultation(consultation) }}
+            </div>
+            <strong class="consultation-patient-nom">
+              {{ getNomPatientConsultation(consultation) }}
+            </strong>
+          </div>
+
+          <span class="col-diagnostic">
+            {{ getDiagnosticConsultation(consultation) }}
+          </span>
+
+          <div class="col-statut">
+            <span
+              class="statut-pill"
+              [ngClass]="getStatutClassConsultation(consultation.statut)"
+            >
+              {{ getStatutLabel(consultation.statut) }}
+            </span>
+          </div>
+
+          <span class="col-arrow">›</span>
+
+        </div>
+
+        <!-- ÉTAT VIDE -->
+
+        <div
+          *ngIf="consultationsPaginees.length === 0"
+          class="consultation-empty"
+        >
+          Aucune consultation ne correspond à votre recherche.
+        </div>
+
+      </div>
+
+
+      <!-- PAGINATION -->
+
+      <div class="consultation-footer" *ngIf="consultationsFiltrees.length > 0">
+
+        <span class="footer-info">
+          {{ consultationsPaginees.length }} consultation{{ consultationsPaginees.length > 1 ? 's' : '' }} sur {{ consultationsFiltrees.length }}
+        </span>
+
+        <nav class="pagination">
+          <button
+            type="button"
+            class="page-btn"
+            (click)="goToPageConsultations(currentPageConsultation - 1)"
+            [disabled]="currentPageConsultation === 1"
+          >
+            Précédent
+          </button>
+
+          <button
+            type="button"
+            class="page-number"
+            *ngFor="let page of [].constructor(totalPagesConsultations); let i = index"
+            [class.active]="currentPageConsultation === i + 1"
+            (click)="goToPageConsultations(i + 1)"
+          >
+            {{ i + 1 }}
+          </button>
+
+          <button
+            type="button"
+            class="page-btn"
+            (click)="goToPageConsultations(currentPageConsultation + 1)"
+            [disabled]="currentPageConsultation === totalPagesConsultations"
+          >
+            Suivant
+          </button>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+
+  <!-- ========================================================= -->
+  <!-- MODE NOUVELLE — CONSULTATION EN COURS                     -->
+  <!-- ========================================================= -->
+
+  <ng-container *ngIf="mode === 'nouvelle'">
+
+    <div class="consultation-card new-consultation">
+
+      <!-- HEADER PATIENT -->
+
+      <div class="new-header">
+
+        <div class="patient-header">
+          <div class="patient-avatar">
+            {{ patient?.prenom?.charAt(0) || 'P' }}{{ patient?.nom?.charAt(0) || 'N' }}
+          </div>
+
+          <div class="patient-details">
+            <h2>
+              {{ patient?.prenom || 'Patient' }} {{ patient?.nom || '' }}
+            </h2>
+            <p>
+              Nouvelle consultation
+              <span *ngIf="date"> · {{ date }}</span>
+              <ng-container *ngIf="medecin">
+                · Dr. {{ medecin.prenom }} {{ medecin.nom }}
+              </ng-container>
+            </p>
+          </div>
+        </div>
+
+        <span class="draft-status">
+          {{ consultationId ? 'Consultation en cours' : 'Brouillon' }}
+        </span>
+
+      </div>
+
+
+      <!-- MOTIF -->
+
+      <div class="form-section">
+        <label>Motif de consultation</label>
+        <input
+          type="text"
+          class="large-input"
+          [(ngModel)]="motif"
+          placeholder="Ex : douleurs abdominales persistantes depuis trois jours."
+        >
+      </div>
+
+
+      <!-- CONSTANTES -->
+
+      <div class="form-section">
+        <h3>Constantes</h3>
+        <div class="constants-grid">
+          <div class="field-box">
+            <label>Tension</label>
+            <input type="text" [(ngModel)]="tension" placeholder="12/8">
+          </div>
+          <div class="field-box">
+            <label>Température</label>
+            <input type="text" [(ngModel)]="temperature" placeholder="37.1°C">
+          </div>
+          <div class="field-box">
+            <label>Poids</label>
+            <input type="text" [(ngModel)]="poids" placeholder="74 kg">
+          </div>
+          <div class="field-box">
+            <label>Pouls</label>
+            <input type="text" [(ngModel)]="frequenceCardiaque" placeholder="72 bpm">
+          </div>
+        </div>
+      </div>
+
+
+      <!-- DIAGNOSTIC -->
+
+      <div class="form-section">
+        <h3>Diagnostic</h3>
+
+        <textarea
+          rows="3"
+          class="large-input"
+          [ngModel]="diagnostics.length > 0 ? diagnostics.join(', ') : ''"
+          (ngModelChange)="mettreAJourDiagnostics($event)"
+          placeholder="Ex : Gastrite probable, à confirmer si les symptômes persistent."
+        ></textarea>
+      </div>
+
+
+      <!-- TRAITEMENT / COMPTE-RENDU -->
+
+      <div class="form-section">
+        <h3>Traitement / Compte-rendu</h3>
+
+        <textarea
+          rows="4"
+          class="large-input"
+          [(ngModel)]="compteRendu"
+          placeholder="Ex : Éviter les aliments épicés et l'alcool. Revenir si les douleurs persistent..."
+        ></textarea>
+      </div>
+
+
+      <!-- COLONNE DROITE -->
+
+      <div class="new-consultation-side">
+
+        <!-- PRESCRIPTION -->
+
+        <div class="side-block">
+          <h3>Prescription</h3>
+
+          <div class="side-card">
+            <div
+              *ngIf="medicaments.length > 0; else aucunePrescription"
+              class="medicament-preview"
+            >
+              <div
+                *ngFor="let medicament of medicaments"
+                class="medicament-preview-item"
+              >
+                <span>
+                  {{ medicament.nom }} — {{ medicament.posologie }}
+                  <ng-container *ngIf="medicament.duree">
+                    pendant {{ medicament.duree }}
+                  </ng-container>
+                </span>
+              </div>
+            </div>
+
+            <ng-template #aucunePrescription>
+              <p class="detail-empty">Aucune prescription.</p>
+            </ng-template>
+
+            <button
+              type="button"
+              class="add-inline-btn"
+              (click)="ouvrirPrescription()"
+            >
+              + Ajouter un médicament
+            </button>
+          </div>
+        </div>
+
+
+        <!-- DEMANDE D'EXAMEN -->
+
+        <div class="side-block">
+          <h3>Demande d'examen</h3>
+
+          <div class="side-card">
+            <div
+              *ngIf="examens.length > 0; else aucunExamen"
+              class="examen-preview"
+            >
+              <div
+                *ngFor="let examen of examens"
+                class="examen-preview-item"
+              >
+                {{ examen.examen }} — {{ examen.type }}
+              </div>
+            </div>
+
+            <ng-template #aucunExamen>
+              <p class="detail-empty">Aucun examen demandé.</p>
+            </ng-template>
+
+            <button
+              type="button"
+              class="add-inline-btn"
+              (click)="ouvrirExamen()"
+            >
+              + Prescrire un examen
+            </button>
+          </div>
+        </div>
+
+
+        <!-- ALLERGIES DÉCLARÉES -->
+
+        <div class="side-block">
+          <h3>Allergies déclarées</h3>
+
+          <div class="side-card side-card-alertes">
+            <div
+              *ngIf="allergies.length > 0; else aucuneAllergie"
+              class="allergies-list"
+            >
+              <div
+  *ngFor="let allergie of allergies"
+  class="allergie-ligne"
+>
+  <span>{{ allergie.nom }}</span>
+  <small>({{ allergie.gravite }})</small>
+</div>
+            </div>
+
+            <ng-template #aucuneAllergie>
+              <p class="detail-empty">Aucune allergie signalée.</p>
+            </ng-template>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- FORMULAIRES ACTIONS (prescription / examen / compte-rendu) -->
+
+      <div class="action-form" *ngIf="formulaireActif === 'prescription'">
+        <div class="action-form-header">
+          <div>
+            <h3>💊 Prescrire</h3>
+            <p>Créer une prescription pour le patient.</p>
+          </div>
+          <button type="button" class="close-form" (click)="fermerFormulaire()">×</button>
+        </div>
+
+        <div
+          class="medicament-card"
+          *ngFor="let medicament of medicaments; let i = index"
+        >
+          <div class="medicament-header">
+            <input
+              class="medicament-name"
+              type="text"
+              placeholder="Nom du médicament"
+              [(ngModel)]="medicament.nom"
+            >
+            <button type="button" class="btn-remove" (click)="supprimerMedicament(i)">×</button>
+          </div>
+
+          <div class="medicament-grid">
+            <div class="form-group">
+              <label>Posologie</label>
+              <input type="text" placeholder="1 cp x3/jour" [(ngModel)]="medicament.posologie">
+            </div>
+            <div class="form-group">
+              <label>Durée</label>
+              <input type="text" placeholder="5 jours" [(ngModel)]="medicament.duree">
+            </div>
+            <div class="form-group">
+              <label>Quantité</label>
+              <input type="text" placeholder="1 boîte" [(ngModel)]="medicament.quantite">
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add-medicament" (click)="ajouterMedicament()">
+          <span>+</span> Ajouter un médicament
+        </button>
+
+        <div class="action-form-buttons">
+          <button type="button" class="btn-secondary" (click)="fermerFormulaire()">Annuler</button>
+          <button type="button" class="btn-save" (click)="enregistrer()" [disabled]="enregistrement">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+
+      <div class="action-form" *ngIf="formulaireActif === 'examen'">
+        <div class="action-form-header">
+          <div>
+            <h3>🔬 Demander un examen</h3>
+            <p>Créer une demande d'examen pour ce patient.</p>
+          </div>
+          <button type="button" class="close-form" (click)="fermerFormulaire()">×</button>
+        </div>
+
+        <div class="form-field">
+          <label>Type d'examen</label>
+          <select [(ngModel)]="examen.type">
+            <option [ngValue]="TypeExamen.LABORATOIRE">Laboratoire</option>
+            <option [ngValue]="TypeExamen.IMAGERIE">Imagerie</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Examen demandé *</label>
+          <input type="text" [(ngModel)]="examen.examen" placeholder="Ex : NFS, Glycémie...">
+        </div>
+
+        <div class="form-field">
+          <label>Priorité</label>
+          <select [(ngModel)]="examen.priorite">
+            <option [ngValue]="PrioriteExamen.NORMALE">Normale</option>
+            <option [ngValue]="PrioriteExamen.URGENTE">Urgente</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Contexte clinique</label>
+          <textarea rows="5" [(ngModel)]="examen.contexteClinique"></textarea>
+        </div>
+
+        <div class="action-form-buttons">
+          <button type="button" class="btn-secondary" (click)="fermerFormulaire()">Annuler</button>
+          <button type="button" class="btn-primary" (click)="enregistrerExamen()">Envoyer la demande</button>
+        </div>
+      </div>
+
+
+      <!-- ACTIONS FINALES -->
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="retourHistorique()">Annuler</button>
+        <button type="button" class="btn-secondary" [disabled]="enregistrement" (click)="enregistrerBrouillon()">
+          {{ enregistrement ? 'Enregistrement...' : (consultationId ? 'Enregistrer le brouillon' : 'Enregistrer brouillon') }}
+        </button>
+        <button type="button" class="btn-primary" (click)="cloturerConsultation()">
+          ✓ Clôturer la consultation
+        </button>
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

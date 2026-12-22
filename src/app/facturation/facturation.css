@@ -1,0 +1,748 @@
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+.facturation-page {
+  min-height: 100vh;
+  background: #f7f6f2;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1f2937;
+}
+
+/* ============================================================
+   TOPBAR (secrétaire)
+   ============================================================ */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3f4f6;
+  padding: 10px 16px;
+  border-radius: 10px;
+  width: 380px;
+  max-width: 100%;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-box .icon {
+  color: #9ca3af;
+  font-size: 18px;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0f4c3a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-role {
+  font-size: 12px;
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.facturation-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.facturation-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.facturation-header-row h1 {
+  font-family: 'Georgia', serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.facturation-header-row p {
+  color: #6b7280;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ============================================================
+   STATS SECRÉTAIRE
+   ============================================================ */
+.payment-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.stat-item span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.stat-item strong {
+  font-size: 26px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.stat-item .pending-total {
+  color: #b91c1c;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #374151;
+  transition: all 0.15s;
+}
+
+.tabs button:hover {
+  background: #f9fafb;
+}
+
+.tabs button.active {
+  background: #0f4c3a;
+  color: white;
+  border-color: #0f4c3a;
+}
+
+/* ============================================================
+   CARTE SOLDE (patient)
+   ============================================================ */
+.solde-card {
+  background: white;
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+}
+
+.solde-label {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.solde-amount {
+  font-size: 34px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+/* ============================================================
+   BOUTONS PRIMAIRES
+   ============================================================ */
+.primary-btn {
+  background: #0f4c3a;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.primary-btn:hover {
+  background: #0a3629;
+}
+
+/* ============================================================
+   TABLE PAIEMENTS (secrétaire)
+   ============================================================ */
+.payment-table-wrap {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.payment-table thead {
+  background: #f9fafb;
+}
+
+.payment-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-weight: 500;
+  color: #6b7280;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.payment-table td {
+  padding: 16px 20px;
+  border-top: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.patient-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.payment-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-status.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.payment-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.collect-btn {
+  background: #0f4c3a;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.collect-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pdf-btn {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #374151;
+}
+
+.pdf-btn:hover {
+  background: #f9fafb;
+}
+
+.facture-actions .pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facture-actions .preview-btn {
+  border-color: #d8e4dc;
+  background: #f3f8f4;
+  color: #0b4f3b;
+}
+
+.facture-actions .preview-btn:hover {
+  background: #0b4f3b;
+  color: #ffffff;
+}
+
+.pdf-btn:focus-visible,
+.facture-preview-close:focus-visible {
+  outline: 3px solid rgba(11, 79, 59, .25);
+  outline-offset: 2px;
+}
+
+.facture-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, .62);
+}
+
+.facture-preview-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, 100%);
+  height: min(90vh, 900px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f6f5f0;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+.facture-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 18px;
+  border-bottom: 1px solid #e1ded5;
+  background: #ffffff;
+}
+
+.facture-preview-header h2 {
+  margin: 0;
+  color: #202522;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.facture-preview-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #59615c;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.facture-preview-close:hover {
+  background: #f1f2ef;
+  color: #1f2937;
+}
+
+.facture-preview-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #e9e7de;
+}
+
+.table-empty {
+  text-align: center;
+  color: #9ca3af;
+  padding: 32px 0;
+}
+
+.action-message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   VUE RESPONSABLE CABINET
+   ============================================================ */
+.manager-layout {
+  max-width: none;
+  padding: 34px 34px 40px;
+}
+
+.manager-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: #20201e;
+}
+
+.manager-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.month-selector input,
+.export-btn {
+  min-height: 46px;
+  border: 1px solid #d8d5cc;
+  border-radius: 10px;
+  background: #fff;
+  color: #292925;
+  font: inherit;
+  padding: 0 16px;
+}
+
+.month-selector input { width: 190px; }
+
+.export-btn {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.export-btn:hover { background: #f3f2ed; }
+
+.manager-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.manager-stat {
+  min-height: 104px;
+  padding: 20px 22px;
+  border: 1px solid #e2dfd6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.manager-stat span {
+  display: block;
+  margin-bottom: 8px;
+  color: #85837d;
+  font-size: 14px;
+}
+
+.manager-stat strong {
+  display: block;
+  color: #242421;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.manager-stat .stat-success { color: #376b1f; }
+.manager-stat .stat-danger { color: #bc3b31; }
+
+.manager-content-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(450px, 1.55fr);
+  gap: 22px;
+}
+
+.revenue-panel,
+.recent-invoices {
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  margin-bottom: 10px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  color: #292925;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: #77756e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+
+.revenue-panel {
+  padding: 20px 24px;
+  border: 1px solid #e2dfd6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.doctor-revenue + .doctor-revenue { margin-top: 19px; }
+
+.doctor-revenue-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #3c3b37;
+  font-size: 15px;
+}
+
+.doctor-revenue-label span:last-child { color: #77756e; }
+
+.revenue-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eeece6;
+}
+
+.revenue-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #237d56;
+}
+
+.manager-table-wrap {
+  overflow: hidden;
+  border: 1px solid #e2dfd6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.manager-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #3c3b37;
+  font-size: 14px;
+}
+
+.manager-table th {
+  padding: 13px 18px;
+  background: #faf9f6;
+  color: #8d8a83;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.manager-table td {
+  padding: 14px 18px;
+  border-top: 1px solid #e8e5dd;
+  vertical-align: middle;
+}
+
+.manager-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.manager-status.paid { background: #eaf4df; color: #396521; }
+.manager-status.pending { background: #fcefdc; color: #80521f; }
+
+.panel-empty {
+  margin: 0;
+  padding: 24px 10px;
+  color: #908d86;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   LISTE FACTURES (patient)
+   ============================================================ */
+.facture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.facture-item {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 4px 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.facture-bar {
+  width: 4px;
+  height: 50px;
+  border-radius: 4px;
+}
+
+.facture-bar.unpaid { background: #dc2626; }
+.facture-bar.paid   { background: #16a34a; }
+
+.facture-code {
+  font-size: 12px;
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.facture-libelle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.facture-date {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 2px 0 4px;
+}
+
+.facture-montant {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.facture-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ============================================================
+   ÉTATS VIDES
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  background: white;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .manager-layout { padding: 24px 16px 32px; }
+  .manager-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .manager-actions { width: 100%; }
+  .month-selector, .month-selector input, .export-btn { flex: 1; width: auto; }
+  .manager-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .manager-content-grid { grid-template-columns: 1fr; }
+  .manager-table-wrap { overflow-x: auto; }
+  .manager-table { min-width: 580px; }
+  .payment-stats { grid-template-columns: 1fr; }
+  .solde-card { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .facture-item { grid-template-columns: 4px 1fr; }
+  .facture-montant, .facture-actions { grid-column: 2; }
+  .facture-actions { flex-wrap: wrap; }
+  .facture-preview-overlay { padding: 10px; }
+  .facture-preview-modal { height: 94vh; border-radius: 10px; }
+  .topbar { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .search-box { width: 100%; }
+}
